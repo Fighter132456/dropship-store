@@ -64,11 +64,37 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const breadcrumbSchema = buildProductBreadcrumbSchema(tenant, product, siteOrigin);
   const polish = isPolishLegal(tenant);
 
+  const theme = tenant.theme_json;
+  const regions = theme.shipping?.regions ?? [];
+  const minDays = regions.length ? Math.min(...regions.map((r) => r.days_min)) : null;
+  const maxDays = regions.length ? Math.max(...regions.map((r) => r.days_max)) : null;
+  const deliveryLine =
+    theme.shipping?.display_pl ??
+    (minDays !== null && maxDays !== null && Number.isFinite(minDays) && Number.isFinite(maxDays)
+      ? polish
+        ? `${minDays}–${maxDays} dni roboczych`
+        : `${minDays}–${maxDays} business days`
+      : null);
+  const returnsDays =
+    typeof theme.returns_days === "number" && theme.returns_days > 0 ? theme.returns_days : 14;
+  const ps = theme.product_safety;
+  const join = (a?: string, b?: string) => [a, b].filter(Boolean).join(", ");
+  const safety = [
+    {
+      label: polish ? "Producent" : "Manufacturer",
+      value: join(ps?.manufacturer?.trim(), ps?.manufacturer_address?.trim()),
+    },
+    {
+      label: polish ? "Podmiot odpowiedzialny w UE" : "EU responsible person",
+      value: join(ps?.eu_responsible_person?.trim(), ps?.eu_responsible_address?.trim()),
+    },
+  ].filter((row) => row.value);
+
   return (
     <StoreShell tenant={tenant}>
       <JsonLd data={[productSchema, breadcrumbSchema]} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <Link href="/" className="mb-6 inline-block text-sm text-slate-600 hover:text-slate-900">
+        <Link href="/" className="mb-4 inline-flex min-h-11 items-center pr-3 text-sm text-slate-600 hover:text-slate-900">
           {polish ? "← Wróć do sklepu" : "← Back to products"}
         </Link>
 
@@ -94,6 +120,35 @@ export default async function ProductPage({ params }: ProductPageProps) {
             ) : null}
             <p className="text-sm text-slate-500">SKU: {product.sku}</p>
             <AddToCartButton productId={product.id} primaryColor={primary} />
+            <ul className="space-y-1 text-sm text-slate-700">
+              {deliveryLine ? (
+                <li>
+                  <strong>{polish ? "Dostawa:" : "Delivery:"}</strong> {deliveryLine}
+                </li>
+              ) : null}
+              <li>
+                <strong>{polish ? "Zwroty:" : "Returns:"}</strong>{" "}
+                {polish ? `${returnsDays} dni na zwrot` : `${returnsDays} days to return`}
+              </li>
+            </ul>
+            {safety.length > 0 ? (
+              <section
+                aria-labelledby="product-safety-heading"
+                className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-700"
+              >
+                <h2 id="product-safety-heading" className="mb-2 font-semibold">
+                  {polish ? "Bezpieczeństwo produktu" : "Product safety"}
+                </h2>
+                <dl className="space-y-1">
+                  {safety.map((row) => (
+                    <div key={row.label}>
+                      <dt className="inline font-medium">{row.label}: </dt>
+                      <dd className="inline">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
           </div>
         </div>
       </main>
