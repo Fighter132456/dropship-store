@@ -16,15 +16,15 @@ export function Footer({ tenant }: FooterProps) {
     <footer className="mt-auto border-t border-slate-200 bg-white/80 py-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
         <p>{tenant.theme_json.copy?.footer ?? `© ${new Date().getFullYear()} ${tenant.name}`}</p>
-        <nav className="flex flex-wrap gap-x-4 gap-y-2">
-          <Link href="/#faq" className="hover:underline" style={{ color: primary }}>
+        <nav className="flex flex-wrap gap-x-2 gap-y-1">
+          <Link href="/#faq" className="inline-flex min-h-11 items-center px-2 hover:underline" style={{ color: primary }}>
             FAQ
           </Link>
           {footerLegalLinks(tenant).map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="hover:underline"
+              className="inline-flex min-h-11 items-center px-2 hover:underline"
               style={{ color: primary }}
             >
               {link.label}
@@ -32,7 +32,7 @@ export function Footer({ tenant }: FooterProps) {
           ))}
           <a
             href={`mailto:${supportEmail}`}
-            className="hover:underline"
+            className="inline-flex min-h-11 items-center px-2 hover:underline"
             style={{ color: primary }}
           >
             {supportEmail}

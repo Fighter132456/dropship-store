@@ -60,7 +60,7 @@ export function CartView({ products, primaryColor = "#2563eb" }: CartViewProps) 
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
         <p className="mb-4 text-slate-600">Your cart is empty.</p>
-        <Link href="/" className="font-medium" style={{ color: primaryColor }}>
+        <Link href="/" className="inline-flex min-h-11 items-center px-3 font-medium" style={{ color: primaryColor }}>
           Continue shopping
         </Link>
       </div>

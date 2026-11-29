@@ -60,6 +60,15 @@ export type TenantTheme = {
     free_shipping_threshold_cents?: number | null;
     display_pl?: string;
   };
+  /** Returns window in days; defaults to the 14-day EU withdrawal right stated in the refund policy. */
+  returns_days?: number;
+  /** GPSR product safety info (shown on the product page only when filled in). */
+  product_safety?: {
+    manufacturer?: string;
+    manufacturer_address?: string;
+    eu_responsible_person?: string;
+    eu_responsible_address?: string;
+  };
   umami_website_id?: string;
   support_email?: string;
   /** Pre-launch seller identification — replace placeholders before go-live. */
