@@ -62,7 +62,7 @@ export function CookieConsent({ primaryColor = "#2563eb", polish = false }: Cook
     <div
       ref={barRef}
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label={polish ? "Zgoda na pliki cookies" : "Cookie consent"}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-2 shadow-lg sm:px-6 sm:py-3"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
