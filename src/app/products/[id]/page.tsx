@@ -119,7 +119,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p className="leading-relaxed text-slate-700">{product.description}</p>
             ) : null}
             <p className="text-sm text-slate-500">SKU: {product.sku}</p>
-            <AddToCartButton productId={product.id} primaryColor={primary} />
+            <AddToCartButton productId={product.id} primaryColor={primary} polish={polish} />
             <ul className="space-y-1 text-sm text-slate-700">
               {deliveryLine ? (
                 <li>
