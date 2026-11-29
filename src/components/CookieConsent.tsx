@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const CONSENT_COOKIE = "cookie-consent";
 
@@ -33,12 +33,34 @@ export function CookieConsent({ primaryColor = "#2563eb", polish = false }: Cook
     () => null,
   );
 
-  if (consent !== null) {
+  const barRef = useRef<HTMLDivElement>(null);
+  const visible = consent === null;
+
+  // Reserve the bar's height at the bottom of the page while it is shown.
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!visible || !bar) return;
+    const body = document.body;
+    const previous = body.style.paddingBottom;
+    const apply = () => {
+      body.style.paddingBottom = `${bar.getBoundingClientRect().height}px`;
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      body.style.paddingBottom = previous;
+    };
+  }, [visible]);
+
+  if (!visible) {
     return null;
   }
 
   return (
     <div
+      ref={barRef}
       role="dialog"
       aria-label="Cookie consent"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-2 shadow-lg sm:px-6 sm:py-3"
