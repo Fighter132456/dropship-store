@@ -9,9 +9,11 @@ import { formatPrice } from "@/lib/format";
 type CartViewProps = {
   products: Product[];
   primaryColor?: string;
+  polish?: boolean;
 };
 
-export function CartView({ products, primaryColor = "#2563eb" }: CartViewProps) {
+export function CartView({ products, primaryColor = "#2563eb", polish = false }: CartViewProps) {
+  const checkoutFailed = polish ? "Nie udało się rozpocząć płatności" : "Checkout failed";
   const items = useSyncExternalStore(subscribeCart, readCartSnapshot, () => []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -46,12 +48,12 @@ export function CartView({ products, primaryColor = "#2563eb" }: CartViewProps) 
       const data = (await response.json()) as { url?: string; error?: string };
 
       if (!response.ok || !data.url) {
-        throw new Error(data.error ?? "Checkout failed");
+        throw new Error(data.error ?? checkoutFailed);
       }
 
       window.location.href = data.url;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed");
+      setError(err instanceof Error ? err.message : checkoutFailed);
       setLoading(false);
     }
   }
@@ -59,9 +61,9 @@ export function CartView({ products, primaryColor = "#2563eb" }: CartViewProps) 
   if (lines.length === 0) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="mb-4 text-slate-600">Your cart is empty.</p>
+        <p className="mb-4 text-slate-600">{polish ? "Twój koszyk jest pusty." : "Your cart is empty."}</p>
         <Link href="/" className="inline-flex min-h-11 items-center px-3 font-medium" style={{ color: primaryColor }}>
-          Continue shopping
+          {polish ? "Kontynuuj zakupy" : "Continue shopping"}
         </Link>
       </div>
     );
@@ -84,7 +86,7 @@ export function CartView({ products, primaryColor = "#2563eb" }: CartViewProps) 
       </ul>
 
       <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
-        <span className="text-lg font-semibold">Total</span>
+        <span className="text-lg font-semibold">{polish ? "Razem" : "Total"}</span>
         <span className="text-xl font-bold">{formatPrice(totalCents)}</span>
       </div>
 
@@ -97,7 +99,13 @@ export function CartView({ products, primaryColor = "#2563eb" }: CartViewProps) 
         className="w-full rounded-lg px-6 py-3 text-sm font-semibold text-white disabled:opacity-60"
         style={{ backgroundColor: primaryColor }}
       >
-        {loading ? "Redirecting to Stripe…" : "Checkout with Stripe"}
+        {loading
+          ? polish
+            ? "Przekierowanie do Stripe…"
+            : "Redirecting to Stripe…"
+          : polish
+            ? "Zapłać przez Stripe"
+            : "Checkout with Stripe"}
       </button>
     </div>
   );

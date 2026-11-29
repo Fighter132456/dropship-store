@@ -6,11 +6,13 @@ import { readCartSnapshot, writeCart } from "@/lib/cart-store";
 type AddToCartButtonProps = {
   productId: string;
   primaryColor?: string;
+  polish?: boolean;
 };
 
 export function AddToCartButton({
   productId,
   primaryColor = "#2563eb",
+  polish = false,
 }: AddToCartButtonProps) {
   const [added, setAdded] = useState(false);
 
@@ -36,7 +38,13 @@ export function AddToCartButton({
       className="rounded-lg px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
       style={{ backgroundColor: primaryColor }}
     >
-      {added ? "Added!" : "Add to cart"}
+      {added
+        ? polish
+          ? "Dodano!"
+          : "Added!"
+        : polish
+          ? "Dodaj do koszyka"
+          : "Add to cart"}
     </button>
   );
 }

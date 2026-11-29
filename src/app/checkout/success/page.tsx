@@ -26,7 +26,7 @@ export default async function CheckoutSuccessPage({ searchParams }: SuccessPageP
 
   return (
     <StoreShell tenant={tenant}>
-      <PurchaseSuccess sessionId={params.session_id} primaryColor={primary} />
+      <PurchaseSuccess sessionId={params.session_id} primaryColor={primary} polish={isPolishLegal(tenant)} />
     </StoreShell>
   );
 }

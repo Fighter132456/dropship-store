@@ -5,6 +5,7 @@ import { PawNestHome } from "@/components/PawNestHome";
 import { ProductCard } from "@/components/ProductCard";
 import { StoreShell } from "@/components/StoreShell";
 import { TenantNotFound } from "@/components/TenantNotFound";
+import { isPolishLegal } from "@/lib/legal-content";
 import { getFaqItems } from "@/lib/faq-content";
 import { getProductsForCurrentTenant } from "@/lib/products";
 import { homePageH1, homePageTitle, tenantOgImageUrl } from "@/lib/seo-meta";
@@ -67,6 +68,9 @@ export default async function HomePage() {
     products.length > 0 ? buildItemListSchema(products, siteOrigin) : null;
   const homeH1 = homePageH1(tenant);
   const primary = tenant.theme_json.colors?.primary ?? "#2563eb";
+  const polish = isPolishLegal(tenant);
+  const valueLine =
+    tenant.theme_json.copy?.hero?.subheadline ?? tenant.theme_json.copy?.tagline;
 
   if (tenant.slug === "store2") {
     return (
@@ -83,15 +87,24 @@ export default async function HomePage() {
       <JsonLd data={faqSchema} />
       {itemListSchema ? <JsonLd data={itemListSchema} /> : null}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <h1 className="mb-6 max-w-3xl text-3xl font-bold leading-tight">{homeH1}</h1>
+        <h1 className="max-w-3xl text-3xl font-bold leading-tight">{homeH1}</h1>
+        {valueLine ? (
+          <p className="mb-6 mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
+            {valueLine}
+          </p>
+        ) : (
+          <div className="mb-6" />
+        )}
         {products.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} primaryColor={primary} />
+              <ProductCard key={product.id} product={product} primaryColor={primary} polish={polish} />
             ))}
           </div>
         ) : (
-          <p className="text-slate-600">No products available yet.</p>
+          <p className="text-slate-600">
+            {polish ? "Produkty pojawią się wkrótce." : "No products available yet."}
+          </p>
         )}
         <FaqSection tenant={tenant} />
       </main>

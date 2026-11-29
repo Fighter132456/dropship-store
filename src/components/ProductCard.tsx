@@ -5,9 +5,10 @@ import { formatPrice } from "@/lib/format";
 type ProductCardProps = {
   product: Product;
   primaryColor?: string;
+  polish?: boolean;
 };
 
-export function ProductCard({ product, primaryColor = "#2563eb" }: ProductCardProps) {
+export function ProductCard({ product, primaryColor = "#2563eb", polish = false }: ProductCardProps) {
   const image = product.images_json[0];
 
   return (
@@ -24,7 +25,7 @@ export function ProductCard({ product, primaryColor = "#2563eb" }: ProductCardPr
             className="h-full w-full object-cover transition group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-slate-400">No image</div>
+          <div className="flex h-full items-center justify-center text-slate-400">{polish ? "Brak zdjęcia" : "No image"}</div>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">

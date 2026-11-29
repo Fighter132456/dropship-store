@@ -20,17 +20,18 @@ export default async function CartPage() {
 
   const products = await getProductsForCurrentTenant();
   const primary = tenant.theme_json.colors?.primary ?? "#2563eb";
+  const polish = isPolishLegal(tenant);
 
   return (
     <StoreShell tenant={tenant}>
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Cart</h1>
+          <h1 className="text-3xl font-bold">{polish ? "Koszyk" : "Cart"}</h1>
           <Link href="/" className="inline-flex min-h-11 items-center px-2 text-sm" style={{ color: primary }}>
-            Continue shopping
+            {polish ? "Kontynuuj zakupy" : "Continue shopping"}
           </Link>
         </div>
-        <CartView products={products} primaryColor={primary} />
+        <CartView products={products} primaryColor={primary} polish={polish} />
       </main>
     </StoreShell>
   );
