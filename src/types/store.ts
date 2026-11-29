@@ -78,6 +78,14 @@ export type TenantTheme = {
     nip?: string;
     regon?: string;
     email?: string;
+    phone?: string;
+    /** Where consumers send withdrawals / complained goods; may differ from the seller address. */
+    returns_address?: string;
+  };
+  /** Switches for optional legal clauses. */
+  legal_flags?: {
+    /** Show the pet-products clause in the terms and the pet offer line in the seller info. */
+    pet_products?: boolean;
   };
 };
 
