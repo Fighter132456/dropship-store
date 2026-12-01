@@ -43,9 +43,7 @@ export function CookieConsent({ primaryColor = "#2563eb", polish = false }: Cook
     const body = document.body;
     const previous = body.style.paddingBottom;
     const apply = () => {
-      // On a phone the bar sits in the page flow (pushes content down), so no padding is needed.
-      const fixed = getComputedStyle(bar).position === "fixed";
-      body.style.paddingBottom = fixed ? `${bar.getBoundingClientRect().height}px` : previous;
+      body.style.paddingBottom = `${bar.getBoundingClientRect().height}px`;
     };
     apply();
     const observer = new ResizeObserver(apply);
@@ -65,7 +63,7 @@ export function CookieConsent({ primaryColor = "#2563eb", polish = false }: Cook
       ref={barRef}
       role="dialog"
       aria-label={polish ? "Zgoda na pliki cookies" : "Cookie consent"}
-      className="relative z-50 border-b border-slate-200 bg-white px-3 py-2 sm:fixed sm:inset-x-0 sm:bottom-0 sm:border-b-0 sm:border-t sm:px-6 sm:py-3 sm:shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-2 shadow-lg sm:px-6 sm:py-3"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p className="max-h-16 overflow-y-auto text-xs leading-snug text-slate-700 sm:max-h-none sm:text-sm">

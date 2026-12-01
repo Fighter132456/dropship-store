@@ -13,12 +13,14 @@ export function Footer({ tenant }: FooterProps) {
     `support-${tenant.slug}@fighter132456.pl`;
 
   const polish = isPolishLegal(tenant);
-  // "All rights reserved." is the English default; do not show it on a Polish store.
-  const customFooter = tenant.theme_json.copy?.footer;
-  const footerText =
-    customFooter && !(polish && customFooter.trim() === "All rights reserved.")
-      ? customFooter
-      : `© ${new Date().getFullYear()} ${tenant.name}. ${polish ? "Wszelkie prawa zastrzeżone." : "All rights reserved."}`;
+  // A stored footer ending with the English default phrase gets the Polish phrase on a Polish store.
+  const customFooter = tenant.theme_json.copy?.footer?.trim();
+  const englishDefault = "All rights reserved.";
+  const footerText = !customFooter
+    ? `© ${new Date().getFullYear()} ${tenant.name}. ${polish ? "Wszelkie prawa zastrzeżone." : englishDefault}`
+    : polish && customFooter.endsWith(englishDefault)
+      ? `${customFooter.slice(0, -englishDefault.length)}Wszelkie prawa zastrzeżone.`
+      : customFooter;
 
   return (
     <footer className="mt-auto border-t border-slate-200 bg-[var(--surface,#fff)] py-8">

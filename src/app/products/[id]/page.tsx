@@ -93,13 +93,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <StoreShell tenant={tenant}>
       <JsonLd data={[productSchema, breadcrumbSchema]} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <Link href="/" className="mb-4 inline-flex min-h-11 items-center pr-3 text-sm text-slate-600 hover:text-slate-900">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-3 md:py-8">
+        <Link href="/" className="mb-1 inline-flex min-h-11 items-center pr-3 md:mb-4 text-sm text-slate-600 hover:text-slate-900">
           {polish ? "← Wróć do sklepu" : "← Back to products"}
         </Link>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="aspect-square overflow-hidden rounded-[var(--radius,12px)] bg-[var(--surface,#f1f5f9)] md:sticky md:top-4 md:self-start">
+        <div className="grid gap-4 md:gap-8 md:grid-cols-2">
+          <div className="aspect-[4/3] overflow-hidden md:aspect-square rounded-[var(--radius,12px)] bg-[var(--surface,#f1f5f9)] md:sticky md:top-4 md:self-start">
             {image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -110,8 +110,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
             ) : null}
           </div>
 
-          <div className="flex flex-col gap-4">
-            <h1 className="text-3xl font-semibold leading-tight">{product.title}</h1>
+          <div className="flex flex-col gap-3 md:gap-4">
+            <h1 className="text-2xl font-semibold leading-tight md:text-3xl">{product.title}</h1>
             <p className="text-3xl font-bold" style={{ color: primary }}>
               {formatPrice(product.price_cents)}
             </p>
