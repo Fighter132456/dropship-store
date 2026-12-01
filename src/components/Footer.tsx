@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Tenant } from "@/types/store";
-import { footerLegalLinks } from "@/lib/legal-content";
+import { footerLegalLinks, isPolishLegal } from "@/lib/legal-content";
 
 type FooterProps = {
   tenant: Tenant;
@@ -12,10 +12,20 @@ export function Footer({ tenant }: FooterProps) {
     tenant.theme_json.support_email ??
     `support-${tenant.slug}@fighter132456.pl`;
 
+  const polish = isPolishLegal(tenant);
+  // A stored footer ending with the English default phrase gets the Polish phrase on a Polish store.
+  const customFooter = tenant.theme_json.copy?.footer?.trim();
+  const englishDefault = "All rights reserved.";
+  const footerText = !customFooter
+    ? `© ${new Date().getFullYear()} ${tenant.name}. ${polish ? "Wszelkie prawa zastrzeżone." : englishDefault}`
+    : polish && customFooter.endsWith(englishDefault)
+      ? `${customFooter.slice(0, -englishDefault.length)}Wszelkie prawa zastrzeżone.`
+      : customFooter;
+
   return (
     <footer className="mt-auto border-t border-slate-200 bg-[var(--surface,#fff)] py-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 text-sm text-[var(--muted,#475569)] sm:flex-row sm:items-center sm:justify-between">
-        <p>{tenant.theme_json.copy?.footer ?? `© ${new Date().getFullYear()} ${tenant.name}`}</p>
+        <p>{footerText}</p>
         <nav className="flex flex-wrap gap-x-2 gap-y-1">
           <Link href="/#faq" className="inline-flex min-h-11 items-center px-2 hover:underline" style={{ color: primary }}>
             FAQ
