@@ -11,6 +11,7 @@ import { buildProductBreadcrumbSchema, buildProductSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import { getTenant } from "@/lib/tenant";
 import { isPolishLegal } from "@/lib/legal-content";
+import { returnDays } from "@/themes/facts";
 
 type ProductPageProps = {
   params: Promise<{ id: string }>;
@@ -75,8 +76,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ? `${minDays}–${maxDays} dni roboczych`
         : `${minDays}–${maxDays} business days`
       : null);
-  const returnsDays =
-    typeof theme.returns_days === "number" && theme.returns_days > 0 ? theme.returns_days : 14;
+  const returnsDays = returnDays(theme.returns_days);
   const ps = theme.product_safety;
   const join = (a?: string, b?: string) => [a, b].filter(Boolean).join(", ");
   const safety = [
