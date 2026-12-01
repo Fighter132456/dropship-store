@@ -511,7 +511,7 @@ function impressumSectionsPl(tenant: Tenant): LegalSection[] {
       title: "Dane sprzedawcy (draft)",
       body:
         `${entity.businessName}\n${entity.address}\nNIP: ${entity.nip}.${regonLine}\nE-mail: ${entity.email}\n\n` +
-        `Powyższe pola są placeholderami do uzupełnienia przed publikacją sklepu. Po wpisaniu prawdziwych danych zaktualizuj theme_json.legal_entity w konfiguracji tenanta ${tenant.slug} (migracja / panel).`,
+        `Powyższe pola są placeholderami do uzupełnienia przed publikacją sklepu.`,
     },
     {
       title: "Sklep",

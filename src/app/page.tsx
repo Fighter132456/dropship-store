@@ -113,9 +113,14 @@ export default async function HomePage() {
           </>
         )}
         {products.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} primaryColor={primary} polish={polish} />
+              <div
+                key={product.id}
+                className="flex w-[calc((100%-1rem)/2)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] [&>*]:w-full"
+              >
+                <ProductCard product={product} primaryColor={primary} polish={polish} />
+              </div>
             ))}
           </div>
         ) : (
