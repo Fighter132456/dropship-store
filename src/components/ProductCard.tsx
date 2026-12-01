@@ -14,7 +14,7 @@ export function ProductCard({ product, primaryColor = "#2563eb", polish = false 
   return (
     <Link
       href={`/products/${product.id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-[var(--radius,12px)] border border-[var(--card-border,#e2e8f0)] bg-[var(--surface,#fff)] shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       <div className="aspect-square overflow-hidden bg-slate-100">
         {image ? (
@@ -22,6 +22,7 @@ export function ProductCard({ product, primaryColor = "#2563eb", polish = false 
           <img
             src={image.url}
             alt={image.alt ?? `${product.title} — zdjęcie produktu`}
+            loading="lazy"
             className="h-full w-full object-cover transition group-hover:scale-105"
           />
         ) : (
@@ -29,8 +30,8 @@ export function ProductCard({ product, primaryColor = "#2563eb", polish = false 
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h2 className="font-semibold text-slate-900">{product.title}</h2>
-        <p className="text-lg font-bold" style={{ color: primaryColor }}>
+        <h2 className="line-clamp-2 font-semibold text-slate-900">{product.title}</h2>
+        <p className="mt-auto text-xl font-bold" style={{ color: primaryColor }}>
           {formatPrice(product.price_cents)}
         </p>
       </div>

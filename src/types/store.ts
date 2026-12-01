@@ -32,7 +32,10 @@ export type TenantTheme = {
     text?: string;
     accent?: string;
     muted?: string;
+    surface?: string;
   };
+  /** Corner radius in px for cards and buttons. */
+  radius?: number;
   typography?: {
     heading?: string;
     body?: string;

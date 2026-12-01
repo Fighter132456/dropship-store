@@ -14,7 +14,7 @@ export function Header({ tenant }: HeaderProps) {
 
   return (
     <header
-      className="border-b border-slate-200 bg-white"
+      className="border-b border-slate-200 bg-[var(--surface,#fff)]"
       style={{ borderBottomColor: `${primary}20` }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
@@ -25,7 +25,7 @@ export function Header({ tenant }: HeaderProps) {
           >
             <TenantLogo src={logoSrc} name={tenant.name} color={primary} />
             {tenant.theme_json.copy?.tagline ? (
-              <p className="hidden truncate text-sm text-slate-600 min-[400px]:block">{tenant.theme_json.copy.tagline}</p>
+              <p className="hidden truncate text-sm text-[var(--muted,#475569)] min-[400px]:block">{tenant.theme_json.copy.tagline}</p>
             ) : null}
           </Link>
         </div>
