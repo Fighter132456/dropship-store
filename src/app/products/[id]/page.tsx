@@ -99,7 +99,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </Link>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <div className="aspect-square overflow-hidden rounded-xl bg-slate-100">
+          <div className="aspect-square overflow-hidden rounded-[var(--radius,12px)] bg-[var(--surface,#f1f5f9)] md:sticky md:top-4 md:self-start">
             {image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -111,16 +111,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h1 className="text-3xl font-bold">{product.title}</h1>
-            <p className="text-2xl font-bold" style={{ color: primary }}>
+            <h1 className="text-3xl font-semibold leading-tight">{product.title}</h1>
+            <p className="text-3xl font-bold" style={{ color: primary }}>
               {formatPrice(product.price_cents)}
             </p>
-            {product.description ? (
-              <p className="leading-relaxed text-slate-700">{product.description}</p>
-            ) : null}
-            <p className="text-sm text-slate-500">SKU: {product.sku}</p>
             <AddToCartButton productId={product.id} primaryColor={primary} polish={polish} />
-            <ul className="space-y-1 text-sm text-slate-700">
+            <ul className="space-y-1 rounded-[var(--radius,8px)] bg-[var(--surface,#fff)] p-4 text-sm text-slate-700">
               {deliveryLine ? (
                 <li>
                   <strong>{polish ? "Dostawa:" : "Delivery:"}</strong> {deliveryLine}
@@ -131,6 +127,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {polish ? `${returnsDays} dni na zwrot` : `${returnsDays} days to return`}
               </li>
             </ul>
+            {product.description ? (
+              <div className="space-y-3 leading-relaxed text-slate-700">
+                {product.description
+                  .split(/\n{2,}/)
+                  .filter((para) => para.trim())
+                  .map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+              </div>
+            ) : null}
+            <p className="text-sm text-[var(--muted,#64748b)]">SKU: {product.sku}</p>
             {safety.length > 0 ? (
               <section
                 aria-labelledby="product-safety-heading"

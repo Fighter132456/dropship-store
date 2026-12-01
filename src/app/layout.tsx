@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono, Nunito_Sans } from "next/font/google";
 import { AnalyticsLoader } from "@/components/AnalyticsLoader";
 import { CookieConsent } from "@/components/CookieConsent";
 import { JsonLd } from "@/components/JsonLd";
@@ -21,6 +21,24 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const nunitoSans = Nunito_Sans({
+  variable: "--font-nunito-sans",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+/** Theme typography names (Google Fonts families) to the CSS variable next/font exposes. */
+const FONT_VARS: Record<string, string> = {
+  Fraunces: "var(--font-fraunces)",
+  "Nunito Sans": "var(--font-nunito-sans)",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const tenant = await getTenant();
@@ -64,6 +82,19 @@ export default async function RootLayout({
   const bg = tenant?.theme_json.colors?.background ?? "#f8fafc";
   const text = tenant?.theme_json.colors?.text ?? "#0f172a";
   const primary = tenant?.theme_json.colors?.primary ?? "#2563eb";
+  const colors = tenant?.theme_json.colors;
+  const typography = tenant?.theme_json.typography;
+  const radius = tenant?.theme_json.radius;
+  const bodyFont = typography?.body ? FONT_VARS[typography.body] : undefined;
+  const headingFont = typography?.heading ? FONT_VARS[typography.heading] : undefined;
+  const themeVars = {
+    ...(colors?.surface ? { "--surface": colors.surface } : {}),
+    ...(colors?.muted ? { "--muted": colors.muted } : {}),
+    ...(colors?.accent ? { "--accent": colors.accent } : {}),
+    ...(colors?.surface ? { "--card-border": "transparent" } : {}),
+    ...(typeof radius === "number" ? { "--radius": `${radius}px` } : {}),
+    ...(headingFont ? { "--font-heading": headingFont } : {}),
+  } as React.CSSProperties;
   const umamiId =
     tenant?.theme_json.umami_website_id ??
     (tenant?.slug === "store1"
@@ -87,11 +118,16 @@ export default async function RootLayout({
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${nunitoSans.variable} h-full antialiased`}
     >
       <body
         className="min-h-full flex flex-col"
-        style={{ backgroundColor: bg, color: text }}
+        style={{
+          backgroundColor: bg,
+          color: text,
+          ...(bodyFont ? { fontFamily: bodyFont } : {}),
+          ...themeVars,
+        }}
       >
         {globalSchema ? <JsonLd data={globalSchema} /> : null}
         <AnalyticsLoader websiteId={umamiId} baseUrl={umamiBase} />

@@ -3,6 +3,7 @@ import type { Tenant, TenantTheme } from "@/types/store";
 import { E2E_MOCK_TENANT, isE2eMockTenant } from "@/lib/e2e-mock";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { applyTenantTheme } from "@/themes";
 
 const DEFAULT_THEME: TenantTheme = {
   colors: {
@@ -53,7 +54,10 @@ export async function getTenant(): Promise<Tenant | null> {
 
   return {
     ...data,
-    theme_json: { ...DEFAULT_THEME, ...(data.theme_json as TenantTheme) },
+    theme_json: applyTenantTheme(data.slug, {
+      ...DEFAULT_THEME,
+      ...(data.theme_json as TenantTheme),
+    }),
   };
 }
 

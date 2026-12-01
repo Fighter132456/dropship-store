@@ -3,7 +3,9 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { PawNestHome } from "@/components/PawNestHome";
 import { ProductCard } from "@/components/ProductCard";
+import { StoreHero } from "@/components/StoreHero";
 import { StoreShell } from "@/components/StoreShell";
+import { TrustStrip } from "@/components/TrustStrip";
 import { TenantNotFound } from "@/components/TenantNotFound";
 import { isPolishLegal } from "@/lib/legal-content";
 import { getFaqItems } from "@/lib/faq-content";
@@ -82,21 +84,36 @@ export default async function HomePage() {
     );
   }
 
+  const hasHero = Boolean(tenant.theme_json.copy?.hero?.headline);
+  const heroProduct = products.find((p) => p.images_json.length > 0);
+
   return (
     <StoreShell tenant={tenant}>
       <JsonLd data={faqSchema} />
       {itemListSchema ? <JsonLd data={itemListSchema} /> : null}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <h1 className="max-w-3xl text-3xl font-bold leading-tight">{homeH1}</h1>
-        {valueLine ? (
-          <p className="mb-6 mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
-            {valueLine}
-          </p>
+      {hasHero ? (
+        <>
+          <StoreHero tenant={tenant} heroProduct={heroProduct} homeH1={homeH1} primary={primary} />
+          <TrustStrip items={tenant.theme_json.trust_strip ?? []} primary={primary} />
+        </>
+      ) : null}
+      <main id="products" className="mx-auto w-full max-w-6xl flex-1 scroll-mt-4 px-4 py-8">
+        {hasHero ? (
+          <h2 className="mb-6 text-3xl font-semibold">{polish ? "Nasze produkty" : "Our products"}</h2>
         ) : (
-          <div className="mb-6" />
+          <>
+            <h1 className="max-w-3xl text-3xl font-bold leading-tight">{homeH1}</h1>
+            {valueLine ? (
+              <p className="mb-6 mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
+                {valueLine}
+              </p>
+            ) : (
+              <div className="mb-6" />
+            )}
+          </>
         )}
         {products.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} primaryColor={primary} polish={polish} />
             ))}

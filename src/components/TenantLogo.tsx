@@ -21,7 +21,10 @@ export function TenantLogo({ src, name, color }: TenantLogoProps) {
 
   if (!src || failed) {
     return (
-      <span className="text-xl font-bold" style={{ color }}>
+      <span
+        className="text-2xl font-bold"
+        style={{ color, fontFamily: "var(--font-heading, inherit)" }}
+      >
         {name}
       </span>
     );
