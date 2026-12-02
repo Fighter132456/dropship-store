@@ -24,7 +24,7 @@ export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
     },
     typography: { heading: "Sora", body: "Nunito Sans" },
     radius: 16,
-    layout: { hero: "split", cards: "plain" },
+    layout: { hero: "photo", cards: "plain" },
     copy: {
       hero: {
         eyebrow: "",

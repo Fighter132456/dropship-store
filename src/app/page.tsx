@@ -83,7 +83,7 @@ export default async function HomePage() {
       {itemListSchema ? <JsonLd data={itemListSchema} /> : null}
       {hasHero ? (
         <>
-          <StoreHero tenant={tenant} heroProduct={heroProduct} homeH1={homeH1} primary={primary} />
+          <StoreHero tenant={tenant} heroProduct={heroProduct} homeH1={homeH1} primary={primary} products={products} />
           <TrustStrip items={tenant.theme_json.trust_strip ?? []} primary={primary} />
         </>
       ) : null}
