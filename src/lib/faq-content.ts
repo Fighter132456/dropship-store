@@ -83,16 +83,16 @@ function pawnestFaqItems(tenant: Tenant, siteOrigin: string): FaqItemContent[] {
     },
     {
       id: "pet-sizing",
-      question: "Jak dobrać rozmiar obroży, szelki lub legowiska?",
+      question: "Jak dobrać rozmiar szelek lub legowiska?",
       schemaAnswer:
-        "Zmierz obwód szyi lub klatki piersiowej (szelki) oraz długość ciała w pozycji leżącej (legowisko) i porównaj z tabelą na karcie produktu. Zostaw miejsce na dwa palce między paskiem a skórą. W razie wątpliwości napisz do obsługi przed zakupem — podpowiemy na podstawie rasy i wagi.",
+        "Tabela rozmiarów nie jest jeszcze dostępna, dlatego nie podajemy wymiarów w centymetrach. W sklepie są obecnie legowisko w rozmiarze M i szelki w rozmiarze L. Przed zakupem zmierz psa (obwód klatki piersiowej dla szelek, długość ciała dla legowiska) i napisz do obsługi — pomożemy wybrać rozmiar.",
     },
   ];
 }
 
 export function getFaqIntro(tenant: Tenant): string {
   if (tenant.slug === "store2") {
-    return "Krótkie odpowiedzi o dostawie, zwrotach i akcesoriach dla zwierząt. Pełne informacje prawne znajdziesz w linkowanych dokumentach.";
+    return "Krótkie odpowiedzi o dostawie, zwrotach oraz legowiskach, miskach i szelkach dla psa. Pełne informacje prawne znajdziesz w linkowanych dokumentach.";
   }
   return "Krótkie odpowiedzi o dostawie, zwrotach i kontakcie. Pełne informacje prawne znajdziesz w linkowanych dokumentach.";
 }
