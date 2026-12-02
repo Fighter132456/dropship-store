@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <img
                 src={image.url}
                 alt={image.alt ?? `${product.title} — zdjęcie produktu`}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             ) : null}
           </div>
