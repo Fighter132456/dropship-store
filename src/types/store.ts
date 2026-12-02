@@ -40,6 +40,11 @@ export type TenantTheme = {
     heading?: string;
     body?: string;
   };
+  /** Layout variants; unset = split hero + framed cards (the look of the original shared home). */
+  layout?: {
+    hero?: "split" | "photo" | "center";
+    cards?: "framed" | "plain";
+  };
   copy?: {
     tagline?: string;
     footer?: string;

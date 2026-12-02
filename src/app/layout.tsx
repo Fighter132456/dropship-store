@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono, Nunito_Sans } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono, Nunito_Sans, Sora } from "next/font/google";
 import { AnalyticsLoader } from "@/components/AnalyticsLoader";
 import { CookieConsent } from "@/components/CookieConsent";
 import { JsonLd } from "@/components/JsonLd";
@@ -34,8 +34,15 @@ const nunitoSans = Nunito_Sans({
   display: "swap",
 });
 
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
 /** Theme typography names (Google Fonts families) to the CSS variable next/font exposes. */
 const FONT_VARS: Record<string, string> = {
+  Sora: "var(--font-sora)",
   Fraunces: "var(--font-fraunces)",
   "Nunito Sans": "var(--font-nunito-sans)",
 };
@@ -118,7 +125,7 @@ export default async function RootLayout({
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${nunitoSans.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${nunitoSans.variable} ${sora.variable} h-full antialiased`}
     >
       <body
         className="min-h-full flex flex-col"
