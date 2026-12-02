@@ -32,10 +32,18 @@ export type TenantTheme = {
     text?: string;
     accent?: string;
     muted?: string;
+    surface?: string;
   };
+  /** Corner radius in px for cards and buttons. */
+  radius?: number;
   typography?: {
     heading?: string;
     body?: string;
+  };
+  /** Layout variants; unset = split hero + framed cards (the look of the original shared home). */
+  layout?: {
+    hero?: "split" | "photo" | "center";
+    cards?: "framed" | "plain";
   };
   copy?: {
     tagline?: string;
@@ -60,6 +68,15 @@ export type TenantTheme = {
     free_shipping_threshold_cents?: number | null;
     display_pl?: string;
   };
+  /** Returns window in days; defaults to the 14-day EU withdrawal right stated in the refund policy. */
+  returns_days?: number;
+  /** GPSR product safety info (shown on the product page only when filled in). */
+  product_safety?: {
+    manufacturer?: string;
+    manufacturer_address?: string;
+    eu_responsible_person?: string;
+    eu_responsible_address?: string;
+  };
   umami_website_id?: string;
   support_email?: string;
   /** Pre-launch seller identification — replace placeholders before go-live. */
@@ -69,6 +86,14 @@ export type TenantTheme = {
     nip?: string;
     regon?: string;
     email?: string;
+    phone?: string;
+    /** Where consumers send withdrawals / complained goods; may differ from the seller address. */
+    returns_address?: string;
+  };
+  /** Switches for optional legal clauses. */
+  legal_flags?: {
+    /** Show the pet-products clause in the terms and the pet offer line in the seller info. */
+    pet_products?: boolean;
   };
 };
 

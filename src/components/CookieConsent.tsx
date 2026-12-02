@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const CONSENT_COOKIE = "cookie-consent";
 
@@ -33,27 +33,49 @@ export function CookieConsent({ primaryColor = "#2563eb", polish = false }: Cook
     () => null,
   );
 
-  if (consent !== null) {
+  const barRef = useRef<HTMLDivElement>(null);
+  const visible = consent === null;
+
+  // Reserve the bar's height at the bottom of the page while it is shown.
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!visible || !bar) return;
+    const body = document.body;
+    const previous = body.style.paddingBottom;
+    const apply = () => {
+      body.style.paddingBottom = `${bar.getBoundingClientRect().height}px`;
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      body.style.paddingBottom = previous;
+    };
+  }, [visible]);
+
+  if (!visible) {
     return null;
   }
 
   return (
     <div
+      ref={barRef}
       role="dialog"
-      aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white p-4 shadow-lg sm:p-6"
+      aria-label={polish ? "Zgoda na pliki cookies" : "Cookie consent"}
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-2 shadow-lg sm:px-6 sm:py-3"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-relaxed text-slate-700">
+      <div className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <p className="max-h-16 overflow-y-auto text-xs leading-snug text-slate-700 sm:max-h-none sm:text-sm">
           {polish ? (
             <>
               Używamy niezbędnych plików cookie (koszyk, rozpoznanie sklepu). Anonimowa analityka
               stron (Umami, bez cookies reklamowych) może działać przy każdej wizycie. Szczegóły:{" "}
-              <a href="/cookie-policy" className="underline" style={{ color: primaryColor }}>
+              <a href="/cookie-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
                 polityka cookies
               </a>{" "}
               i{" "}
-              <a href="/privacy-policy" className="underline" style={{ color: primaryColor }}>
+              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
                 polityka prywatności
               </a>
               .
@@ -62,29 +84,29 @@ export function CookieConsent({ primaryColor = "#2563eb", polish = false }: Cook
             <>
               We use essential cookies for the cart and checkout. Anonymous page analytics
               (Umami, cookieless, no personal data sold) runs on every visit. See our{" "}
-              <a href="/cookie-policy" className="underline" style={{ color: primaryColor }}>
+              <a href="/cookie-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
                 Cookie Policy
               </a>{" "}
               and{" "}
-              <a href="/privacy-policy" className="underline" style={{ color: primaryColor }}>
+              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
                 Privacy Policy
               </a>
               .
             </>
           )}
         </p>
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
           <button
             type="button"
             onClick={() => setConsent("essential")}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm sm:px-4 font-medium text-slate-700 hover:bg-slate-50"
           >
             {polish ? "Tylko niezbędne" : "Essential only"}
           </button>
           <button
             type="button"
             onClick={() => setConsent("analytics")}
-            className="rounded-lg px-4 py-2 text-sm font-medium text-white"
+            className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-white sm:px-4"
             style={{ backgroundColor: primaryColor }}
           >
             {polish ? "Akceptuj analitykę" : "Accept analytics"}

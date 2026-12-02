@@ -27,7 +27,7 @@ function deliverySchemaAnswer(tenant: Tenant): string {
   const display =
     tenant.theme_json.shipping?.display_pl ??
     "Standardowa wysyłka na teren Polski i UE zwykle trwa 7–14 dni roboczych od potwierdzenia płatności.";
-  return `${display} Dokładny termin zależy od magazynu i przewoźnika — numer śledzenia otrzymasz e-mailem po nadaniu paczki.`;
+  return `${/[.!?]$/.test(display.trim()) ? display.trim() : `${display.trim()}.`} Dokładny termin zależy od magazynu i przewoźnika — numer śledzenia otrzymasz e-mailem po nadaniu paczki.`;
 }
 
 function defaultFaqItems(tenant: Tenant, siteOrigin: string): FaqItemContent[] {
@@ -108,5 +108,5 @@ export function getDeliveryFaqParagraph(tenant: Tenant): string {
   const display =
     tenant.theme_json.shipping?.display_pl ??
     "Standardowa wysyłka na teren Polski i UE zwykle trwa 7–14 dni roboczych od potwierdzenia płatności.";
-  return `${display} Dokładny termin zależy od magazynu i przewoźnika — numer śledzenia otrzymasz e-mailem po nadaniu paczki.`;
+  return `${/[.!?]$/.test(display.trim()) ? display.trim() : `${display.trim()}.`} Dokładny termin zależy od magazynu i przewoźnika — numer śledzenia otrzymasz e-mailem po nadaniu paczki.`;
 }

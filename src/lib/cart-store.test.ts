@@ -1,29 +1,41 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
 
-const store = new Map<string, string>();
-Object.assign(globalThis, {
-  window: {},
-  localStorage: {
-    getItem: (k: string) => store.get(k) ?? null,
-    setItem: (k: string, v: string) => void store.set(k, v),
-  },
+type CartModule = {
+  CART_KEY: string;
+  readCartSnapshot: () => unknown;
+};
+
+function installWindow(stored: string | null) {
+  const g = globalThis as Record<string, unknown>;
+  g.window = {};
+  g.localStorage = {
+    getItem: () => stored,
+  };
+}
+
+async function load(): Promise<CartModule> {
+  // Non-literal specifier: Node needs the .ts extension, tsconfig forbids it in literals.
+  const path = "./cart-store.ts";
+  return (await import(path)) as CartModule;
+}
+
+test("readCartSnapshot returns an array when localStorage holds JSON null", async () => {
+  installWindow("null");
+  const { readCartSnapshot } = await load();
+  const items = readCartSnapshot();
+  assert.ok(Array.isArray(items));
+  // CartView does items.map(...) — must not throw
+  assert.doesNotThrow(() => (items as unknown[]).map((i) => i));
 });
 
-const { readCartSnapshot, CART_KEY } = await import("./cart-store.ts");
-
-// DROPSHIP-STORE-1-4: same crash (null.map in CartView); snapshot must stay stable
-test("readCartSnapshot returns a stable empty array for stored null", () => {
-  store.set(CART_KEY, "null");
-  const first = readCartSnapshot();
-  assert.deepEqual(first, []);
-  assert.equal(readCartSnapshot(), first);
-});
-
-// DROPSHIP-STORE-1-2: CartView crashed on items.map when snapshot was null
 for (const raw of ["null", "{}", '"x"', "42"]) {
-  test(`readCartSnapshot returns an array for stored value ${raw}`, () => {
-    store.set(CART_KEY, raw);
-    assert.ok(Array.isArray(readCartSnapshot()));
+  // DROPSHIP-STORE-1-2 and 1-4: any stored non-array used to reach CartView
+  test(`readCartSnapshot returns a stable empty array for stored value ${raw}`, async () => {
+    const { readCartSnapshot } = await load();
+    installWindow(raw);
+    const first = readCartSnapshot();
+    assert.deepEqual(first, []);
+    assert.equal(readCartSnapshot(), first);
   });
 }
