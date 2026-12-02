@@ -28,3 +28,14 @@ test("readCartSnapshot returns an array when localStorage holds JSON null", asyn
   // CartView does items.map(...) — must not throw
   assert.doesNotThrow(() => (items as unknown[]).map((i) => i));
 });
+
+for (const raw of ["null", "{}", '"x"', "42"]) {
+  // DROPSHIP-STORE-1-2 and 1-4: any stored non-array used to reach CartView
+  test(`readCartSnapshot returns a stable empty array for stored value ${raw}`, async () => {
+    const { readCartSnapshot } = await load();
+    installWindow(raw);
+    const first = readCartSnapshot();
+    assert.deepEqual(first, []);
+    assert.equal(readCartSnapshot(), first);
+  });
+}
