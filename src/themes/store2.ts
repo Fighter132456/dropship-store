@@ -28,8 +28,8 @@ export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
     copy: {
       hero: {
         eyebrow: "",
-        headline: "Akcesoria dla psów i kotów, które wyglądają tak dobrze, jak się sprawdzają",
-        subheadline: "Obroże, legowiska, miski i szelki wybrane na spokojne spacery i wygodne drzemki.",
+        headline: "Legowiska, miski i szelki dla psa",
+        subheadline: "Legowiska i szelki dla psa oraz miska slow feeder. Wysyłka z Chin w 4–9 dni.",
         cta_primary: "Zobacz produkty",
       },
     },
