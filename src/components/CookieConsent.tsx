@@ -63,35 +63,33 @@ export function CookieConsent({ primaryColor = "#2563eb", polish = false }: Cook
       ref={barRef}
       role="dialog"
       aria-label={polish ? "Zgoda na pliki cookies" : "Cookie consent"}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-2 shadow-lg sm:px-6 sm:py-3"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-1.5 shadow-lg sm:px-6 sm:py-3"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <p className="max-h-16 overflow-y-auto text-xs leading-snug text-slate-700 sm:max-h-none sm:text-sm">
+      <div className="mx-auto flex max-w-4xl flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <p className="text-xs leading-snug text-slate-700 sm:text-sm">
           {polish ? (
             <>
-              Używamy niezbędnych plików cookie (koszyk, rozpoznanie sklepu). Anonimowa analityka
-              stron (Umami, bez cookies reklamowych) może działać przy każdej wizycie. Szczegóły:{" "}
+              Niezbędne cookies: koszyk i rozpoznanie sklepu. Anonimowa analityka Umami (bez cookies reklamowych)
+              może działać przy każdej wizycie.{" "}
               <a href="/cookie-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
-                polityka cookies
-              </a>{" "}
-              i{" "}
-              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
-                polityka prywatności
+                Polityka cookies
               </a>
-              .
+              {" · "}
+              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
+                prywatność
+              </a>
             </>
           ) : (
             <>
-              We use essential cookies for the cart and checkout. Anonymous page analytics
-              (Umami, cookieless, no personal data sold) runs on every visit. See our{" "}
+              Essential cookies: cart and checkout. Anonymous Umami analytics (cookieless, no data sold) runs on every
+              visit.{" "}
               <a href="/cookie-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
                 Cookie Policy
-              </a>{" "}
-              and{" "}
-              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
-                Privacy Policy
               </a>
-              .
+              {" · "}
+              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
+                Privacy
+              </a>
             </>
           )}
         </p>
