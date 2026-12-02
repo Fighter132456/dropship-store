@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
-import { PawNestHome } from "@/components/PawNestHome";
 import { ProductCard } from "@/components/ProductCard";
 import { StoreHero } from "@/components/StoreHero";
 import { StoreShell } from "@/components/StoreShell";
@@ -74,16 +73,7 @@ export default async function HomePage() {
   const valueLine =
     tenant.theme_json.copy?.hero?.subheadline ?? tenant.theme_json.copy?.tagline;
 
-  if (tenant.slug === "store2") {
-    return (
-      <StoreShell tenant={tenant}>
-        <JsonLd data={faqSchema} />
-        {itemListSchema ? <JsonLd data={itemListSchema} /> : null}
-        <PawNestHome tenant={tenant} products={products} homeH1={homeH1} primary={primary} />
-      </StoreShell>
-    );
-  }
-
+  const plainCards = tenant.theme_json.layout?.cards === "plain";
   const hasHero = Boolean(tenant.theme_json.copy?.hero?.headline);
   const heroProduct = products.find((p) => p.images_json.length > 0);
 
@@ -93,7 +83,7 @@ export default async function HomePage() {
       {itemListSchema ? <JsonLd data={itemListSchema} /> : null}
       {hasHero ? (
         <>
-          <StoreHero tenant={tenant} heroProduct={heroProduct} homeH1={homeH1} primary={primary} />
+          <StoreHero tenant={tenant} heroProduct={heroProduct} homeH1={homeH1} primary={primary} products={products} />
           <TrustStrip items={tenant.theme_json.trust_strip ?? []} primary={primary} />
         </>
       ) : null}
@@ -113,13 +103,28 @@ export default async function HomePage() {
           </>
         )}
         {products.length > 0 ? (
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+          <div
+            className={
+              plainCards
+                ? "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-3"
+                : "flex flex-wrap justify-center gap-4 sm:gap-6"
+            }
+          >
             {products.map((product) => (
               <div
                 key={product.id}
-                className="flex w-[calc((100%-1rem)/2)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] [&>*]:w-full"
+                className={
+                  plainCards
+                    ? "flex [&>*]:w-full"
+                    : "flex w-[calc((100%-1rem)/2)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] [&>*]:w-full"
+                }
               >
-                <ProductCard product={product} primaryColor={primary} polish={polish} />
+                <ProductCard
+                  product={product}
+                  primaryColor={primary}
+                  polish={polish}
+                  variant={plainCards ? "plain" : "framed"}
+                />
               </div>
             ))}
           </div>
