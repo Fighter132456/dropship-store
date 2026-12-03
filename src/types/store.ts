@@ -27,6 +27,8 @@ export type TenantTheme = {
   logo?: string;
   /** SVG shown in the browser tab; absent = the shared favicon.ico. */
   favicon?: string;
+  /** A free-licence stock film for the home page (the runner's store_mood_media); never a product picture. */
+  mood_video?: { url: string; poster?: string; credit?: string; source_url?: string };
   colors?: {
     primary?: string;
     secondary?: string;

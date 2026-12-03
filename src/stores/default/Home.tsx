@@ -1,5 +1,6 @@
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
+import { MoodVideo } from "@/components/MoodVideo";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { StoreHero } from "@/components/StoreHero";
@@ -87,6 +88,7 @@ export async function DefaultHome({ tenant, products }: HomeViewProps) {
             {polish ? "Produkty pojawią się wkrótce." : "No products available yet."}
           </p>
         )}
+        <MoodVideo video={tenant.theme_json.mood_video} polish={polish} />
         <FaqSection tenant={tenant} />
       </main>
     </StoreShell>

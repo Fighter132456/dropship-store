@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
+import { MoodVideo } from "@/components/MoodVideo";
 import { Reveal } from "@/components/Reveal";
 import { StoreShell } from "@/components/StoreShell";
 import { getFaqItems } from "@/lib/faq-content";
@@ -87,6 +88,7 @@ export async function Store1Home({ tenant, products }: HomeViewProps) {
             </li>
           ))}
         </ul>
+        <MoodVideo video={tenant.theme_json.mood_video} polish={polish} />
         <div className={styles.faq}>
           <FaqSection tenant={tenant} />
         </div>
