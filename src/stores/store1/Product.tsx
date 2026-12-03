@@ -12,7 +12,7 @@ import type { ProductViewProps } from "@/stores/types";
 import styles from "./store.module.css";
 
 /** The photo sewn into a frame: red running stitch inside a cobalt hem. */
-const SLIDE = "aspect-square bg-white p-5 border-[3px] border-dashed border-[#c1121f] outline-[10px] outline-solid outline-[#163a8a] -outline-offset-[13px] [&>*]:p-2";
+const SLIDE = "aspect-square bg-white p-3 border-[14px] border-solid border-[#163a8a] outline-[3px] outline-dashed outline-[#c1121f] -outline-offset-[20px] [&>*]:p-3";
 
 export async function Store1Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);

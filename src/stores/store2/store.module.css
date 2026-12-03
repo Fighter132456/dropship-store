@@ -34,7 +34,7 @@
 .place figure { aspect-ratio: 1; background: #fff; border-radius: 44% 56% 40% 60% / 58% 44% 56% 42%; overflow: hidden; transition: border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 .cell:nth-child(even) .place figure { border-radius: 52% 48% 62% 38% / 42% 52% 48% 58%; }
 .place:hover figure, .place:focus-visible figure { border-radius: 24%; }
-.place img { width: 100%; height: 100%; padding: 10%; object-fit: contain; border-radius: inherit; }
+.place img { width: 100%; height: 100%; padding: 6%; object-fit: contain; border-radius: inherit; }
 .where { display: block; font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; }
 .place h3 { margin: 10px 0 14px; font-size: 1rem; font-weight: 500; line-height: 1.35; }
 .price { display: inline-block; padding: 7px 18px; border-radius: 30px; background: #15271a; color: #fff; font-size: 1.2rem; font-weight: 800; white-space: nowrap; }

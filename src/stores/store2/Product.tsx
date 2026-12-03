@@ -13,7 +13,7 @@ import styles from "./store.module.css";
 
 /** A green lobe with the whole photo or film in a white one inside it. */
 const SLIDE =
-  "aspect-square bg-[#79d052] p-[4%] rounded-[46%_54%_38%_62%/58%_44%_56%_42%] [&>*]:rounded-[30%_34%_28%_32%/32%_28%_34%_30%] [&>*]:bg-white [&>*]:p-[9%]";
+  "aspect-square bg-[#79d052] p-[10%] rounded-[46%_54%_38%_62%/58%_44%_56%_42%] [&>*]:rounded-[30%_34%_28%_32%/32%_28%_34%_30%] [&>*]:bg-white [&>*]:p-[4%]";
 
 export async function Store2Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);

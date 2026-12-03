@@ -8,7 +8,9 @@ import { deliveryRange, returnDays } from "@/themes/facts";
  * Delivery time and return window come from the tenant's data; no prices or counts typed here.
  */
 export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
-  const delivery = deliveryRange(base.shipping);
+  // no single "dni roboczych" range to extract: show the tenant's own sentence as written
+  const display: unknown = base.shipping?.display_pl;
+  const delivery = deliveryRange(base.shipping) ?? (typeof display === "string" ? display : null);
   const returns = `${returnDays(base.returns_days)} dni na zwrot`;
   return {
     logo: "/stores/store2/logo.svg",
