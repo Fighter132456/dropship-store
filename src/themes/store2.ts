@@ -28,8 +28,8 @@ export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
     copy: {
       hero: {
         eyebrow: "",
-        headline: "Legowiska, miski i szelki dla psa",
-        subheadline: "Legowiska i szelki dla psa oraz miska slow feeder. Wysyłka z Chin w 4–9 dni.",
+        headline: "Legowiska, maty do lizania i szelki dla psa",
+        subheadline: "Legowiska, mata do lizania i szelki dla psa. Wysyłka z Chin w 4–9 dni.",
         cta_primary: "Zobacz produkty",
       },
     },

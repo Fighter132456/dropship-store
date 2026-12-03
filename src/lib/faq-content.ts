@@ -92,7 +92,7 @@ function pawnestFaqItems(tenant: Tenant, siteOrigin: string): FaqItemContent[] {
 
 export function getFaqIntro(tenant: Tenant): string {
   if (tenant.slug === "store2") {
-    return "Krótkie odpowiedzi o dostawie, zwrotach oraz legowiskach, miskach i szelkach dla psa. Pełne informacje prawne znajdziesz w linkowanych dokumentach.";
+    return "Krótkie odpowiedzi o dostawie, zwrotach oraz legowiskach, matach do lizania i szelkach dla psa. Pełne informacje prawne znajdziesz w linkowanych dokumentach.";
   }
   return "Krótkie odpowiedzi o dostawie, zwrotach i kontakcie. Pełne informacje prawne znajdziesz w linkowanych dokumentach.";
 }
