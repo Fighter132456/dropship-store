@@ -28,7 +28,7 @@ CROSS JOIN (VALUES
     'Mata do lizania dla psa z przyssawkami, zielona',
     $d$Zielona mata do lizania dla psa z silikonu, z wypukłymi wzorami w osobnych polach i zawieszką do powieszenia.
 
-Rozsmaruj na macie miękkie jedzenie, a pies będzie je wylizywał z pól wzoru. Na spodzie są przyssawki, które trzymają matę na gładkiej, czystej powierzchni. Wymiary: około 20 x 20 x 1 cm (dane producenta).
+Rozsmaruj na macie miękkie jedzenie, a pies będzie je wylizywał z pól wzoru. Na spodzie są przyssawki, które trzymają matę na gładkiej, czystej powierzchni. Wymiary: około 20 x 20 x 1 cm (dane dostawcy).
 
 Wysyłka z Chin, czas dostawy 4–9 dni. Zwrot w ciągu 14 dni.$d$,
     5900,
