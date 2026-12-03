@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono, Nunito_Sans, Sora } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Geist, Geist_Mono, Nunito_Sans, Sora } from "next/font/google";
 import { AnalyticsLoader } from "@/components/AnalyticsLoader";
 import { CookieConsent } from "@/components/CookieConsent";
 import { JsonLd } from "@/components/JsonLd";
@@ -34,6 +34,12 @@ const nunitoSans = Nunito_Sans({
   display: "swap",
 });
 
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin", "latin-ext"],
@@ -42,6 +48,7 @@ const sora = Sora({
 
 /** Theme typography names (Google Fonts families) to the CSS variable next/font exposes. */
 const FONT_VARS: Record<string, string> = {
+  "Bricolage Grotesque": "var(--font-bricolage)",
   Sora: "var(--font-sora)",
   Fraunces: "var(--font-fraunces)",
   "Nunito Sans": "var(--font-nunito-sans)",
@@ -60,6 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: title, template: `%s · ${title}` },
     description,
+    ...(tenant?.theme_json.favicon ? { icons: { icon: { url: tenant.theme_json.favicon, type: "image/svg+xml" } } } : {}),
     ...(domain && siteOrigin
       ? {
           metadataBase: new URL(siteOrigin),
@@ -125,7 +133,7 @@ export default async function RootLayout({
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${nunitoSans.variable} ${sora.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${nunitoSans.variable} ${sora.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body
         className="min-h-full flex flex-col"

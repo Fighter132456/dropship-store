@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { buildProductBreadcrumbSchema, buildProductSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import { isPolishLegal } from "@/lib/legal-content";
-import { returnDays } from "@/themes/facts";
+import { productFacts } from "@/lib/product-facts";
 import type { ProductViewProps } from "@/stores/types";
 
 /** The shared product page: used by every store without its own `Product` view. */
@@ -18,30 +18,7 @@ export async function DefaultProduct({ tenant, product }: ProductViewProps) {
   const breadcrumbSchema = buildProductBreadcrumbSchema(tenant, product, siteOrigin);
   const polish = isPolishLegal(tenant);
 
-  const theme = tenant.theme_json;
-  const regions = theme.shipping?.regions ?? [];
-  const minDays = regions.length ? Math.min(...regions.map((r) => r.days_min)) : null;
-  const maxDays = regions.length ? Math.max(...regions.map((r) => r.days_max)) : null;
-  const deliveryLine =
-    theme.shipping?.display_pl ??
-    (minDays !== null && maxDays !== null && Number.isFinite(minDays) && Number.isFinite(maxDays)
-      ? polish
-        ? `${minDays}–${maxDays} dni roboczych`
-        : `${minDays}–${maxDays} business days`
-      : null);
-  const returnsDays = returnDays(theme.returns_days);
-  const ps = theme.product_safety;
-  const join = (a?: string, b?: string) => [a, b].filter(Boolean).join(", ");
-  const safety = [
-    {
-      label: polish ? "Producent" : "Manufacturer",
-      value: join(ps?.manufacturer?.trim(), ps?.manufacturer_address?.trim()),
-    },
-    {
-      label: polish ? "Podmiot odpowiedzialny w UE" : "EU responsible person",
-      value: join(ps?.eu_responsible_person?.trim(), ps?.eu_responsible_address?.trim()),
-    },
-  ].filter((row) => row.value);
+  const { delivery: deliveryLine, returnsDays, safety } = productFacts(tenant);
 
   return (
     <StoreShell tenant={tenant}>

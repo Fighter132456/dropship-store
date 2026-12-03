@@ -2,6 +2,19 @@ import Link from "next/link";
 import type { Tenant } from "@/types/store";
 import { footerLegalLinks, isPolishLegal } from "@/lib/legal-content";
 
+/** The copyright line, shared with stores that draw their own footer. */
+export function footerLine(tenant: Tenant): string {
+  const polish = isPolishLegal(tenant);
+  // A stored footer ending with the English default phrase gets the Polish phrase on a Polish store.
+  const customFooter = tenant.theme_json.copy?.footer?.trim();
+  const englishDefault = "All rights reserved.";
+  return !customFooter
+    ? `© ${new Date().getFullYear()} ${tenant.name}. ${polish ? "Wszelkie prawa zastrzeżone." : englishDefault}`
+    : polish && customFooter.endsWith(englishDefault)
+      ? `${customFooter.slice(0, -englishDefault.length)}Wszelkie prawa zastrzeżone.`
+      : customFooter;
+}
+
 type FooterProps = {
   tenant: Tenant;
 };
@@ -12,15 +25,7 @@ export function Footer({ tenant }: FooterProps) {
     tenant.theme_json.support_email ??
     `support-${tenant.slug}@fighter132456.pl`;
 
-  const polish = isPolishLegal(tenant);
-  // A stored footer ending with the English default phrase gets the Polish phrase on a Polish store.
-  const customFooter = tenant.theme_json.copy?.footer?.trim();
-  const englishDefault = "All rights reserved.";
-  const footerText = !customFooter
-    ? `© ${new Date().getFullYear()} ${tenant.name}. ${polish ? "Wszelkie prawa zastrzeżone." : englishDefault}`
-    : polish && customFooter.endsWith(englishDefault)
-      ? `${customFooter.slice(0, -englishDefault.length)}Wszelkie prawa zastrzeżone.`
-      : customFooter;
+  const footerText = footerLine(tenant);
 
   return (
     <footer className="mt-auto border-t border-slate-200 bg-[var(--surface,#fff)] py-8">

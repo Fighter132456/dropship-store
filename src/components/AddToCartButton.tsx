@@ -7,12 +7,15 @@ type AddToCartButtonProps = {
   productId: string;
   primaryColor?: string;
   polish?: boolean;
+  /** Replaces the whole default look: a store that draws its own button. */
+  className?: string;
 };
 
 export function AddToCartButton({
   productId,
   primaryColor = "#2563eb",
   polish = false,
+  className,
 }: AddToCartButtonProps) {
   const [added, setAdded] = useState(false);
 
@@ -35,8 +38,8 @@ export function AddToCartButton({
     <button
       type="button"
       onClick={handleAdd}
-      className="min-h-12 rounded-[var(--radius,8px)] px-8 py-3 text-base font-semibold text-white transition hover:opacity-90"
-      style={{ backgroundColor: primaryColor }}
+      className={className ?? "min-h-12 rounded-[var(--radius,8px)] px-8 py-3 text-base font-semibold text-white transition hover:opacity-90"}
+      style={className ? undefined : { backgroundColor: primaryColor }}
     >
       {added
         ? polish

@@ -2,33 +2,32 @@ import type { TenantTheme } from "@/types/store";
 import { deliveryRange, returnDays } from "@/themes/facts";
 
 /**
- * Store 2 (PawNest) look: "Spokojna lawenda", after the first-screen / grid / trust-strip layout of Wild One
- * (idea only, no brand, text or photo). Merged over theme_json by getTenant(); shared components only read tokens.
- * Contrast: text/background 14.0:1, muted/background 5.7:1, white on primary 9.3:1. Accent is for badges, never text.
+ * Store 2 (PawNest) look: "Mapa wybiegu" (owner-approved direction C): flat colour lobes like a park map, products as places.
+ * Merged over theme_json by getTenant(); the store's own views are in this folder, cart and legal pages take these tokens.
+ * Contrast: text/background 14.7:1, muted/background 7.2:1, white on primary 15.8:1. Accent (yellow) is a fill under ink, never text.
  * Delivery time and return window come from the tenant's data; no prices or counts typed here.
  */
 export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
   const delivery = deliveryRange(base.shipping);
   const returns = `${returnDays(base.returns_days)} dni na zwrot`;
   return {
-    // Text name in the heading font: the old logo file is forest green and would clash with the palette.
-    logo: undefined,
+    logo: "/stores/store2/logo.svg",
+    favicon: "/stores/store2/favicon.svg",
     colors: {
-      background: "#f4f1fa",
+      background: "#eef9ff",
       surface: "#ffffff",
-      text: "#241f33",
-      muted: "#5f5873",
-      primary: "#5b3a8c",
-      secondary: "#472b70",
-      accent: "#f2b441",
+      text: "#15271a",
+      muted: "#41584a",
+      primary: "#15271a",
+      secondary: "#1f3a27",
+      accent: "#f9df2c",
     },
-    typography: { heading: "Sora", body: "Nunito Sans" },
-    radius: 16,
-    layout: { hero: "photo", cards: "plain" },
+    typography: { heading: "Bricolage Grotesque", body: "Bricolage Grotesque" },
+    radius: 28,
     copy: {
       hero: {
         eyebrow: "",
-        headline: "Legowiska, maty do lizania i szelki dla psa",
+        headline: "Mapa psich przyjemności.",
         subheadline: "Legowiska, mata do lizania i szelki dla psa. Wysyłka z Chin w 4–9 dni.",
         cta_primary: "Zobacz produkty",
       },

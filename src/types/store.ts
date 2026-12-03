@@ -25,6 +25,8 @@ export type TenantShippingRegion = {
 
 export type TenantTheme = {
   logo?: string;
+  /** SVG shown in the browser tab; absent = the shared favicon.ico. */
+  favicon?: string;
   colors?: {
     primary?: string;
     secondary?: string;
