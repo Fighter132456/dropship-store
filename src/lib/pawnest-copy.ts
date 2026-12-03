@@ -46,13 +46,12 @@ export const PAWNEST_CATEGORIES: PawNestCategoryCopy[] = [
     placeholder_path: "https://placehold.co/640x480/2D6A4F/F7F5F0?text=GPS",
   },
   {
-    slug: "slow-feeder",
-    nav_pl: "Miski slow-feeder",
-    hero_title: "Wolniejsze jedzenie, mniej pośpiechu",
-    hero_teaser:
-      "Miseczki spowalniające jedzenie pomagają psom i kotom jeść spokojniej — także przy wrażliwym żołądku.",
-    image_alt: "Miska slow-feeder dla psa lub kota — PawNest",
-    placeholder_path: "https://placehold.co/640x480/1B4332/F7F5F0?text=Slow+feeder",
+    slug: "maty-do-lizania",
+    nav_pl: "Maty do lizania",
+    hero_title: "Mata do lizania dla psa",
+    hero_teaser: "Zielona mata z silikonu z przyssawkami na spodzie.",
+    image_alt: "Mata do lizania dla psa — PawNest",
+    placeholder_path: "https://placehold.co/640x480/2D6A4F/F7F5F0?text=Mata+do+lizania",
   },
   {
     slug: "legowiska",
