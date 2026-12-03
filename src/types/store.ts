@@ -109,6 +109,10 @@ export type Tenant = {
 export type ProductImage = {
   url: string;
   alt?: string;
+  /** Absent = a photo (every entry written before videos). */
+  type?: "video";
+  /** Still frame of a video, shown before it plays. */
+  poster?: string;
 };
 
 export type Product = {

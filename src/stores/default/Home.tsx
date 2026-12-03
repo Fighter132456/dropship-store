@@ -1,0 +1,94 @@
+import { FaqSection } from "@/components/FaqSection";
+import { JsonLd } from "@/components/JsonLd";
+import { ProductCard } from "@/components/ProductCard";
+import { Reveal } from "@/components/Reveal";
+import { StoreHero } from "@/components/StoreHero";
+import { StoreShell } from "@/components/StoreShell";
+import { TrustStrip } from "@/components/TrustStrip";
+import { isPolishLegal } from "@/lib/legal-content";
+import { getFaqItems } from "@/lib/faq-content";
+import { mainPhoto } from "@/lib/media";
+import { homePageH1 } from "@/lib/seo-meta";
+import { buildFaqPageSchema, buildItemListSchema } from "@/lib/schema";
+import { getSiteOrigin } from "@/lib/site-url";
+import type { HomeViewProps } from "@/stores/types";
+
+/** The shared home page: used by every store without its own `Home` view. */
+export async function DefaultHome({ tenant, products }: HomeViewProps) {
+  const siteOrigin = await getSiteOrigin(tenant);
+  const faqItems = getFaqItems(tenant, siteOrigin);
+  const faqSchema = buildFaqPageSchema(faqItems);
+
+  const itemListSchema =
+    products.length > 0 ? buildItemListSchema(products, siteOrigin) : null;
+  const homeH1 = homePageH1(tenant);
+  const primary = tenant.theme_json.colors?.primary ?? "#2563eb";
+  const polish = isPolishLegal(tenant);
+  const valueLine =
+    tenant.theme_json.copy?.hero?.subheadline ?? tenant.theme_json.copy?.tagline;
+
+  const plainCards = tenant.theme_json.layout?.cards === "plain";
+  const hasHero = Boolean(tenant.theme_json.copy?.hero?.headline);
+  const heroProduct = products.find((p) => mainPhoto(p));
+
+  return (
+    <StoreShell tenant={tenant}>
+      <JsonLd data={faqSchema} />
+      {itemListSchema ? <JsonLd data={itemListSchema} /> : null}
+      {hasHero ? (
+        <>
+          <StoreHero tenant={tenant} heroProduct={heroProduct} homeH1={homeH1} primary={primary} products={products} />
+          <TrustStrip items={tenant.theme_json.trust_strip ?? []} primary={primary} />
+        </>
+      ) : null}
+      <main id="products" className="mx-auto w-full max-w-6xl flex-1 scroll-mt-4 px-4 py-8">
+        {hasHero ? (
+          <h2 className="mb-6 text-3xl font-semibold">{polish ? "Nasze produkty" : "Our products"}</h2>
+        ) : (
+          <>
+            <h1 className="max-w-3xl text-3xl font-bold leading-tight">{homeH1}</h1>
+            {valueLine ? (
+              <p className="mb-6 mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
+                {valueLine}
+              </p>
+            ) : (
+              <div className="mb-6" />
+            )}
+          </>
+        )}
+        {products.length > 0 ? (
+          <div
+            className={
+              plainCards
+                ? "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-3"
+                : "flex flex-wrap justify-center gap-4 sm:gap-6"
+            }
+          >
+            {products.map((product) => (
+              <Reveal
+                key={product.id}
+                className={
+                  plainCards
+                    ? "flex [&>*]:w-full"
+                    : "flex w-[calc((100%-1rem)/2)] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] [&>*]:w-full"
+                }
+              >
+                <ProductCard
+                  product={product}
+                  primaryColor={primary}
+                  polish={polish}
+                  variant={plainCards ? "plain" : "framed"}
+                />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <p className="text-slate-600">
+            {polish ? "Produkty pojawią się wkrótce." : "No products available yet."}
+          </p>
+        )}
+        <FaqSection tenant={tenant} />
+      </main>
+    </StoreShell>
+  );
+}

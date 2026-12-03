@@ -1,5 +1,9 @@
 import type { Tenant } from "@/types/store";
 
+/** Shown on the page and in the FAQ schema: one text, so they cannot disagree. No product facts here: products change. */
+export const PET_SIZING_ANSWER =
+  "Wymiary, jeśli je znamy, podajemy w opisie produktu. Przed zakupem zmierz psa (obwód klatki piersiowej dla szelek, długość ciała dla legowiska) i porównaj z opisem. W razie wątpliwości napisz do obsługi — pomożemy wybrać rozmiar.";
+
 export type FaqItemContent = {
   id: string;
   question: string;
@@ -85,7 +89,7 @@ function pawnestFaqItems(tenant: Tenant, siteOrigin: string): FaqItemContent[] {
       id: "pet-sizing",
       question: "Jak dobrać rozmiar szelek lub legowiska?",
       schemaAnswer:
-        "Tabela rozmiarów nie jest jeszcze dostępna, dlatego nie podajemy wymiarów w centymetrach. W sklepie są obecnie legowisko w rozmiarze M i szelki w rozmiarze L. Przed zakupem zmierz psa (obwód klatki piersiowej dla szelek, długość ciała dla legowiska) i napisz do obsługi — pomożemy wybrać rozmiar.",
+        PET_SIZING_ANSWER,
     },
   ];
 }

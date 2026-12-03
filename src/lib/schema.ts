@@ -1,5 +1,6 @@
 import type { FaqItemContent } from "@/lib/faq-content";
 import { isPolishLegal } from "@/lib/legal-content";
+import { photos } from "@/lib/media";
 import type { Product, Tenant } from "@/types/store";
 
 type JsonLd = Record<string, unknown>;
@@ -139,7 +140,7 @@ export function buildProductSchema(
   currency = "PLN",
 ): JsonLd {
   const productUrl = `${siteOrigin}/products/${product.id}`;
-  const images = product.images_json.map((img) => img.url).filter(Boolean);
+  const images = photos(product).map((img) => img.url);
   const polish = isPolishLegal(tenant);
 
   const schema: JsonLd = {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { mainPhoto } from "@/lib/media";
 import type { Product, Tenant } from "@/types/store";
 
 type StoreHeroProps = {
@@ -13,7 +14,7 @@ type StoreHeroProps = {
 /** First screen: headline, one true line, one button, a real product photo. Reads only theme tokens. */
 export function StoreHero({ tenant, heroProduct, homeH1, primary, products }: StoreHeroProps) {
   const hero = tenant.theme_json.copy?.hero;
-  const image = heroProduct?.images_json[0];
+  const image = heroProduct && mainPhoto(heroProduct);
   const accent = tenant.theme_json.colors?.accent;
   const variant = tenant.theme_json.layout?.hero;
 
@@ -70,7 +71,7 @@ export function StoreHero({ tenant, heroProduct, homeH1, primary, products }: St
     }
 
     const row = (products?.length ? products : heroProduct ? [heroProduct] : [])
-      .filter((p) => p.images_json[0])
+      .filter((p) => mainPhoto(p))
       .slice(0, 3);
     return (
       <section className="mx-auto w-full max-w-6xl px-4 py-10 text-center md:py-16">
@@ -84,8 +85,8 @@ export function StoreHero({ tenant, heroProduct, homeH1, primary, products }: St
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={p.images_json[0].url}
-                  alt={p.images_json[0].alt ?? p.title}
+                  src={mainPhoto(p)!.url}
+                  alt={mainPhoto(p)!.alt ?? p.title}
                   className="h-full w-full object-cover"
                 />
               </li>

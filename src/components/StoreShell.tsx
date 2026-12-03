@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Tenant } from "@/types/store";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { storeChrome } from "@/stores/chrome";
 
 type StoreShellProps = {
   tenant: Tenant;
@@ -9,6 +8,7 @@ type StoreShellProps = {
 };
 
 export function StoreShell({ tenant, children }: StoreShellProps) {
+  const { Header, Footer } = storeChrome(tenant.slug);
   return (
     <>
       <Header tenant={tenant} />

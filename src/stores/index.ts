@@ -1,0 +1,10 @@
+import { DefaultHome } from "@/stores/default/Home";
+import { DefaultProduct } from "@/stores/default/Product";
+import type { StoreViews } from "@/stores/types";
+
+/** Pages a store draws itself, by tenant slug. Colours and copy live in src/stores/<slug>/theme.ts, registered in src/themes/index.ts. */
+const VIEWS: Record<string, Partial<StoreViews>> = {};
+
+export function storeViews(slug: string): StoreViews {
+  return { Home: DefaultHome, Product: DefaultProduct, ...VIEWS[slug] };
+}

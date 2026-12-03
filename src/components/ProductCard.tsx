@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/types/store";
 import { formatPrice } from "@/lib/format";
+import { mainPhoto } from "@/lib/media";
 
 type ProductCardProps = {
   product: Product;
@@ -11,7 +12,7 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product, primaryColor = "#2563eb", polish = false, variant = "framed" }: ProductCardProps) {
-  const image = product.images_json[0];
+  const image = mainPhoto(product);
   const plain = variant === "plain";
 
   return (

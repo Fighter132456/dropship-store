@@ -5,6 +5,7 @@ import {
   getFaqIntro,
   getFaqItems,
   getTenantSupportEmail,
+  PET_SIZING_ANSWER,
 } from "@/lib/faq-content";
 import { getSiteOrigin } from "@/lib/site-url";
 import type { Tenant } from "@/types/store";
@@ -75,14 +76,7 @@ function renderFaqAnswer(
         </>
       );
     case "pet-sizing":
-      return (
-        <>
-          Zmierz obwód szyi lub klatki piersiowej (szelki) oraz długość ciała w pozycji
-          leżącej (legowisko) i porównaj z tabelą na karcie produktu. Zostaw miejsce na dwa
-          palce między paskiem a skórą. W razie wątpliwości napisz do obsługi przed zakupem
-          — podpowiemy na podstawie rasy i wagi.
-        </>
-      );
+      return <>{PET_SIZING_ANSWER}</>;
     case "terms":
       return (
         <>
