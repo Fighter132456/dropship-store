@@ -10,7 +10,7 @@ import { StoreShell } from "@/components/StoreShell";
 import { getFaqItems } from "@/lib/faq-content";
 import { formatPrice } from "@/lib/format";
 import { isPolishLegal } from "@/lib/legal-content";
-import { mainPhoto } from "@/lib/media";
+import { mainPhoto, photos } from "@/lib/media";
 import { buildFaqPageSchema, buildItemListSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import type { HomeViewProps } from "@/stores/types";
@@ -57,7 +57,8 @@ export async function Store1Home({ tenant, products }: HomeViewProps) {
             {products.length > 0 ? (
               <div className={lead ? styles.grid : styles.row}>
                 {products.map((product, index) => {
-                  const photo = mainPhoto(product);
+                  // the hoop already shows this product's main photo: its card takes the next shot, so the page never repeats a picture
+                  const photo = (product === star && photos(product)[1]) || mainPhoto(product);
                   return (
                     <Reveal key={product.id} className={lead && index === 0 ? `${styles.cell} ${styles.lead}` : styles.cell} delay={(index % 4) * 0.06}>
                       <Link href={`/products/${product.id}`} className={styles.card}>
