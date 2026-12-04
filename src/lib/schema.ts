@@ -1,5 +1,7 @@
 import type { FaqItemContent } from "@/lib/faq-content";
 import { isPolishLegal } from "@/lib/legal-content";
+import { photos } from "@/lib/media";
+import { deliveryRange, returnDays } from "@/themes/facts";
 import type { Product, Tenant } from "@/types/store";
 
 type JsonLd = Record<string, unknown>;
@@ -94,19 +96,22 @@ export function buildProductBreadcrumbSchema(
   };
 }
 
-function merchantReturnPolicy(siteOrigin: string, polish: boolean): JsonLd {
+function merchantReturnPolicy(siteOrigin: string, polish: boolean, days: number): JsonLd {
   return {
     "@type": "MerchantReturnPolicy",
     merchantReturnLink: `${siteOrigin}/refund-policy`,
     applicableCountry: polish ? "PL" : "US",
     returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-    merchantReturnDays: 14,
+    merchantReturnDays: days,
     returnMethod: "https://schema.org/ReturnByMail",
     returnFees: "https://schema.org/ReturnShippingFees",
   };
 }
 
-function offerShippingDetails(polish: boolean): JsonLd {
+/** Only what the tenant's data states: one delivery range, or nothing (search engines must not promise more than the page). */
+function offerShippingDetails(polish: boolean, shipping: Tenant["theme_json"]["shipping"]): JsonLd | null {
+  const range = deliveryRange(shipping)?.match(/(\d+)–(\d+)/);
+  if (!range) return null;
   const region = polish
     ? { "@type": "DefinedRegion", addressCountry: ["PL", "DE", "FR", "NL", "ES", "IT"] }
     : { "@type": "DefinedRegion", addressCountry: "US" };
@@ -116,18 +121,7 @@ function offerShippingDetails(polish: boolean): JsonLd {
     shippingDestination: region,
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
-      handlingTime: {
-        "@type": "QuantitativeValue",
-        minValue: 1,
-        maxValue: 3,
-        unitCode: "DAY",
-      },
-      transitTime: {
-        "@type": "QuantitativeValue",
-        minValue: 5,
-        maxValue: 14,
-        unitCode: "DAY",
-      },
+      transitTime: { "@type": "QuantitativeValue", minValue: Number(range[1]), maxValue: Number(range[2]), unitCode: "DAY" },
     },
   };
 }
@@ -139,8 +133,9 @@ export function buildProductSchema(
   currency = "PLN",
 ): JsonLd {
   const productUrl = `${siteOrigin}/products/${product.id}`;
-  const images = product.images_json.map((img) => img.url).filter(Boolean);
+  const images = photos(product).map((img) => img.url);
   const polish = isPolishLegal(tenant);
+  const shipping = offerShippingDetails(polish, tenant.theme_json.shipping);
 
   const schema: JsonLd = {
     "@context": "https://schema.org",
@@ -164,8 +159,8 @@ export function buildProductSchema(
         name: tenant.name,
         url: siteOrigin,
       },
-      shippingDetails: offerShippingDetails(polish),
-      hasMerchantReturnPolicy: merchantReturnPolicy(siteOrigin, polish),
+      ...(shipping ? { shippingDetails: shipping } : {}),
+      hasMerchantReturnPolicy: merchantReturnPolicy(siteOrigin, polish, returnDays(tenant.theme_json.returns_days)),
     },
   };
 

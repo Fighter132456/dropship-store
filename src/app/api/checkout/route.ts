@@ -55,7 +55,8 @@ export async function POST(request: Request) {
       });
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    // return the buyer to the address they bought on: one deployment serves every store
+    const appUrl = new URL(request.url).origin;
     const stripe = getStripe();
 
     const orderItems = items.map((item) => ({

@@ -2,30 +2,32 @@ import type { TenantTheme } from "@/types/store";
 import { deliveryRange, returnDays } from "@/themes/facts";
 
 /**
- * Store 1 look: "Ciepły dom" (owner-approved direction).
- * Merged over theme_json from the database by getTenant(); shared components only read tokens.
- * Contrast: text/background 13.2:1, muted/background 5.4:1, white on primary 7.5:1, accent on white 5.7:1.
+ * Store 1 (Kudlo) look: "Makatka" (owner-approved direction D): a cross-stitched kitchen hanging, white linen, red and cobalt thread.
+ * Merged over theme_json by getTenant(); the store's own views are in this folder, cart and legal pages take these tokens.
+ * Contrast: text/background 15.7:1, muted/background 8.2:1, white on primary 10.6:1, accent on white 6.3:1.
  * Delivery time and return window come from the tenant's data, never typed here: no prices or counts either.
  */
 export function store1Theme(base: TenantTheme): Partial<TenantTheme> {
   const delivery = deliveryRange(base.shipping);
   const returns = `${returnDays(base.returns_days)} dni na zwrot`;
   return {
+    logo: "/stores/store1/logo.svg",
+    favicon: "/stores/store1/favicon.svg",
     colors: {
-      background: "#f7f1e8",
+      background: "#ffffff",
       surface: "#ffffff",
-      text: "#1f2a26",
-      muted: "#5d655f",
-      primary: "#2f5d50",
-      secondary: "#244a40",
-      accent: "#a84a25",
+      text: "#13204a",
+      muted: "#47517a",
+      primary: "#163a8a",
+      secondary: "#102b68",
+      accent: "#c1121f",
     },
-    typography: { heading: "Fraunces", body: "Nunito Sans" },
-    radius: 16,
+    typography: { heading: "Alegreya Sans", body: "Alegreya Sans" },
+    radius: 6,
     copy: {
       hero: {
-        headline: "Akcesoria dla psów i kotów: zabawa, pielęgnacja, karmienie",
-        subheadline: delivery ? `Dostawa w ${delivery} i ${returns}.` : `Masz ${returns}.`,
+        headline: "Dom pełen łap.",
+        subheadline: `Akcesoria dla psów i kotów: zabawa, pielęgnacja, karmienie. ${delivery ? `Dostawa w ${delivery}.` : `Masz ${returns}.`}`,
         cta_primary: "Zobacz produkty",
       },
     },
