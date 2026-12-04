@@ -13,7 +13,7 @@ export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
   const range = deliveryRange(base.shipping);
   const delivery = range ?? (typeof display === "string" ? display : null);
   // the hero says only what the tenant data says
-  const shipped = range ? ` Wysyłka z Chin w ${range}.` : delivery ? ` ${delivery.replace(/\.$/, "")}.` : "";
+  const shipped = range ? ` Wysyłka z Chin w ${range}.` : delivery ? ` Dostawa: ${delivery.replace(/\.$/, "")}.` : "";
   const returns = `${returnDays(base.returns_days)} dni na zwrot`;
   return {
     logo: "/stores/store2/logo.svg",

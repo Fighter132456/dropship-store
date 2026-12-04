@@ -19,7 +19,6 @@ def load_env() -> dict[str, str]:
         key, value = line.split("=", 1)
         vals[key.strip()] = value.strip().strip("\r")
 
-    vals["NEXT_PUBLIC_APP_URL"] = "https://store1.fighter132456.pl"
     vals["N8N_ORDER_FULFILL_WEBHOOK_URL"] = (
         "https://n8n.fighter132456.pl/webhook/store-order-fulfill"
     )
