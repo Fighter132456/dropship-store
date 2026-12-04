@@ -26,8 +26,12 @@ export async function POST(request: Request) {
     }
 
     const tenant = await getTenant();
-    if (salesClosed(process.env.STRIPE_SECRET_KEY, tenant?.theme_json)) {
-      const polish = !tenant || isPolishLegal(tenant);
+    if (!tenant) {
+      console.error("[checkout] tenant could not be read");
+      return NextResponse.json({ error: "Sklep chwilowo niedostępny. Spróbuj za chwilę." }, { status: 503 });
+    }
+    if (salesClosed(process.env.STRIPE_SECRET_KEY, tenant.theme_json)) {
+      const polish = isPolishLegal(tenant);
       return NextResponse.json({ error: polish ? "Ten sklep nie przyjmuje jeszcze płatności." : "This store is not taking payments yet." }, { status: 403 });
     }
 
@@ -46,7 +50,7 @@ export async function POST(request: Request) {
 
     for (const item of items) {
       const product = productMap.get(item.productId);
-      if (!product || item.qty < 1) {
+      if (!product || !Number.isInteger(item.qty) || item.qty < 1) {
         return NextResponse.json({ error: "Invalid cart item" }, { status: 400 });
       }
 
@@ -93,7 +97,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: session.url });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Checkout failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+    // the cause (database, Stripe, settings) goes to the log; the buyer's screen gets no internals
+    console.error("[checkout]", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Nie udało się rozpocząć płatności. Spróbuj ponownie." }, { status: 500 });
   }
 }

@@ -15,6 +15,8 @@ test("live money needs a launched store", async () => {
   assert.equal(salesClosed("rk_live_x", undefined), true);
   assert.equal(salesClosed("sk_live_x", { launched: "true" }), true);
   assert.equal(salesClosed("sk_live_x", { launched: true }), false);
+  assert.equal(salesClosed(" sk_live_x", {}), true);
+  assert.equal(salesClosed('"sk_live_x"', {}), true);
 });
 
 test("test payments stay open", async () => {
