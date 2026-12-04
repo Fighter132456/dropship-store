@@ -39,3 +39,28 @@ for (const raw of ["null", "{}", '"x"', "42"]) {
     assert.equal(readCartSnapshot(), first);
   });
 }
+
+type PaidModule = {
+  knownItems: (items: { productId: string; qty: number }[], ids: string[]) => unknown[];
+  clearPaidCart: (sessionId: string) => void;
+  writeCart: (items: { productId: string; qty: number }[]) => void;
+};
+
+test("knownItems drops entries of products the store no longer sells", async () => {
+  const { knownItems } = (await load()) as unknown as PaidModule;
+  assert.deepEqual(knownItems([{ productId: "a", qty: 1 }, { productId: "gone", qty: 1 }], ["a"]), [{ productId: "a", qty: 1 }]);
+});
+
+test("clearPaidCart empties the cart once per paid session", async () => {
+  const stored = new Map<string, string>();
+  const g = globalThis as Record<string, unknown>;
+  g.window = { dispatchEvent: () => true };
+  g.localStorage = { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => void stored.set(k, v) };
+  const { clearPaidCart, writeCart } = (await load()) as unknown as PaidModule;
+  writeCart([{ productId: "a", qty: 2 }]);
+  clearPaidCart("cs_test_1");
+  assert.equal(stored.get("dropship-cart"), "[]");
+  writeCart([{ productId: "b", qty: 1 }]);
+  clearPaidCart("cs_test_1");
+  assert.match(stored.get("dropship-cart")!, /"b"/);
+});

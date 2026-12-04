@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { PurchaseTracker } from "@/components/PurchaseTracker";
+import { clearPaidCart } from "@/lib/cart-store";
 import { DOWNLOAD_LIMIT } from "@/lib/digital";
 import type { Downloads } from "@/lib/downloads";
 
@@ -17,6 +19,10 @@ export function PurchaseSuccess({ sessionId, primaryColor, polish = false, downl
   // a made-up or another store's session id must not be told its payment went through
   const unpaid = downloads?.refusal === "unpaid" || downloads?.refusal === "not_found";
   const saving = downloads?.refusal === "pending";
+  const paid = Boolean(downloads && (!downloads.refusal || saving));
+  useEffect(() => {
+    if (paid && sessionId) clearPaidCart(sessionId);
+  }, [paid, sessionId]);
   return (
     <>
       <PurchaseTracker sessionId={sessionId} />

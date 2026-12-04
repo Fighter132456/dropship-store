@@ -24,7 +24,7 @@ export function homePageTitle(tenant: Tenant): string {
   if (tenant.slug === "store1") {
     return `${tenant.name} — akcesoria dla psów i kotów`;
   }
-  const tagline = tenant.theme_json.copy?.tagline?.replace(/[.s]+$/, "");
+  const tagline = tenant.theme_json.copy?.tagline?.replace(/[.\s]+$/, "");
   return tagline ? `${tenant.name} — ${tagline}` : tenant.name;
 }
 

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CartItem, Product } from "@/types/store";
-import { readCartSnapshot, subscribeCart } from "@/lib/cart-store";
+import { knownItems, readCartSnapshot, subscribeCart, writeCart } from "@/lib/cart-store";
 import { consentText, isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 
@@ -23,6 +23,14 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
   const [consent, setConsent] = useState(false);
 
   const productMap = new Map(products.map((p) => [p.id, p]));
+
+  useEffect(() => {
+    // an empty list may be a failed read, never a reason to empty the cart
+    const stored = readCartSnapshot();
+    if (!products.length) return;
+    const kept = knownItems(stored, products.map((p) => p.id));
+    if (kept.length !== stored.length) writeCart(kept);
+  }, [products, items]);
 
   const lines = items
     .map((item) => {
