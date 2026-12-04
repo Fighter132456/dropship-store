@@ -4,6 +4,7 @@ import { CartView } from "@/components/CartView";
 import { StoreShell } from "@/components/StoreShell";
 import { isPolishLegal } from "@/lib/legal-content";
 import { getProductsForCurrentTenant } from "@/lib/products";
+import { salesClosed } from "@/lib/sales";
 import { noIndexMetadata } from "@/lib/seo-meta";
 import { getTenant } from "@/lib/tenant";
 import { notFound } from "next/navigation";
@@ -31,7 +32,7 @@ export default async function CartPage() {
             {polish ? "Kontynuuj zakupy" : "Continue shopping"}
           </Link>
         </div>
-        <CartView products={products} primaryColor={primary} polish={polish} />
+        <CartView products={products} primaryColor={primary} polish={polish} closed={salesClosed(process.env.STRIPE_SECRET_KEY, tenant.theme_json)} />
       </main>
     </StoreShell>
   );

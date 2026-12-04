@@ -10,9 +10,11 @@ type CartViewProps = {
   products: Product[];
   primaryColor?: string;
   polish?: boolean;
+  /** The store takes no payment yet: say so before the buyer tries. */
+  closed?: boolean;
 };
 
-export function CartView({ products, primaryColor = "#2563eb", polish = false }: CartViewProps) {
+export function CartView({ products, primaryColor = "#2563eb", polish = false, closed = false }: CartViewProps) {
   const checkoutFailed = polish ? "Nie udało się rozpocząć płatności" : "Checkout failed";
   const items = useSyncExternalStore(subscribeCart, readCartSnapshot, () => []);
   const [loading, setLoading] = useState(false);
@@ -91,11 +93,12 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false }:
       </div>
 
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {closed ? <p className="text-sm">{polish ? "Ten sklep nie przyjmuje jeszcze płatności." : "This store is not taking payments yet."}</p> : null}
 
       <button
         type="button"
         onClick={handleCheckout}
-        disabled={loading}
+        disabled={loading || closed}
         className="w-full rounded-lg px-6 py-3 text-sm font-semibold text-white disabled:opacity-60"
         style={{ backgroundColor: primaryColor }}
       >
