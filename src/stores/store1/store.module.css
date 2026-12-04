@@ -2,6 +2,7 @@
 /* linen weave over the whole page; the red cloth and footer paint over it */
 :global(body):has(.header) { background-image: radial-gradient(rgb(22 58 138 / 0.09) 1px, transparent 1.5px); background-size: 9px 9px; }
 .header > a:last-child { outline: 2px dashed rgb(255 255 255 / 0.8); outline-offset: -5px; }
+.header > a:last-child:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #163a8a; }
 .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 18px 20px; }
 .logo { display: inline-flex; align-items: center; min-height: 44px; min-width: 0; }
 .logo img { width: 250px; height: auto; }

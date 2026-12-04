@@ -7,7 +7,8 @@ import { legalPageTitle } from "@/lib/legal-content";
 
 export function tenantOgImageUrl(tenant: Tenant, siteOrigin: string): string | undefined {
   const logo = tenant.theme_json.logo;
-  if (!logo) {
+  // share previews cannot draw SVG; without a raster picture they get the text card
+  if (!logo || /\.svg(\?|$)/i.test(logo)) {
     return undefined;
   }
   return logo.startsWith("http") ? logo : `${siteOrigin}${logo}`;

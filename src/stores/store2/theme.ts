@@ -10,7 +10,10 @@ import { deliveryRange, returnDays } from "@/themes/facts";
 export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
   // no single "dni roboczych" range to extract: show the tenant's own sentence as written
   const display: unknown = base.shipping?.display_pl;
-  const delivery = deliveryRange(base.shipping) ?? (typeof display === "string" ? display : null);
+  const range = deliveryRange(base.shipping);
+  const delivery = range ?? (typeof display === "string" ? display : null);
+  // the hero says only what the tenant data says
+  const shipped = range ? ` Wysyłka z Chin w ${range}.` : delivery ? ` ${delivery.replace(/\.$/, "")}.` : "";
   const returns = `${returnDays(base.returns_days)} dni na zwrot`;
   return {
     logo: "/stores/store2/logo.svg",
@@ -30,7 +33,7 @@ export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
       hero: {
         eyebrow: "",
         headline: "Mapa psich przyjemności.",
-        subheadline: "Legowiska, mata do lizania i szelki dla psa. Wysyłka z Chin w 4–9 dni.",
+        subheadline: `Legowiska, mata do lizania i szelki dla psa.${shipped}`,
         cta_primary: "Zobacz produkty",
       },
     },

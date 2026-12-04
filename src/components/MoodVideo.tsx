@@ -9,8 +9,13 @@ import type { TenantTheme } from "@/types/store";
  */
 export function MoodVideo({ video, polish }: { video: TenantTheme["mood_video"]; polish: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // plays only while on screen, so a visitor who never scrolls to it downloads nothing
   useEffect(() => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) ref.current?.play().catch(() => undefined);
+    const v = ref.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => undefined) : v.pause()), { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
   }, []);
   // theme data is unchecked JSON: only https addresses are played or linked
   const https = (v: unknown) => (typeof v === "string" && v.startsWith("https://") ? v : undefined);
@@ -20,7 +25,7 @@ export function MoodVideo({ video, polish }: { video: TenantTheme["mood_video"];
   const credit = `${polish ? "Ujęcie nastrojowe" : "Mood footage"}: ${String(video?.credit ?? "")}`;
   return (
     <figure className="mx-auto w-full max-w-5xl px-4 py-10">
-      <video ref={ref} src={src} poster={https(video?.poster)} muted loop playsInline controls preload="none" className="aspect-video w-full rounded-2xl object-cover" />
+      <video ref={ref} src={src} poster={https(video?.poster)} muted loop playsInline controls preload={https(video?.poster) ? "none" : "metadata"} className="aspect-video w-full rounded-2xl object-cover" />
       <figcaption className="mt-2 text-sm opacity-80">
         {source ? (
           <a href={source} rel="nofollow noopener" target="_blank" className="underline">

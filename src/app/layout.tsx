@@ -25,24 +25,28 @@ const geistMono = Geist_Mono({
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
+  preload: false, // per store: fetched only where its theme uses it
   display: "swap",
 });
 
 const nunitoSans = Nunito_Sans({
   variable: "--font-nunito-sans",
   subsets: ["latin", "latin-ext"],
+  preload: false, // per store: fetched only where its theme uses it
   display: "swap",
 });
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin", "latin-ext"],
+  preload: false, // per store: fetched only where its theme uses it
   display: "swap",
 });
 
 const alegreya = Alegreya_Sans({
   variable: "--font-alegreya",
   subsets: ["latin", "latin-ext"],
+  preload: false, // per store: fetched only where its theme uses it
   weight: ["500", "700", "900"],
   display: "swap",
 });
@@ -50,6 +54,7 @@ const alegreya = Alegreya_Sans({
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin", "latin-ext"],
+  preload: false, // per store: fetched only where its theme uses it
   display: "swap",
 });
 
