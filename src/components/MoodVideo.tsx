@@ -13,7 +13,22 @@ export function MoodVideo({ video, polish }: { video: TenantTheme["mood_video"];
   useEffect(() => {
     const v = ref.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => undefined) : v.pause()), { threshold: 0.25 });
+    // a film the visitor paused stays paused when it comes back on screen
+    let onScreen = false;
+    let pausedByVisitor = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          onScreen = true;
+          if (!pausedByVisitor) v.play().catch(() => undefined);
+        } else if (onScreen) {
+          onScreen = false;
+          pausedByVisitor = v.paused;
+          v.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
     io.observe(v);
     return () => io.disconnect();
   }, []);

@@ -4,6 +4,7 @@ import { formatPrice } from "@/lib/format";
 import { isPolishLegal } from "@/lib/legal-content";
 import type { LegalPageId } from "@/lib/legal-content";
 import { legalPageTitle } from "@/lib/legal-content";
+import { returnDays } from "@/themes/facts";
 
 export function tenantOgImageUrl(tenant: Tenant, siteOrigin: string): string | undefined {
   const logo = tenant.theme_json.logo;
@@ -41,7 +42,7 @@ export function productMetaDescription(product: Product, tenant: Tenant): string
   const snippet = product.description?.replace(/\s+/g, " ").trim().slice(0, 100);
   if (isPolishLegal(tenant)) {
     const lead = snippet ? `${snippet}… ` : "";
-    return `${lead}${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot 14 dni.`;
+    return `${lead}${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot ${returnDays(tenant.theme_json.returns_days)} dni.`;
   }
   const lead = snippet ? `${snippet}… ` : "";
   return `${lead}${product.title} — from ${price}. Shop at ${tenant.name}.`;
