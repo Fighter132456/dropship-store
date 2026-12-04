@@ -1,3 +1,4 @@
+import { isDigital } from "@/lib/digital";
 import type { FaqItemContent } from "@/lib/faq-content";
 import { isPolishLegal } from "@/lib/legal-content";
 import { photos } from "@/lib/media";
@@ -135,7 +136,7 @@ export function buildProductSchema(
   const productUrl = `${siteOrigin}/products/${product.id}`;
   const images = photos(product).map((img) => img.url);
   const polish = isPolishLegal(tenant);
-  const shipping = offerShippingDetails(polish, tenant.theme_json.shipping);
+  const shipping = isDigital(product) ? null : offerShippingDetails(polish, tenant.theme_json.shipping);
 
   const schema: JsonLd = {
     "@context": "https://schema.org",

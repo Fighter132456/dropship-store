@@ -64,7 +64,6 @@ export function PurchaseTracker({ sessionId }: PurchaseTrackerProps) {
         window.umami?.track("purchase", {
           revenue: data.total_cents / 100,
           currency: (data.currency ?? "pln").toUpperCase(),
-          checkout_session: id,
         });
       } catch {
         // Analytics must not break checkout success UX

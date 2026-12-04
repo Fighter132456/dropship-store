@@ -18,7 +18,7 @@ export async function DefaultProduct({ tenant, product }: ProductViewProps) {
   const breadcrumbSchema = buildProductBreadcrumbSchema(tenant, product, siteOrigin);
   const polish = isPolishLegal(tenant);
 
-  const { delivery: deliveryLine, returnsDays, safety } = productFacts(tenant);
+  const { delivery: deliveryLine, returns, safety } = productFacts(tenant, product);
 
   return (
     <StoreShell tenant={tenant}>
@@ -46,8 +46,7 @@ export async function DefaultProduct({ tenant, product }: ProductViewProps) {
                 </li>
               ) : null}
               <li>
-                <strong>{polish ? "Zwroty:" : "Returns:"}</strong>{" "}
-                {polish ? `${returnsDays} dni na zwrot` : `${returnsDays} days to return`}
+                <strong>{polish ? "Zwroty:" : "Returns:"}</strong> {returns}
               </li>
             </ul>
             {product.description ? (

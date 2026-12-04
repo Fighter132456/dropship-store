@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { createPaidOrderFromSession } from "@/lib/orders";
-import { triggerOrderFulfill } from "@/lib/n8n";
+import { fulfilPaidSession } from "@/lib/fulfil";
 import { getStripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -28,25 +27,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: message }, { status: 400 });
   }
 
-  if (event.type !== "checkout.session.completed") {
+  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
     return NextResponse.json({ received: true, ignored: event.type });
   }
 
   const session = event.data.object as Stripe.Checkout.Session;
-  if (session.payment_status !== "paid" && session.status !== "complete") {
+  // a completed session with a delayed payment method is not money yet
+  if (session.payment_status === "unpaid") {
     return NextResponse.json({ received: true, skipped: "unpaid session" });
   }
 
   try {
-    const { order, created } = await createPaidOrderFromSession(session);
-
-    if (created) {
-      try {
-        await triggerOrderFulfill(order);
-      } catch (triggerErr) {
-        console.error("[stripe webhook] n8n trigger failed:", triggerErr);
-      }
-    }
+    const { order, created } = await fulfilPaidSession(session);
 
     return NextResponse.json({
       received: true,

@@ -17,7 +17,7 @@ const SLIDE = "aspect-square bg-white p-3 border-[14px] border-solid border-[#16
 export async function Store1Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const polish = isPolishLegal(tenant);
-  const { delivery, returnsDays, safety } = productFacts(tenant);
+  const { delivery, returns, safety } = productFacts(tenant, product);
 
   return (
     <StoreShell tenant={tenant}>
@@ -35,7 +35,7 @@ export async function Store1Product({ tenant, product }: ProductViewProps) {
           <AddToCartButton productId={product.id} polish={polish} className={styles.button} />
           <ul className={styles.facts}>
             {delivery ? <li>{polish ? "Dostawa" : "Delivery"}: {delivery}</li> : null}
-            <li>{polish ? `${returnsDays} dni na zwrot` : `${returnsDays} days to return`}</li>
+            <li>{returns}</li>
             <li>{polish ? "Płatność przez Stripe" : "Payment by Stripe"}</li>
           </ul>
           {product.description

@@ -28,6 +28,9 @@ function privacyUrl(siteOrigin: string): string {
 }
 
 function deliverySchemaAnswer(tenant: Tenant): string {
+  if (tenant.theme_json.legal_flags?.digital_only) {
+    return "To pliki do pobrania: dostęp dostajesz od razu po zapłacie, na stronie potwierdzenia i w e-mailu. Nic nie wysyłamy pocztą.";
+  }
   const display =
     tenant.theme_json.shipping?.display_pl ??
     "Standardowa wysyłka na teren Polski i UE zwykle trwa 7–14 dni roboczych od potwierdzenia płatności.";
@@ -46,7 +49,9 @@ function defaultFaqItems(tenant: Tenant, siteOrigin: string): FaqItemContent[] {
     {
       id: "returns",
       question: "Jak mogę zwrócić produkt lub odstąpić od umowy?",
-      schemaAnswer: `Szczegóły zwrotów, reklamacji i odstąpienia od umowy opisujemy w polityce zwrotów i reklamacji (${refundPolicyUrl(siteOrigin)}). Przed wysyłką zwrotu zapoznaj się z warunkami i skontaktuj się z nami, jeśli masz wątpliwości.`,
+      schemaAnswer: tenant.theme_json.legal_flags?.digital_only
+        ? `Przed zapłatą prosimy o zgodę na natychmiastowe dostarczenie pliku; po jego dostarczeniu nie można odstąpić od umowy. Reklamacje opisujemy w polityce zwrotów i reklamacji (${refundPolicyUrl(siteOrigin)}).`
+        : `Szczegóły zwrotów, reklamacji i odstąpienia od umowy opisujemy w polityce zwrotów i reklamacji (${refundPolicyUrl(siteOrigin)}). Przed wysyłką zwrotu zapoznaj się z warunkami i skontaktuj się z nami, jeśli masz wątpliwości.`,
     },
     {
       id: "contact",

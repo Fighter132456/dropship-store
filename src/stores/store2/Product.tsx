@@ -17,7 +17,7 @@ const SLIDE =
 
 export async function Store2Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
-  const { delivery, returnsDays, safety } = productFacts(tenant);
+  const { delivery, returns, safety } = productFacts(tenant, product);
 
   return (
     <StoreShell tenant={tenant}>
@@ -39,7 +39,7 @@ export async function Store2Product({ tenant, product }: ProductViewProps) {
           <AddToCartButton productId={product.id} polish className={styles.button} />
           <ul className={styles.facts}>
             {delivery ? <li>Dostawa: {delivery}</li> : null}
-            <li>{returnsDays} dni na zwrot</li>
+            <li>{returns}</li>
             <li>Płatność przez Stripe</li>
           </ul>
           {product.description

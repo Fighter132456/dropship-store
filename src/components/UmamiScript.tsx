@@ -14,6 +14,7 @@ export function UmamiScript() {
       defer
       src={`${baseUrl}/script.js`}
       data-website-id={websiteId}
+      data-exclude-search="true"
       strategy="afterInteractive"
     />
   );

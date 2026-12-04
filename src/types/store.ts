@@ -100,6 +100,10 @@ export type TenantTheme = {
   legal_flags?: {
     /** Show the pet-products clause in the terms and the pet offer line in the seller info. */
     pet_products?: boolean;
+    /** The store sells files to download: adds the digital-content clauses (draft for a lawyer). */
+    digital_products?: boolean;
+    /** The store sells files only: no parcel delivery, goods return or supplier clauses. */
+    digital_only?: boolean;
   };
 };
 
@@ -131,6 +135,8 @@ export type Product = {
   cj_product_id: string | null;
   images_json: ProductImage[];
   active: boolean;
+  /** Absent = physical. A digital product is a file the buyer downloads after paying. */
+  kind?: "physical" | "digital";
 };
 
 export type CartItem = {
