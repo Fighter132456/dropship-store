@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { isDigital, joinMetadata } from "@/lib/digital";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type OrderItemInput = {
@@ -13,6 +14,8 @@ export type FulfillLineItem = {
   qty: number;
   unit_price_cents: number;
   cj_product_id: string | null;
+  /** A file: nothing to order from a supplier. */
+  digital?: boolean;
 };
 
 export type FulfillPayload = {
@@ -23,6 +26,9 @@ export type FulfillPayload = {
   total_cents: number;
   shipping_json: Record<string, unknown>;
   items: FulfillLineItem[];
+  /** Set when the order holds a file: the page that offers it, and the consent the confirmation e-mail repeats. */
+  download_url?: string;
+  digital_consent?: { at: string; text: string };
 };
 
 type ProductRow = {
@@ -31,10 +37,21 @@ type ProductRow = {
   title: string;
   price_cents: number;
   cj_product_id: string | null;
+  kind?: string;
 };
 
+function digitalExtras(session: Stripe.Checkout.Session, items: FulfillLineItem[]): Partial<FulfillPayload> {
+  if (!items.some((i) => i.digital)) return {};
+  const at = session.metadata?.digital_consent_at;
+  const text = session.metadata?.digital_consent_text;
+  return {
+    ...(session.success_url ? { download_url: `${new URL(session.success_url).origin}/checkout/success?session_id=${session.id}` } : {}),
+    ...(at && text ? { digital_consent: { at, text } } : {}),
+  };
+}
+
 function parseOrderItems(metadata: Stripe.Metadata | null): OrderItemInput[] {
-  const raw = metadata?.order_items;
+  const raw = joinMetadata(metadata, "order_items");
   if (!raw) {
     return [];
   }
@@ -106,7 +123,7 @@ export async function createPaidOrderFromSession(
       existingProductIds.length > 0
         ? await supabase
             .from("products")
-            .select("id, sku, title, cj_product_id")
+            .select("id, sku, title, cj_product_id, kind")
             .in("id", existingProductIds)
         : { data: [] as ProductRow[] };
 
@@ -123,6 +140,7 @@ export async function createPaidOrderFromSession(
         qty: row.qty,
         unit_price_cents: row.unit_price_cents,
         cj_product_id: p?.cj_product_id ?? null,
+        digital: isDigital(p),
       };
     });
 
@@ -136,6 +154,7 @@ export async function createPaidOrderFromSession(
         total_cents: existing.total_cents,
         shipping_json: (existing.shipping_json as Record<string, unknown>) ?? {},
         items,
+        ...digitalExtras(session, items),
       },
     };
   }
@@ -148,7 +167,7 @@ export async function createPaidOrderFromSession(
   const productIds = orderItems.map((item) => item.productId);
   const { data: products, error: productsError } = await supabase
     .from("products")
-    .select("id, tenant_id, sku, title, price_cents, cj_product_id")
+    .select("id, tenant_id, sku, title, price_cents, cj_product_id, kind")
     .in("id", productIds)
     .eq("tenant_id", tenantId)
     .eq("active", true);
@@ -174,6 +193,7 @@ export async function createPaidOrderFromSession(
       qty: item.qty,
       unit_price_cents: product.price_cents,
       cj_product_id: product.cj_product_id,
+      digital: isDigital(product),
     });
   }
 
@@ -181,46 +201,35 @@ export async function createPaidOrderFromSession(
   const customerEmail = session.customer_details?.email ?? session.customer_email ?? null;
   const shippingJson = buildShippingJson(session);
 
-  const { data: order, error: orderError } = await supabase
-    .from("orders")
-    .insert({
+  const consentAt = session.metadata?.digital_consent_at;
+  const { data: written, error: orderError } = await supabase.rpc("create_paid_order", {
+    order_row: {
       tenant_id: tenantId,
       stripe_session_id: sessionId,
-      status: "paid",
       total_cents: amountTotal,
       customer_email: customerEmail,
       shipping_json: shippingJson,
-    })
-    .select("id")
-    .single();
-
-  if (orderError || !order) {
+      digital_consent_at: consentAt ?? null,
+      digital_consent_text: consentAt ? (session.metadata?.digital_consent_text ?? null) : null,
+    },
+    item_rows: lineRows.map((line) => ({ product_id: line.product_id, qty: line.qty, unit_price_cents: line.unit_price_cents })),
+  });
+  const row = (written as Array<{ order_id: string; created: boolean }> | null)?.[0];
+  if (orderError || !row) {
     throw new Error(orderError?.message ?? "Failed to insert order");
   }
 
-  const { error: itemsError } = await supabase.from("order_items").insert(
-    lineRows.map((line) => ({
-      order_id: order.id,
-      product_id: line.product_id,
-      qty: line.qty,
-      unit_price_cents: line.unit_price_cents,
-    })),
-  );
-
-  if (itemsError) {
-    throw new Error(itemsError.message);
-  }
-
   return {
-    created: true,
+    created: row.created,
     order: {
-      order_id: order.id,
+      order_id: row.order_id,
       tenant_id: tenantId,
       stripe_session_id: sessionId,
       customer_email: customerEmail,
       total_cents: amountTotal,
       shipping_json: shippingJson,
       items: lineRows,
+      ...digitalExtras(session, lineRows),
     },
   };
 }

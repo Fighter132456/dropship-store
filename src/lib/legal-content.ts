@@ -65,6 +65,34 @@ function shippingNote(tenant: Tenant, polish: boolean): string {
   );
 }
 
+function digitalOnly(tenant: Tenant): boolean {
+  return tenant.theme_json.legal_flags?.digital_only === true;
+}
+
+function sellsFiles(tenant: Tenant): boolean {
+  return digitalOnly(tenant) || tenant.theme_json.legal_flags?.digital_products === true;
+}
+
+/** Draft for a lawyer: the [..] marker keeps the readiness list red until the owner has had it reviewed. */
+function digitalClause(polish: boolean): LegalSection {
+  return {
+    title: polish ? "Treści cyfrowe (pliki do pobrania)" : "Digital content (files to download)",
+    body: polish
+      ? `Plik udostępniamy do pobrania od razu po zapłacie, na stronie potwierdzenia i pod odnośnikiem w e-mailu; liczba pobrań jest ograniczona. Przed zapłatą prosimy o osobną zgodę na dostarczenie pliku przed upływem terminu odstąpienia: po dostarczeniu pliku prawo odstąpienia nie przysługuje (art. 38 pkt 13 ustawy o prawach konsumenta). Bez tej zgody nie przyjmujemy płatności. ${fill("prawnik: sprawdzić brzmienie zgody, licencję na plik, wymagania techniczne i potwierdzenie na trwałym nośniku")}`
+      : `The file can be downloaded right after payment, on the confirmation page and from the link in the e-mail; the number of downloads is limited. Before payment we ask for separate consent to deliver the file before the withdrawal period ends: once delivered, there is no right to withdraw. Without that consent we take no payment. ${fill("lawyer: consent wording, licence, technical requirements, durable-medium confirmation")}`,
+  };
+}
+
+function fileComplaints(tenant: Tenant, polish: boolean): LegalSection {
+  const email = supportEmail(tenant);
+  return {
+    title: polish ? "Reklamacje pliku" : "Complaints about a file",
+    body: polish
+      ? `Odpowiadamy za zgodność treści cyfrowej z umową (rozdział 5b ustawy o prawach konsumenta). Napisz na ${email} z numerem zamówienia i opisem problemu; odpowiemy w 14 dni. ${fill("prawnik: terminy i uprawnienia dla treści cyfrowych")}`
+      : `We are liable for the digital content's conformity with the contract. Write to ${email} with the order number and a description; we answer within 14 days. ${fill("lawyer: periods and remedies for digital content")}`,
+  };
+}
+
 function sellsPetProducts(tenant: Tenant): boolean {
   return tenant.theme_json.legal_flags?.pet_products === true;
 }
@@ -196,7 +224,22 @@ function privacySectionsEn(tenant: Tenant): LegalSection[] {
 }
 
 export function privacySections(tenant: Tenant): LegalSection[] {
-  return isPolishLegal(tenant) ? privacySectionsPl(tenant) : privacySectionsEn(tenant);
+  const sections = isPolishLegal(tenant) ? privacySectionsPl(tenant) : privacySectionsEn(tenant);
+  if (!digitalOnly(tenant)) return sections;
+  // a store of files sends no address to a supplier or a courier, and nothing to China
+  const polish = isPolishLegal(tenant);
+  const transfers = polish ? "Przekazywanie poza EOG" : "Transfers outside the EEA";
+  return sections.map((section) =>
+    section.title === transfers
+      ? {
+          title: transfers,
+          body: polish
+            ? `Stripe, Vercel, Sentry, Resend i Supabase mogą przetwarzać dane poza EOG (w tym w USA) na podstawie standardowych klauzul umownych lub decyzji o adekwatności (EU-US Data Privacy Framework), jeśli dany podmiot z niego korzysta. ${fill("prawnik: potwierdzić podstawy transferu")}`
+            : `Some providers (Stripe, Vercel, Sentry, Resend, Supabase) may process data outside the EEA, including the USA, under standard contractual clauses or the EU-US Data Privacy Framework where the provider uses it. ${fill("lawyer: confirm the transfer basis")}`,
+        }
+      : // no parcel: no supplier of goods and no courier receives anything
+        { ...section, body: section.body.split("\n").filter((line) => !/^• (CJ Dropshipping|Firmy kurierskie|Couriers)/.test(line)).join("\n") },
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -332,7 +375,26 @@ function termsSectionsEn(tenant: Tenant): LegalSection[] {
 }
 
 export function termsSections(tenant: Tenant): LegalSection[] {
-  return isPolishLegal(tenant) ? termsSectionsPl(tenant) : termsSectionsEn(tenant);
+  const polish = isPolishLegal(tenant);
+  const sections = polish ? termsSectionsPl(tenant) : termsSectionsEn(tenant);
+  if (!sellsFiles(tenant)) return sections;
+  const clause = digitalClause(polish);
+  if (!digitalOnly(tenant)) return [...sections, clause];
+  // files only: ordering, delivery, product safety, withdrawal and goods complaints are written anew
+  const [seller, , prices] = sections;
+  const own: LegalSection[] = [
+    seller,
+    {
+      title: polish ? "2. Zamówienie" : "2. Ordering",
+      body: polish
+        ? `Wybierz pliki i przejdź do płatności. Przycisk składający zamówienie jest oznaczony informacją o obowiązku zapłaty. Przed zapłatą widzisz produkty i łączną kwotę. ${fill("prawnik: moment zawarcia umowy")}`
+        : `Choose the files and proceed to payment. The order button states the obligation to pay. Before paying you see the items and the total. ${fill("lawyer: when the contract is concluded")}`,
+    },
+    prices,
+    { ...clause, title: `4. ${clause.title}` },
+    { ...fileComplaints(tenant, polish), title: polish ? "5. Reklamacje pliku" : "5. Complaints about a file" },
+  ];
+  return [...own, ...sections.filter((s) => !/^\d+\. /.test(s.title))];
 }
 
 /* ------------------------------------------------------------------ */
@@ -428,7 +490,12 @@ function refundSectionsEn(tenant: Tenant): LegalSection[] {
 }
 
 export function refundSections(tenant: Tenant): LegalSection[] {
-  return isPolishLegal(tenant) ? refundSectionsPl(tenant) : refundSectionsEn(tenant);
+  const polish = isPolishLegal(tenant);
+  const sections = polish ? refundSectionsPl(tenant) : refundSectionsEn(tenant);
+  if (!sellsFiles(tenant)) return sections;
+  const clause = digitalClause(polish);
+  if (!digitalOnly(tenant)) return [...sections, clause];
+  return [clause, fileComplaints(tenant, polish), sections[sections.length - 1]];
 }
 
 /* ------------------------------------------------------------------ */

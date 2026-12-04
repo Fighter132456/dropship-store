@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import type { CartItem, Product } from "@/types/store";
 import { readCartSnapshot, subscribeCart } from "@/lib/cart-store";
+import { consentText, isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 
 type CartViewProps = {
@@ -19,6 +20,7 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
   const items = useSyncExternalStore(subscribeCart, readCartSnapshot, () => []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
 
   const productMap = new Map(products.map((p) => [p.id, p]));
 
@@ -26,7 +28,9 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
     .map((item) => {
       const product = productMap.get(item.productId);
       if (!product) return null;
-      return { item, product, lineTotal: product.price_cents * item.qty };
+      // one copy of a file is all there is to buy
+      const qty = isDigital(product) ? 1 : item.qty;
+      return { item: { ...item, qty }, product, lineTotal: product.price_cents * qty };
     })
     .filter(Boolean) as Array<{
     item: CartItem;
@@ -35,6 +39,7 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
   }>;
 
   const totalCents = lines.reduce((sum, line) => sum + line.lineTotal, 0);
+  const needsConsent = lines.some((line) => isDigital(line.product));
 
   async function handleCheckout() {
     setLoading(true);
@@ -44,7 +49,7 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items: lines.map((line) => line.item), digitalConsent: needsConsent && consent }),
       });
 
       const data = (await response.json()) as { url?: string; error?: string };
@@ -53,7 +58,7 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
         throw new Error(data.error ?? checkoutFailed);
       }
 
-      window.location.href = data.url;
+      window.location.assign(data.url);
     } catch (err) {
       setError(err instanceof Error ? err.message : checkoutFailed);
       setLoading(false);
@@ -92,13 +97,20 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
         <span className="text-xl font-bold">{formatPrice(totalCents)}</span>
       </div>
 
+      {needsConsent ? (
+        <label className="flex min-h-11 items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800">
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
+          <span>{consentText(polish)}</span>
+        </label>
+      ) : null}
+
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       {closed ? <p className="text-sm">{polish ? "Ten sklep nie przyjmuje jeszcze płatności." : "This store is not taking payments yet."}</p> : null}
 
       <button
         type="button"
         onClick={handleCheckout}
-        disabled={loading || closed}
+        disabled={loading || closed || (needsConsent && !consent)}
         className="w-full rounded-lg px-6 py-3 text-sm font-semibold text-white disabled:opacity-60"
         style={{ backgroundColor: primaryColor }}
       >

@@ -20,6 +20,7 @@ export async function triggerOrderFulfill(payload: FulfillPayload): Promise<void
     method: "POST",
     headers,
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!response.ok) {

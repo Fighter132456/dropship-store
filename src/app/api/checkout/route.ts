@@ -1,14 +1,18 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { consentText, isDigital, splitMetadata } from "@/lib/digital";
 import { isPolishLegal } from "@/lib/legal-content";
 import { getProductsByIds } from "@/lib/products";
 import { salesClosed } from "@/lib/sales";
 import { getStripe } from "@/lib/stripe";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { getTenant, getTenantId } from "@/lib/tenant";
 import type { CheckoutItem } from "@/types/store";
 
 type CheckoutBody = {
   items?: CheckoutItem[];
+  /** The buyer ticked the digital-content consent (needed when the cart holds a file). */
+  digitalConsent?: boolean;
 };
 
 export async function POST(request: Request) {
@@ -48,6 +52,23 @@ export async function POST(request: Request) {
       quantity: number;
     }> = [];
 
+    const digital = products.filter(isDigital);
+    if (digital.length > 0) {
+      if (body.digitalConsent !== true) {
+        const polish = isPolishLegal(tenant);
+        return NextResponse.json({ error: polish ? "Zaznacz zgodę na natychmiastowe dostarczenie pliku." : "Tick the consent to immediate delivery of the file." }, { status: 400 });
+      }
+      // never take money for a file that is not there
+      const { data: files, error } = await createAdminClient().from("product_files").select("product_id").in("product_id", digital.map((p) => p.id));
+      if (error) throw new Error(error.message);
+      if ((files ?? []).length < digital.length) {
+        return NextResponse.json({ error: isPolishLegal(tenant) ? "Ten plik nie jest jeszcze dostępny." : "This file is not available yet." }, { status: 409 });
+      }
+    }
+    const ships = digital.length < productMap.size;
+    // one copy of a file is all there is to buy
+    const quantity = (item: CheckoutItem) => (isDigital(productMap.get(item.productId)) ? 1 : item.qty);
+
     for (const item of items) {
       const product = productMap.get(item.productId);
       if (!product || !Number.isInteger(item.qty) || item.qty < 1) {
@@ -63,7 +84,7 @@ export async function POST(request: Request) {
           } as Stripe.Checkout.SessionCreateParams.LineItem.PriceData.ProductData,
           unit_amount: product.price_cents,
         },
-        quantity: item.qty,
+        quantity: quantity(item),
       });
     }
 
@@ -73,7 +94,7 @@ export async function POST(request: Request) {
 
     const orderItems = items.map((item) => ({
       productId: item.productId,
-      qty: item.qty,
+      qty: quantity(item),
     }));
 
     const session = await stripe.checkout.sessions.create({
@@ -81,13 +102,19 @@ export async function POST(request: Request) {
       line_items: lineItems,
       success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/cart`,
-      shipping_address_collection: {
-        allowed_countries: ["PL", "DE", "CZ", "SK", "AT", "NL", "BE", "FR", "IT", "ES"],
-      },
-      phone_number_collection: { enabled: true },
+      // a cart of files only needs no address and no phone
+      ...(ships
+        ? {
+            shipping_address_collection: {
+              allowed_countries: ["PL", "DE", "CZ", "SK", "AT", "NL", "BE", "FR", "IT", "ES"] as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
+            },
+            phone_number_collection: { enabled: true },
+          }
+        : {}),
       metadata: {
         tenant_id: tenantId,
-        order_items: JSON.stringify(orderItems),
+        ...splitMetadata("order_items", JSON.stringify(orderItems)),
+        ...(digital.length > 0 ? { digital_consent_at: new Date().toISOString(), digital_consent_text: consentText(isPolishLegal(tenant)) } : {}),
       },
     });
 

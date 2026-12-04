@@ -24,6 +24,17 @@ function renderFaqAnswer(
     case "delivery":
       return <>{getDeliveryFaqParagraph(tenant)}</>;
     case "returns":
+      if (tenant.theme_json.legal_flags?.digital_only) {
+        return (
+          <>
+            Przed zapłatą prosimy o zgodę na natychmiastowe dostarczenie pliku; po jego dostarczeniu nie można odstąpić od umowy. Reklamacje opisuje{" "}
+            <Link href="/refund-policy" className="font-medium underline underline-offset-2">
+              polityka zwrotów i reklamacji
+            </Link>
+            .
+          </>
+        );
+      }
       if (tenant.slug === "store2") {
         return (
           <>

@@ -1,3 +1,4 @@
+import { isDigital } from "@/lib/digital";
 import type { FaqItemContent } from "@/lib/faq-content";
 import { isPolishLegal } from "@/lib/legal-content";
 import { photos } from "@/lib/media";
@@ -96,7 +97,10 @@ export function buildProductBreadcrumbSchema(
   };
 }
 
-function merchantReturnPolicy(siteOrigin: string, polish: boolean, days: number): JsonLd {
+function merchantReturnPolicy(siteOrigin: string, polish: boolean, days: number, digital = false): JsonLd {
+  if (digital) {
+    return { "@type": "MerchantReturnPolicy", merchantReturnLink: `${siteOrigin}/refund-policy`, applicableCountry: polish ? "PL" : "US", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" };
+  }
   return {
     "@type": "MerchantReturnPolicy",
     merchantReturnLink: `${siteOrigin}/refund-policy`,
@@ -135,7 +139,7 @@ export function buildProductSchema(
   const productUrl = `${siteOrigin}/products/${product.id}`;
   const images = photos(product).map((img) => img.url);
   const polish = isPolishLegal(tenant);
-  const shipping = offerShippingDetails(polish, tenant.theme_json.shipping);
+  const shipping = isDigital(product) ? null : offerShippingDetails(polish, tenant.theme_json.shipping);
 
   const schema: JsonLd = {
     "@context": "https://schema.org",
@@ -160,7 +164,7 @@ export function buildProductSchema(
         url: siteOrigin,
       },
       ...(shipping ? { shippingDetails: shipping } : {}),
-      hasMerchantReturnPolicy: merchantReturnPolicy(siteOrigin, polish, returnDays(tenant.theme_json.returns_days)),
+      hasMerchantReturnPolicy: merchantReturnPolicy(siteOrigin, polish, returnDays(tenant.theme_json.returns_days), isDigital(product)),
     },
   };
 
