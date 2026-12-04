@@ -14,10 +14,13 @@ const THEMES: Record<string, ThemeFile> = {
 export function applyTenantTheme(slug: string, base: TenantTheme): TenantTheme {
   const file = THEMES[slug];
   if (!file) return base;
+  // only the owner's data may open live payments (lib/sales.ts): a theme file, written per store, never sets it
+  const launched = base.launched;
   const override = typeof file === "function" ? file(base) : file;
   return {
     ...base,
     ...override,
+    launched,
     colors: { ...base.colors, ...override.colors },
     typography: { ...base.typography, ...override.typography },
     layout: { ...base.layout, ...override.layout },
