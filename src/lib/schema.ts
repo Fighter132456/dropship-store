@@ -97,7 +97,10 @@ export function buildProductBreadcrumbSchema(
   };
 }
 
-function merchantReturnPolicy(siteOrigin: string, polish: boolean, days: number): JsonLd {
+function merchantReturnPolicy(siteOrigin: string, polish: boolean, days: number, digital = false): JsonLd {
+  if (digital) {
+    return { "@type": "MerchantReturnPolicy", merchantReturnLink: `${siteOrigin}/refund-policy`, applicableCountry: polish ? "PL" : "US", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" };
+  }
   return {
     "@type": "MerchantReturnPolicy",
     merchantReturnLink: `${siteOrigin}/refund-policy`,
@@ -161,7 +164,7 @@ export function buildProductSchema(
         url: siteOrigin,
       },
       ...(shipping ? { shippingDetails: shipping } : {}),
-      hasMerchantReturnPolicy: merchantReturnPolicy(siteOrigin, polish, returnDays(tenant.theme_json.returns_days)),
+      hasMerchantReturnPolicy: merchantReturnPolicy(siteOrigin, polish, returnDays(tenant.theme_json.returns_days), isDigital(product)),
     },
   };
 

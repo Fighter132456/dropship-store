@@ -9,6 +9,9 @@ type SentryLoaderProps = {
 
 type SentryGlobal = { init?: (options: Record<string, unknown>) => void };
 
+/** A checkout session id opens the buyer's files: cut it out of anything sent to Sentry. */
+const withoutSessionId = <T,>(event: T): T => JSON.parse(JSON.stringify(event).replace(/cs_(test|live)_[A-Za-z0-9]+/g, "cs_hidden")) as T;
+
 /**
  * Optional Sentry browser SDK (CDN) — no npm dependency.
  * Set NEXT_PUBLIC_SENTRY_DSN in Vercel; free tier only.
@@ -33,6 +36,9 @@ export function SentryLoader({ dsn, environment = "production" }: SentryLoaderPr
           tracesSampleRate: 0.1,
           replaysSessionSampleRate: 0,
           replaysOnErrorSampleRate: 0,
+          beforeSend: withoutSessionId,
+          beforeSendTransaction: withoutSessionId,
+          beforeBreadcrumb: withoutSessionId,
         });
       }}
     />

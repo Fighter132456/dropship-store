@@ -18,6 +18,8 @@ test("only a paid session of this store with a live order downloads", async () =
   assert.equal(downloadRefusal({ ...ok, paymentStatus: undefined }), "unpaid");
   assert.equal(downloadRefusal({ ...ok, orderStatus: undefined }), "pending");
   assert.equal(downloadRefusal({ ...ok, orderStatus: "refunded" }), "cancelled");
+  assert.equal(downloadRefusal({ ...ok, refunded: true }), "cancelled");
+  assert.equal(downloadRefusal({ ...ok, paymentStatus: "no_payment_required" }), null);
   assert.equal(downloadRefusal({ ...ok, orderStatus: "cancelled" }), "cancelled");
 });
 

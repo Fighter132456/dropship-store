@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 
 type AnalyticsLoaderProps = {
@@ -12,6 +13,8 @@ export function AnalyticsLoader({
   websiteId,
   baseUrl = "https://analytics.fighter132456.pl",
 }: AnalyticsLoaderProps) {
+  // only the page whose address carries the buyer's key; campaign tags elsewhere stay
+  const secretInAddress = usePathname()?.startsWith("/checkout/success");
   if (!websiteId) {
     return null;
   }
@@ -21,7 +24,7 @@ export function AnalyticsLoader({
       defer
       src={`${baseUrl}/script.js`}
       data-website-id={websiteId}
-      data-exclude-search="true"
+      data-exclude-search={secretInAddress ? "true" : undefined}
       strategy="afterInteractive"
     />
   );

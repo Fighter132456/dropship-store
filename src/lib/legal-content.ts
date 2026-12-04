@@ -83,6 +83,16 @@ function digitalClause(polish: boolean): LegalSection {
   };
 }
 
+function fileComplaints(tenant: Tenant, polish: boolean): LegalSection {
+  const email = supportEmail(tenant);
+  return {
+    title: polish ? "Reklamacje pliku" : "Complaints about a file",
+    body: polish
+      ? `Odpowiadamy za zgodność treści cyfrowej z umową (rozdział 5b ustawy o prawach konsumenta). Napisz na ${email} z numerem zamówienia i opisem problemu; odpowiemy w 14 dni. ${fill("prawnik: terminy i uprawnienia dla treści cyfrowych")}`
+      : `We are liable for the digital content's conformity with the contract. Write to ${email} with the order number and a description; we answer within 14 days. ${fill("lawyer: periods and remedies for digital content")}`,
+  };
+}
+
 function sellsPetProducts(tenant: Tenant): boolean {
   return tenant.theme_json.legal_flags?.pet_products === true;
 }
@@ -217,14 +227,19 @@ export function privacySections(tenant: Tenant): LegalSection[] {
   const sections = isPolishLegal(tenant) ? privacySectionsPl(tenant) : privacySectionsEn(tenant);
   if (!digitalOnly(tenant)) return sections;
   // a store of files sends no address to a supplier or a courier, and nothing to China
-  return sections.map((section) => ({
-    ...section,
-    body: section.body
-      .split("\n")
-      .filter((line) => !/CJ Dropshipping|[Cc]ouriers|kurierskie/.test(line))
-      .join("\n")
-      .replace(/ ?(Dostawca towaru \(CJ Dropshipping\)|The supplier and its couriers)[\s\S]*$/, ""),
-  }));
+  const polish = isPolishLegal(tenant);
+  const transfers = polish ? "Przekazywanie poza EOG" : "Transfers outside the EEA";
+  return sections.map((section) =>
+    section.title === transfers
+      ? {
+          title: transfers,
+          body: polish
+            ? `Stripe, Vercel, Sentry, Resend i Supabase mogą przetwarzać dane poza EOG (w tym w USA) na podstawie standardowych klauzul umownych lub decyzji o adekwatności (EU-US Data Privacy Framework), jeśli dany podmiot z niego korzysta. ${fill("prawnik: potwierdzić podstawy transferu")}`
+            : `Some providers (Stripe, Vercel, Sentry, Resend, Supabase) may process data outside the EEA, including the USA, under standard contractual clauses or the EU-US Data Privacy Framework where the provider uses it. ${fill("lawyer: confirm the transfer basis")}`,
+        }
+      : // no parcel: no supplier of goods and no courier receives anything
+        { ...section, body: section.body.split("\n").filter((line) => !/^• (CJ Dropshipping|Firmy kurierskie|Couriers)/.test(line)).join("\n") },
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -364,8 +379,22 @@ export function termsSections(tenant: Tenant): LegalSection[] {
   const sections = polish ? termsSectionsPl(tenant) : termsSectionsEn(tenant);
   if (!sellsFiles(tenant)) return sections;
   const clause = digitalClause(polish);
-  // files only: the parcel, product safety and goods withdrawal clauses give way to the digital one
-  return digitalOnly(tenant) ? [...sections.filter((s) => !/^[456]\. /.test(s.title)).slice(0, 3), clause, ...sections.filter((s) => !/^[1-6]\. /.test(s.title))] : [...sections, clause];
+  if (!digitalOnly(tenant)) return [...sections, clause];
+  // files only: ordering, delivery, product safety, withdrawal and goods complaints are written anew
+  const [seller, , prices] = sections;
+  const own: LegalSection[] = [
+    seller,
+    {
+      title: polish ? "2. Zamówienie" : "2. Ordering",
+      body: polish
+        ? `Wybierz pliki i przejdź do płatności. Przycisk składający zamówienie jest oznaczony informacją o obowiązku zapłaty. Przed zapłatą widzisz produkty i łączną kwotę. ${fill("prawnik: moment zawarcia umowy")}`
+        : `Choose the files and proceed to payment. The order button states the obligation to pay. Before paying you see the items and the total. ${fill("lawyer: when the contract is concluded")}`,
+    },
+    prices,
+    { ...clause, title: `4. ${clause.title}` },
+    { ...fileComplaints(tenant, polish), title: polish ? "5. Reklamacje pliku" : "5. Complaints about a file" },
+  ];
+  return [...own, ...sections.filter((s) => !/^\d+\. /.test(s.title))];
 }
 
 /* ------------------------------------------------------------------ */
@@ -466,17 +495,7 @@ export function refundSections(tenant: Tenant): LegalSection[] {
   if (!sellsFiles(tenant)) return sections;
   const clause = digitalClause(polish);
   if (!digitalOnly(tenant)) return [...sections, clause];
-  const email = supportEmail(tenant);
-  return [
-    clause,
-    {
-      title: polish ? "Reklamacje pliku" : "Complaints about a file",
-      body: polish
-        ? `Odpowiadamy za zgodność treści cyfrowej z umową (rozdział 5b ustawy o prawach konsumenta). Napisz na ${email} z numerem zamówienia i opisem problemu; odpowiemy w 14 dni. ${fill("prawnik: terminy i uprawnienia dla treści cyfrowych")}`
-        : `We are liable for the digital content's conformity with the contract. Write to ${email} with the order number and a description; we answer within 14 days. ${fill("lawyer: periods and remedies for digital content")}`,
-    },
-    sections[sections.length - 1],
-  ];
+  return [clause, fileComplaints(tenant, polish), sections[sections.length - 1]];
 }
 
 /* ------------------------------------------------------------------ */

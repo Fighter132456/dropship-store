@@ -28,6 +28,8 @@ export type DownloadFacts = {
   sessionTenant: string | undefined;
   tenant: string;
   paymentStatus: string | undefined;
+  /** The money went back (full refund) or the buyer disputes it. */
+  refunded?: boolean;
   /** Absent = the order is not written down yet. */
   orderStatus?: string;
 };
@@ -38,7 +40,8 @@ export type DownloadRefusal = "not_found" | "unpaid" | "pending" | "cancelled";
 export function downloadRefusal(facts: DownloadFacts): DownloadRefusal | null {
   // another store's session looks like no session at all
   if (!facts.sessionTenant || facts.sessionTenant !== facts.tenant) return "not_found";
-  if (facts.paymentStatus !== "paid") return "unpaid";
+  if (facts.paymentStatus !== "paid" && facts.paymentStatus !== "no_payment_required") return "unpaid";
+  if (facts.refunded) return "cancelled";
   if (!facts.orderStatus) return "pending";
   if (facts.orderStatus === "cancelled" || facts.orderStatus === "refunded") return "cancelled";
   return null;

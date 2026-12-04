@@ -12,14 +12,17 @@ const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]+$/;
 export async function downloadsForSession(sessionId: string, tenantId: string): Promise<Downloads> {
   if (!SESSION_ID.test(sessionId)) return { refusal: "not_found" };
   const session = await getStripe()
-    .checkout.sessions.retrieve(sessionId)
+    .checkout.sessions.retrieve(sessionId, { expand: ["payment_intent.latest_charge"] })
     .catch((err: { statusCode?: number }) => {
       if (err?.statusCode === 404) return null;
       throw err;
     });
   if (!session) return { refusal: "not_found" };
 
-  const facts = { sessionTenant: session.metadata?.tenant_id, tenant: tenantId, paymentStatus: session.payment_status };
+  // the session stays "paid" after a refund: the charge says whether the money is still there
+  const intent = typeof session.payment_intent === "object" ? session.payment_intent : null;
+  const charge = intent && typeof intent.latest_charge === "object" ? intent.latest_charge : null;
+  const facts = { sessionTenant: session.metadata?.tenant_id, tenant: tenantId, paymentStatus: session.payment_status, refunded: !!(charge?.refunded || charge?.disputed) };
   // checked before anything is written: only a paid session of this store may create its order
   const early = downloadRefusal({ ...facts, orderStatus: "paid" });
   if (early) return { refusal: early };

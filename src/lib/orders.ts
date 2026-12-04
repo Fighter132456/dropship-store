@@ -201,43 +201,28 @@ export async function createPaidOrderFromSession(
   const customerEmail = session.customer_details?.email ?? session.customer_email ?? null;
   const shippingJson = buildShippingJson(session);
 
-  const { data: order, error: orderError } = await supabase
-    .from("orders")
-    .insert({
+  const consentAt = session.metadata?.digital_consent_at;
+  const { data: written, error: orderError } = await supabase.rpc("create_paid_order", {
+    order_row: {
       tenant_id: tenantId,
       stripe_session_id: sessionId,
-      status: "paid",
       total_cents: amountTotal,
       customer_email: customerEmail,
       shipping_json: shippingJson,
-      ...(session.metadata?.digital_consent_at
-        ? { digital_consent_at: session.metadata.digital_consent_at, digital_consent_text: session.metadata.digital_consent_text ?? null }
-        : {}),
-    })
-    .select("id")
-    .single();
-
-  if (orderError || !order) {
+      digital_consent_at: consentAt ?? null,
+      digital_consent_text: consentAt ? (session.metadata?.digital_consent_text ?? null) : null,
+    },
+    item_rows: lineRows.map((line) => ({ product_id: line.product_id, qty: line.qty, unit_price_cents: line.unit_price_cents })),
+  });
+  const row = (written as Array<{ order_id: string; created: boolean }> | null)?.[0];
+  if (orderError || !row) {
     throw new Error(orderError?.message ?? "Failed to insert order");
   }
 
-  const { error: itemsError } = await supabase.from("order_items").insert(
-    lineRows.map((line) => ({
-      order_id: order.id,
-      product_id: line.product_id,
-      qty: line.qty,
-      unit_price_cents: line.unit_price_cents,
-    })),
-  );
-
-  if (itemsError) {
-    throw new Error(itemsError.message);
-  }
-
   return {
-    created: true,
+    created: row.created,
     order: {
-      order_id: order.id,
+      order_id: row.order_id,
       tenant_id: tenantId,
       stripe_session_id: sessionId,
       customer_email: customerEmail,

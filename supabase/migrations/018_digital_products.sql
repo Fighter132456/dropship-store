@@ -45,3 +45,46 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION public.claim_download(uuid, integer) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.claim_download(uuid, integer) TO service_role;
+
+-- When n8n was told about the order. Orders older than this column count as told (only on the first run).
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'fulfil_sent_at') THEN
+    ALTER TABLE public.orders ADD COLUMN fulfil_sent_at timestamptz;
+    UPDATE public.orders SET fulfil_sent_at = created_at;
+  END IF;
+END $$;
+
+-- The order and its lines in one transaction: the webhook and the buyer's page may arrive together, and a half-written order
+-- would leave a paid buyer without the file. A second call for the same session writes nothing and says so.
+CREATE OR REPLACE FUNCTION public.create_paid_order(order_row jsonb, item_rows jsonb)
+RETURNS TABLE (order_id uuid, created boolean)
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
+DECLARE
+  new_id uuid;
+BEGIN
+  INSERT INTO public.orders (tenant_id, stripe_session_id, status, total_cents, customer_email, shipping_json, digital_consent_at, digital_consent_text)
+  VALUES (
+    (order_row->>'tenant_id')::uuid, order_row->>'stripe_session_id', 'paid', (order_row->>'total_cents')::integer,
+    order_row->>'customer_email', COALESCE(order_row->'shipping_json', '{}'::jsonb),
+    (order_row->>'digital_consent_at')::timestamptz, order_row->>'digital_consent_text'
+  )
+  ON CONFLICT (stripe_session_id) DO NOTHING
+  RETURNING id INTO new_id;
+
+  IF new_id IS NULL THEN
+    RETURN QUERY SELECT o.id, false FROM public.orders o WHERE o.stripe_session_id = order_row->>'stripe_session_id';
+    RETURN;
+  END IF;
+
+  INSERT INTO public.order_items (order_id, product_id, qty, unit_price_cents)
+  SELECT new_id, (i->>'product_id')::uuid, (i->>'qty')::integer, (i->>'unit_price_cents')::integer
+  FROM jsonb_array_elements(item_rows) AS i;
+
+  RETURN QUERY SELECT new_id, true;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.create_paid_order(jsonb, jsonb) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.create_paid_order(jsonb, jsonb) TO service_role;

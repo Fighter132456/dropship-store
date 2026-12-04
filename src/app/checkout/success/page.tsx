@@ -11,7 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const tenant = await getTenant();
   const title =
     tenant && isPolishLegal(tenant) ? "Zamówienie potwierdzone" : "Order confirmed";
-  return noIndexMetadata(title);
+  // the address is the buyer's key to the files: never hand it on to another site
+  return { ...noIndexMetadata(title), referrer: "no-referrer" };
 }
 
 type SuccessPageProps = {
