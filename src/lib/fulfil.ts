@@ -17,7 +17,10 @@ export async function fulfilPaidSession(session: Stripe.Checkout.Session) {
       await triggerOrderFulfill(result.order);
     } catch (err) {
       console.error("[fulfil] n8n trigger failed:", err);
-      await orders().update({ fulfil_sent_at: null }).eq("id", result.order.order_id);
+      // no answer in time is not a failure: n8n may still be working, and a second send could order the goods twice
+      if ((err as Error)?.name !== "TimeoutError") {
+        await orders().update({ fulfil_sent_at: null }).eq("id", result.order.order_id);
+      }
     }
   }
   return result;
