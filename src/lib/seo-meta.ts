@@ -20,10 +20,12 @@ export function homePageTitle(tenant: Tenant): string {
   if (custom) {
     return custom;
   }
-  if (isPolishLegal(tenant)) {
+  // only Store 1 sells pet goods without its own title; every other store is described by its own tagline
+  if (tenant.slug === "store1") {
     return `${tenant.name} — akcesoria dla psów i kotów`;
   }
-  return tenant.name;
+  const tagline = tenant.theme_json.copy?.tagline?.replace(/[.s]+$/, "");
+  return tagline ? `${tenant.name} — ${tagline}` : tenant.name;
 }
 
 export function homePageH1(tenant: Tenant): string {
