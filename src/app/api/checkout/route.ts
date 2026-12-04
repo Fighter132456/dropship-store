@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { isPolishLegal } from "@/lib/legal-content";
 import { getProductsByIds } from "@/lib/products";
+import { salesClosed } from "@/lib/sales";
 import { getStripe } from "@/lib/stripe";
-import { getTenantId } from "@/lib/tenant";
+import { getTenant, getTenantId } from "@/lib/tenant";
 import type { CheckoutItem } from "@/types/store";
 
 type CheckoutBody = {
@@ -21,6 +23,12 @@ export async function POST(request: Request) {
 
     if (items.length === 0) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
+    }
+
+    const tenant = await getTenant();
+    if (salesClosed(process.env.STRIPE_SECRET_KEY, tenant?.theme_json)) {
+      const polish = !tenant || isPolishLegal(tenant);
+      return NextResponse.json({ error: polish ? "Ten sklep nie przyjmuje jeszcze płatności." : "This store is not taking payments yet." }, { status: 403 });
     }
 
     const productIds = items.map((item) => item.productId);

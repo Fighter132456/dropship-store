@@ -72,6 +72,8 @@ export type TenantTheme = {
     free_shipping_threshold_cents?: number | null;
     display_pl?: string;
   };
+  /** Set by the owner's "Uruchom sprzedaż" in the panel; without it a live Stripe key takes no payment here. */
+  launched?: boolean;
   /** Returns window in days; defaults to the 14-day EU withdrawal right stated in the refund policy. */
   returns_days?: number;
   /** GPSR product safety info (shown on the product page only when filled in). */
