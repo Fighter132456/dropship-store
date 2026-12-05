@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CartItem, Product } from "@/types/store";
-import { knownItems, readCartSnapshot, subscribeCart, writeCart } from "@/lib/cart-store";
+import { QtyStepper } from "@/components/QtyStepper";
+import { knownItems, readCartSnapshot, subscribeCart, withQty, writeCart } from "@/lib/cart-store";
 import { consentText, isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 
@@ -28,8 +29,10 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
     // an empty list may be a failed read, never a reason to empty the cart
     const stored = readCartSnapshot();
     if (!products.length) return;
+    const files = new Set(products.filter(isDigital).map((p) => p.id));
     const kept = knownItems(stored, products.map((p) => p.id));
-    if (kept.length !== stored.length) writeCart(kept);
+    const fixed = kept.map((item) => (files.has(item.productId) && item.qty !== 1 ? { ...item, qty: 1 } : item));
+    if (fixed.length !== stored.length || fixed.some((item, i) => item !== kept[i])) writeCart(fixed);
   }, [products, items]);
 
   const lines = items
@@ -48,6 +51,12 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
 
   const totalCents = lines.reduce((sum, line) => sum + line.lineTotal, 0);
   const needsConsent = lines.some((line) => isDigital(line.product));
+
+  /** An edit of the cart: an error of the last attempt no longer describes it. */
+  function edit(productId: string, qty: number) {
+    setError(null);
+    writeCart(withQty(readCartSnapshot(), productId, qty));
+  }
 
   async function handleCheckout() {
     setLoading(true);
@@ -86,19 +95,29 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
 
   return (
     <div className="space-y-6">
+      <fieldset disabled={loading} className="min-w-0">
       <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
         {lines.map(({ item, product, lineTotal }) => (
-          <li key={product.id} className="flex items-center justify-between gap-4 p-4">
-            <div>
-              <p className="font-medium text-slate-900">{product.title}</p>
-              <p className="text-sm text-slate-500">
-                {formatPrice(product.price_cents)} × {item.qty}
-              </p>
+          <li key={product.id} className="space-y-3 p-4 text-slate-900">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="font-medium">{product.title}</p>
+                <p className="text-sm text-slate-600">
+                  {formatPrice(product.price_cents)} × {item.qty}
+                </p>
+              </div>
+              <p className="whitespace-nowrap font-semibold">{formatPrice(lineTotal)}</p>
             </div>
-            <p className="font-semibold">{formatPrice(lineTotal)}</p>
+            <div className="flex items-center justify-between gap-4">
+              {isDigital(product) ? <span /> : <QtyStepper value={item.qty} polish={polish} label={product.title} onChange={(qty) => edit(product.id, qty)} />}
+              <button type="button" className="min-h-11 px-2 text-sm text-slate-600 underline" aria-label={`${polish ? "Usuń" : "Remove"}: ${product.title}`} onClick={() => edit(product.id, 0)}>
+                {polish ? "Usuń" : "Remove"}
+              </button>
+            </div>
           </li>
         ))}
       </ul>
+      </fieldset>
 
       <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
         <span className="text-lg font-semibold">{polish ? "Razem" : "Total"}</span>

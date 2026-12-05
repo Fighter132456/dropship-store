@@ -3,6 +3,7 @@ import { AddToCartButton } from "@/components/AddToCartButton";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductGallery } from "@/components/ProductGallery";
 import { StoreShell } from "@/components/StoreShell";
+import { isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 import { isPolishLegal } from "@/lib/legal-content";
 import { productFacts } from "@/lib/product-facts";
@@ -32,7 +33,7 @@ export async function Store1Product({ tenant, product }: ProductViewProps) {
         <div className={styles.buy}>
           <h1>{product.title}</h1>
           <p className={styles.price}>{formatPrice(product.price_cents)}</p>
-          <AddToCartButton productId={product.id} polish={polish} className={styles.button} />
+          <AddToCartButton productId={product.id} polish={polish} className={styles.button} single={isDigital(product)} />
           <ul className={styles.facts}>
             {delivery ? <li>{polish ? "Dostawa" : "Delivery"}: {delivery}</li> : null}
             <li>{returns}</li>

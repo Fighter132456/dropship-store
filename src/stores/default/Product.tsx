@@ -3,6 +3,7 @@ import { AddToCartButton } from "@/components/AddToCartButton";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductGallery } from "@/components/ProductGallery";
 import { StoreShell } from "@/components/StoreShell";
+import { isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 import { buildProductBreadcrumbSchema, buildProductSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
@@ -38,7 +39,7 @@ export async function DefaultProduct({ tenant, product }: ProductViewProps) {
             <p className="text-3xl font-bold" style={{ color: primary }}>
               {formatPrice(product.price_cents)}
             </p>
-            <AddToCartButton productId={product.id} primaryColor={primary} polish={polish} />
+            <AddToCartButton productId={product.id} primaryColor={primary} polish={polish} single={isDigital(product)} />
             <ul className="space-y-1 rounded-[var(--radius,8px)] bg-[var(--surface,#fff)] p-4 text-sm text-slate-700">
               {deliveryLine ? (
                 <li>

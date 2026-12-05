@@ -40,6 +40,26 @@ export function clearPaidCart(sessionId: string): void {
   }
 }
 
+export const MAX_QTY = 99;
+
+/** The cart with this product at the given quantity; zero or less takes it out. */
+export function withQty(items: CartItem[], productId: string, qty: number): CartItem[] {
+  if (qty <= 0) return items.filter((item) => item.productId !== productId);
+  const next = Math.min(MAX_QTY, Math.floor(qty));
+  return items.some((item) => item.productId === productId)
+    ? items.map((item) => (item.productId === productId ? { ...item, qty: next } : item))
+    : [...items, { productId, qty: next }];
+}
+
+/** Adds pieces of a product and says how many the cart now holds of it. A file (`single`) is bought once. */
+export function addToCart(productId: string, pieces: number, single = false): number {
+  const items = readCartSnapshot();
+  const had = items.find((item) => item.productId === productId)?.qty ?? 0;
+  const next = single ? 1 : Math.min(MAX_QTY, had + pieces);
+  writeCart(withQty(items, productId, next));
+  return next;
+}
+
 export function subscribeCart(onStoreChange: () => void): () => void {
   const handler = () => {
     cachedRaw = null;

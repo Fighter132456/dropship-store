@@ -1,10 +1,11 @@
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { isE2eMockTenant } from "@/lib/e2e-mock";
+import { E2E_CATALOG_COOKIE, E2E_MOCK_PRODUCTS, isE2eMockTenant } from "@/lib/e2e-mock";
 import { getTenantId } from "@/lib/tenant";
 import type { Product } from "@/types/store";
 
 export async function getProductsForCurrentTenant(): Promise<Product[]> {
-  if (isE2eMockTenant()) return [];
+  if (isE2eMockTenant()) return (await cookies()).has(E2E_CATALOG_COOKIE) ? E2E_MOCK_PRODUCTS : [];
 
   const tenantId = await getTenantId();
   if (!tenantId) return [];
@@ -24,6 +25,8 @@ export async function getProductsForCurrentTenant(): Promise<Product[]> {
 export async function getProductForCurrentTenant(
   productId: string,
 ): Promise<Product | null> {
+  if (isE2eMockTenant()) return (await getProductsForCurrentTenant()).find((p) => p.id === productId) ?? null;
+
   const tenantId = await getTenantId();
   if (!tenantId) return null;
 
