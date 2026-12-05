@@ -11,7 +11,7 @@ export function store3FaqItems(tenant: Tenant, siteOrigin: string): FaqItemConte
     {
       id: "file",
       question: "Co dostaję po zakupie?",
-      schemaAnswer: "Plik PDF w pionowym formacie A4, który drukujesz w domu na własnej drukarce. Nic nie przychodzi pocztą.",
+      schemaAnswer: "Plik PDF w pionowym formacie A4, który drukujesz w domu na własnej drukarce.",
     },
     {
       id: "download",

@@ -1,69 +1,47 @@
-// Rytm "Nocny zeszyt". THESIS: a well-made notebook on a dark desk. FIRST VIEWPORT: centred headline, one line, one button,
-// an hour ruler 6:00-22:00. Trust strip, then the files as cream pages with whole A4 covers.
-import Link from "next/link";
+// Kreska "Arkusz porównania". THESIS: the shop is one printed table sheet. FIRST VIEWPORT: headline and one line, then the sheet itself:
+// files are columns, facts are rows (cover, name, purpose, format, price). Under it three steps, then help in a drawing-style footer.
 import { JsonLd } from "@/components/JsonLd";
 import { StoreShell } from "@/components/StoreShell";
-import { formatPrice } from "@/lib/format";
-import { mainPhoto } from "@/lib/media";
 import { buildFaqPageSchema, buildItemListSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import type { HomeViewProps } from "@/stores/types";
 import { Store3Faq, store3FaqItems } from "./faq";
 import { fontVars } from "./fonts";
+import { Sheet } from "./Sheet";
 import styles from "./store.module.css";
 
 export async function Store3Home({ tenant, products }: HomeViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const hero = tenant.theme_json.copy?.hero;
   const faq = store3FaqItems(tenant, siteOrigin);
+  const items = products.map((product, i) => ({ product, n: i + 1 }));
 
   return (
     <StoreShell tenant={tenant}>
       <JsonLd data={buildFaqPageSchema(faq)} />
       {products.length > 0 ? <JsonLd data={buildItemListSchema(products, siteOrigin)} /> : null}
       <main className={`flex-1 ${fontVars} ${styles.root}`}>
-        <div className={styles.wrap}>
-          <section className={styles.hero}>
+        <div className={styles.w}>
+          <section className={styles.intro}>
             <h1>{hero?.headline}</h1>
             <p>{hero?.subheadline}</p>
-            <Link href="#products" className={styles.button}>
-              {hero?.cta_primary}
-            </Link>
-            <div className={styles.hours} aria-hidden="true" />
-            <div className={styles.hrs} aria-hidden="true">
-              <span>6:00</span>
-              <span>22:00</span>
-            </div>
           </section>
 
-          <ul aria-label="Zakupy w sklepie" className={styles.trust}>
-            {(tenant.theme_json.trust_strip ?? []).map((item) => (
-              <li key={item.id}>
-                <strong>{item.label}</strong> {item.detail}
-              </li>
-            ))}
-          </ul>
-
-          <section id="products" className={styles.products}>
-            <h2>Pliki w sklepie</h2>
-            {products.length > 0 ? (
-              <div className={styles.grid}>
-                {products.map((product) => {
-                  const p = mainPhoto(product);
-                  return (
-                    <Link key={product.id} href={`/products/${product.id}`} className={styles.card}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {p ? <img src={p.url} alt={product.title} loading="lazy" /> : <span className={styles.noPhoto} />}
-                      <h3>{product.title}</h3>
-                      <span className={styles.price}>{formatPrice(product.price_cents)}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            ) : (
-              <p>Pliki pojawią się wkrótce.</p>
-            )}
+          <section id="arkusz" className={styles.anchor} aria-label="Arkusz porównania plików">
+            {items.length > 0 ? <Sheet items={items} /> : <p className={styles.empty}>Pliki pojawią się wkrótce.</p>}
           </section>
+
+          <ol className={styles.steps} aria-label="Jak to działa">
+            <li>
+              <b>1</b>Wybierasz plik w arkuszu
+            </li>
+            <li>
+              <b>2</b>Pobierasz go jako PDF
+            </li>
+            <li>
+              <b>3</b>Drukujesz i wypełniasz długopisem
+            </li>
+          </ol>
 
           <Store3Faq items={faq} className={styles.faq} />
         </div>
