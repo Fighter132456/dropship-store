@@ -41,11 +41,6 @@ export function AddToCartButton({
 
   return (
     <div className="flex flex-col gap-3">
-      {single ? null : (
-        <div className="self-start">
-          <QtyStepper value={qty} onChange={setQty} polish={polish} />
-        </div>
-      )}
       <button
         type="button"
         onClick={handleAdd}
@@ -54,6 +49,12 @@ export function AddToCartButton({
       >
         {polish ? "Dodaj do koszyka" : "Add to cart"}
       </button>
+      {/* under the button: above it, it pushed the button off a phone's first screen */}
+      {single ? null : (
+        <div className="self-start">
+          <QtyStepper value={qty} onChange={setQty} polish={polish} />
+        </div>
+      )}
       <div role="status" className="fixed inset-x-3 top-3 z-[60] sm:left-auto sm:w-96">
         {added ? (
           <div className="rounded-xl bg-slate-900 p-4 text-white shadow-2xl" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>

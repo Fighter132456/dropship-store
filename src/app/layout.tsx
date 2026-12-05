@@ -10,6 +10,7 @@ import { tenantOgImageUrl } from "@/lib/seo-meta";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import { getTenant } from "@/lib/tenant";
+import { storeChrome } from "@/stores/chrome";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -113,8 +114,10 @@ export default async function RootLayout({
   const colors = tenant?.theme_json.colors;
   const typography = tenant?.theme_json.typography;
   const radius = tenant?.theme_json.radius;
-  const bodyFont = typography?.body ? FONT_VARS[typography.body] : undefined;
-  const headingFont = typography?.heading ? FONT_VARS[typography.heading] : undefined;
+  // a store's own fonts win; the table below serves the theme names of the older stores
+  const storeFonts = tenant ? storeChrome(tenant.slug).fonts : undefined;
+  const bodyFont = storeFonts?.body ?? (typography?.body ? FONT_VARS[typography.body] : undefined);
+  const headingFont = storeFonts?.heading ?? (typography?.heading ? FONT_VARS[typography.heading] : undefined);
   const themeVars = {
     ...(colors?.surface ? { "--surface": colors.surface } : {}),
     ...(colors?.muted ? { "--muted": colors.muted } : {}),
@@ -149,7 +152,7 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${nunitoSans.variable} ${sora.variable} ${bricolage.variable} ${alegreya.variable} h-full antialiased`}
     >
       <body
-        className="min-h-full flex flex-col"
+        className={`min-h-full flex flex-col ${storeFonts?.className ?? ""}`}
         style={{
           backgroundColor: bg,
           color: text,

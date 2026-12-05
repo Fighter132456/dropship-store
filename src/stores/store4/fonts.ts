@@ -5,3 +5,6 @@ const body = Manrope({ subsets: ["latin", "latin-ext"], weight: ["400", "600", "
 
 /** Class names that define both font variables; put on the root element of every Tala view. */
 export const fontVars = `${display.variable} ${body.variable}`;
+
+/** For src/stores/chrome.ts: cart, payment and legal pages use the same two fonts. */
+export const fonts = { className: fontVars, heading: "var(--t4-display)", body: "var(--t4-body)" };

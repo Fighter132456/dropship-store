@@ -16,4 +16,14 @@ export type StoreViews = {
 export type StoreChrome = {
   Header: ComponentType<{ tenant: Tenant }>;
   Footer: ComponentType<{ tenant: Tenant }>;
+  /** The store's own fonts, for every page of the store, the shared ones included (src/stores/<slug>/fonts.ts). */
+  fonts?: StoreFonts;
+};
+
+export type StoreFonts = {
+  /** next/font class names that define the variables used below. */
+  className: string;
+  /** CSS font-family values, such as "var(--t4-display)". */
+  heading: string;
+  body: string;
 };
