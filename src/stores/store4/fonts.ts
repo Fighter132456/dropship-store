@@ -6,3 +6,6 @@ const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["500"], v
 
 /** Class names that define the three font variables; put on the root element of every Tala view. */
 export const fontVars = `${display.variable} ${body.variable} ${mono.variable}`;
+
+/** For src/stores/chrome.ts: cart, payment and legal pages use the same fonts. */
+export const fonts = { className: fontVars, heading: "var(--t4-display)", body: "var(--t4-body)" };
