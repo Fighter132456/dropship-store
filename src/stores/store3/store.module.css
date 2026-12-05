@@ -33,7 +33,18 @@
 .card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
 .card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 320px; justify-self: center; width: 100%; }
 
-.faq { padding: 56px 0 24px; }
+.faq { max-width: 760px; margin: 0 auto; padding: 56px 0 24px; scroll-margin-top: 8px; }
+.faq h2 { margin: 0 0 16px; text-align: center; font-size: 1.65rem; }
+.faq details { padding: 4px 0; border-top: 1px solid #3E4F55; }
+.faq details:last-of-type { border-bottom: 1px solid #3E4F55; }
+.faq summary { display: flex; align-items: center; min-height: 48px; font-weight: 600; cursor: pointer; }
+.faq summary:focus-visible { outline: 3px solid #C97B4A; outline-offset: 2px; }
+.faq details p { margin: 0 0 14px; color: #D9CFBF; }
+.faq a, .buy a { text-decoration: underline; text-underline-offset: 3px; }
+.how { padding-top: 14px; border-top: 1px solid #3E4F55; }
+.how h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.how ol { margin: 0; padding-left: 1.25rem; }
+.how li { padding: 2px 0; }
 
 .footer { margin-top: 44px; padding: 22px 20px; border-top: 1px solid #3E4F55; color: #D9CFBF; font-size: 0.95rem; text-align: center; }
 .footer nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; }

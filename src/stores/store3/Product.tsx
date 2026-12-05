@@ -4,6 +4,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProductGallery } from "@/components/ProductGallery";
 import { StoreShell } from "@/components/StoreShell";
 import { formatPrice } from "@/lib/format";
+import { DOWNLOAD_LIMIT } from "@/lib/digital";
+import { getTenantSupportEmail } from "@/lib/faq-content";
 import { productFacts } from "@/lib/product-facts";
 import { buildProductBreadcrumbSchema, buildProductSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
@@ -16,6 +18,7 @@ const SLIDE = "aspect-[1/1.414] bg-white rounded-[4px] p-[2%] [&_img]:object-con
 
 export async function Store3Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
+  const email = getTenantSupportEmail(tenant);
   const { delivery, returns } = productFacts(tenant, product);
 
   return (
@@ -41,6 +44,17 @@ export async function Store3Product({ tenant, product }: ProductViewProps) {
             ?.split(/\n{2,}/)
             .filter((para) => para.trim())
             .map((para, i) => <p key={i}>{para}</p>)}
+          <section className={styles.how} aria-labelledby="how-heading">
+            <h2 id="how-heading">Jak to działa</h2>
+            <ol>
+              <li>Płacisz przez Stripe Checkout i zaznaczasz zgodę na natychmiastowe dostarczenie pliku.</li>
+              <li>Link do pobrania pojawia się na stronie potwierdzenia, a ten sam odnośnik dostajesz w e-mailu.</li>
+              <li>Pobierasz plik PDF (do {DOWNLOAD_LIMIT} razy) i drukujesz w domu w pionowym formacie A4.</li>
+            </ol>
+            <p>
+              Reklamacje opisuje <Link href="/refund-policy">polityka zwrotów i reklamacji</Link>. Pytania: <a href={`mailto:${email}`}>{email}</a>.
+            </p>
+          </section>
         </div>
       </main>
     </StoreShell>
