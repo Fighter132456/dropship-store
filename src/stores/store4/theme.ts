@@ -2,8 +2,9 @@ import type { TenantTheme } from "@/types/store";
 import { deliveryRange, returnDays } from "@/themes/facts";
 
 /**
- * Tala (store4) look: "Dzień na biurku" (owner-approved): a calm, light Scandinavian home office.
- * Contrast: text/background 12.6:1, white on primary 6.9:1, muted (= primary) on background 5.6:1. Accent (sand) is a fill, never text.
+ * Tala (store4) look: "Plan biurka" (owner-approved): the shop is a drawing sheet of a desk seen from above; products are points on the plan.
+ * Shared pages (cart, legal, FAQ, cookies) stay light: dark text on the linen background, white on primary.
+ * Contrast: text/background ~12:1, muted/background ~5.6:1, white on primary ~8.9:1. Accent (#B07F55) only draws lines, never text.
  * Delivery time and return window come from the tenant's data; no prices or counts typed here.
  */
 export function store4Theme(base: TenantTheme): Partial<TenantTheme> {
@@ -14,27 +15,27 @@ export function store4Theme(base: TenantTheme): Partial<TenantTheme> {
     logo: "/stores/store4/logo.svg",
     favicon: "/stores/store4/favicon.svg",
     colors: {
-      background: "#F5F2EC",
+      background: "#F3EFE6",
       surface: "#ffffff",
-      text: "#2B2B2B",
-      muted: "#4F6350",
-      primary: "#4F6350",
-      secondary: "#6B7F6A",
-      accent: "#C9A27E",
+      text: "#24302A",
+      muted: "#5C665F",
+      primary: "#3F5443",
+      secondary: "#5C665F",
+      accent: "#B07F55",
     },
-    typography: { heading: "Fraunces", body: "Manrope" },
-    radius: 14,
-    layout: { hero: "split", cards: "framed" },
+    typography: { heading: "Bricolage Grotesque", body: "IBM Plex Sans" },
+    radius: 6,
+    layout: { hero: "center", cards: "framed" },
     copy: {
       // home <title> and meta description (SEO); the product pages take their own from product data
-      meta_home_title: "Klipsy i podstawki na biurko",
+      meta_home_title: "Spokojne akcesoria na domowe biurko",
       meta_home_description:
-        "Klipsy na kable, składana podstawka pod laptop i tablet oraz pierścień-podstawka na telefon. Porządek na biurku w domu.",
+        "Klipsy na kable, składana podstawka pod laptop i tablet oraz pierścień-podstawka na telefon. Każda rzecz ma swoje miejsce na planie biurka.",
       hero: {
-        eyebrow: "",
-        headline: "Klipsy, podstawki i uchwyty na biurko",
-        subheadline: "Drobiazgi, które porządkują stanowisko pracy w domu, w spokojnych kolorach.",
-        cta_primary: "Zobacz produkty",
+        eyebrow: "Arkusz 01 · plan biurka · widok z góry",
+        headline: "Spokojne akcesoria na domowe biurko",
+        subheadline: "Każda rzecz ma swoje miejsce na planie. Wybierz punkt i zobacz ją z bliska.",
+        cta_primary: "Zobacz rzecz",
       },
     },
     trust_strip: [
