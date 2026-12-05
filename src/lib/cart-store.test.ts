@@ -64,3 +64,29 @@ test("clearPaidCart empties the cart once per paid session", async () => {
   clearPaidCart("cs_test_1");
   assert.match(stored.get("dropship-cart")!, /"b"/);
 });
+
+type QtyModule = {
+  withQty: (items: { productId: string; qty: number }[], id: string, qty: number) => { productId: string; qty: number }[];
+  addToCart: (id: string, pieces: number, single?: boolean) => number;
+};
+
+test("withQty sets, caps and removes a product without touching the others", async () => {
+  const { withQty } = (await load()) as unknown as QtyModule;
+  const cart = [{ productId: "a", qty: 1 }, { productId: "b", qty: 2 }];
+  assert.deepEqual(withQty(cart, "a", 3), [{ productId: "a", qty: 3 }, { productId: "b", qty: 2 }]);
+  assert.deepEqual(withQty(cart, "a", 0), [{ productId: "b", qty: 2 }]);
+  assert.equal(withQty(cart, "c", 500)[2].qty, 99);
+  assert.equal(cart.length, 2);
+});
+
+test("addToCart adds pieces; a file stays at one", async () => {
+  const stored = new Map<string, string>();
+  const g = globalThis as Record<string, unknown>;
+  g.window = { dispatchEvent: () => true };
+  g.localStorage = { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => void stored.set(k, v) };
+  const { addToCart } = (await load()) as unknown as QtyModule;
+  assert.equal(addToCart("x", 3), 3);
+  assert.equal(addToCart("x", 2), 5);
+  assert.equal(addToCart("file", 1, true), 1);
+  assert.equal(addToCart("file", 1, true), 1);
+});

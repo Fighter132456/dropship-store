@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CartItem, Product } from "@/types/store";
-import { knownItems, readCartSnapshot, subscribeCart, writeCart } from "@/lib/cart-store";
+import { QtyStepper } from "@/components/QtyStepper";
+import { knownItems, readCartSnapshot, subscribeCart, withQty, writeCart } from "@/lib/cart-store";
 import { consentText, isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 
@@ -88,14 +89,22 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
     <div className="space-y-6">
       <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
         {lines.map(({ item, product, lineTotal }) => (
-          <li key={product.id} className="flex items-center justify-between gap-4 p-4">
-            <div>
-              <p className="font-medium text-slate-900">{product.title}</p>
-              <p className="text-sm text-slate-500">
-                {formatPrice(product.price_cents)} × {item.qty}
-              </p>
+          <li key={product.id} className="space-y-3 p-4 text-slate-900">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="font-medium">{product.title}</p>
+                <p className="text-sm text-slate-600">
+                  {formatPrice(product.price_cents)} × {item.qty}
+                </p>
+              </div>
+              <p className="whitespace-nowrap font-semibold">{formatPrice(lineTotal)}</p>
             </div>
-            <p className="font-semibold">{formatPrice(lineTotal)}</p>
+            <div className="flex items-center justify-between gap-4">
+              {isDigital(product) ? <span /> : <QtyStepper value={item.qty} polish={polish} label={product.title} onChange={(qty) => writeCart(withQty(readCartSnapshot(), product.id, qty))} />}
+              <button type="button" className="min-h-11 px-2 text-sm text-slate-600 underline" aria-label={`${polish ? "Usuń" : "Remove"}: ${product.title}`} onClick={() => writeCart(withQty(readCartSnapshot(), product.id, 0))}>
+                {polish ? "Usuń" : "Remove"}
+              </button>
+            </div>
           </li>
         ))}
       </ul>
