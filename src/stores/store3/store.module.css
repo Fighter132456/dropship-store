@@ -60,6 +60,6 @@
   .back { grid-column: 1 / -1; }
   .buy h1 { font-size: 2.5rem; }
 }
-/* phone: the A4 cover is tall, so its width follows the screen height and the buy button stays on the first screen */
-@media (max-width: 899px) { .shot { width: 100%; max-width: min(460px, 32svh); justify-self: center; } }
+/* phone: the A4 cover is tall, so its width follows the screen height and the buy button stays on the first screen, above the cookie notice */
+@media (max-width: 899px) { .shot { width: 100%; max-width: min(460px, 25svh); justify-self: center; } }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
