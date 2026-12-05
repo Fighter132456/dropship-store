@@ -18,7 +18,7 @@ export function Store3Header({ tenant }: { tenant: Tenant }) {
         <nav className={styles.nav} aria-label="Menu">
           <Link href="/#products">Pliki</Link>
           <Link href="/#faq">FAQ</Link>
-          <CartCountLink primaryColor="#F6F1E7" polish={isPolishLegal(tenant)} />
+          <CartCountLink primaryColor="#3E6B5A" polish={isPolishLegal(tenant)} />
         </nav>
       </header>
     </div>

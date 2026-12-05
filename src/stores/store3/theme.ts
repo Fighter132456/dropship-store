@@ -2,6 +2,8 @@ import type { TenantTheme } from "@/types/store";
 
 /**
  * Rytm (store3) look: "Nocny zeszyt" (owner-approved, with corrections): dark ink-green desk, cream notebook pages.
+ * The dark desk is painted by this store's CSS. The three theme colours below stay light, because the shared pages
+ * (cart, payment, legal, cookie notice, shared buttons) put dark text on `background` and white text on `primary`.
  * Contrast: cream on ink 12.5:1, muted sand on ink 9.6:1, ink on cream 12.5:1. Copper is a rule/fill, never small text.
  * The store sells downloadable files: no delivery or shipping copy, and no 14-day return promise in the trust strip
  * (a delivered file cannot be withdrawn; the product page and FAQ say so).
@@ -11,12 +13,12 @@ export function store3Theme(base: TenantTheme): Partial<TenantTheme> {
     logo: "/stores/store3/logo.svg",
     favicon: "/stores/store3/favicon.svg",
     colors: {
-      background: "#1E2B2F",
-      surface: "#F6F1E7",
-      text: "#F6F1E7",
-      muted: "#D9CFBF",
-      primary: "#F6F1E7",
-      secondary: "#3E6B5A",
+      background: "#F6F1E7",
+      surface: "#FFFFFF",
+      text: "#1E2B2F",
+      muted: "#4A5A5F",
+      primary: "#3E6B5A",
+      secondary: "#1E2B2F",
       accent: "#C97B4A",
     },
     typography: { heading: "Fraunces", body: "Source Sans 3" },
