@@ -1,25 +1,25 @@
 // Rytm "Nocny zeszyt". THESIS: a well-made notebook on a dark desk. FIRST VIEWPORT: centred headline, one line, one button,
 // an hour ruler 6:00-22:00. Trust strip, then the files as cream pages with whole A4 covers.
 import Link from "next/link";
-import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { StoreShell } from "@/components/StoreShell";
-import { getFaqItems } from "@/lib/faq-content";
 import { formatPrice } from "@/lib/format";
 import { mainPhoto } from "@/lib/media";
 import { buildFaqPageSchema, buildItemListSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import type { HomeViewProps } from "@/stores/types";
+import { Store3Faq, store3FaqItems } from "./faq";
 import { fontVars } from "./fonts";
 import styles from "./store.module.css";
 
 export async function Store3Home({ tenant, products }: HomeViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const hero = tenant.theme_json.copy?.hero;
+  const faq = store3FaqItems(tenant, siteOrigin);
 
   return (
     <StoreShell tenant={tenant}>
-      <JsonLd data={buildFaqPageSchema(getFaqItems(tenant, siteOrigin))} />
+      <JsonLd data={buildFaqPageSchema(faq)} />
       {products.length > 0 ? <JsonLd data={buildItemListSchema(products, siteOrigin)} /> : null}
       <main className={`flex-1 ${fontVars} ${styles.root}`}>
         <div className={styles.wrap}>
@@ -65,9 +65,7 @@ export async function Store3Home({ tenant, products }: HomeViewProps) {
             )}
           </section>
 
-          <div className={styles.faq}>
-            <FaqSection tenant={tenant} />
-          </div>
+          <Store3Faq items={faq} className={styles.faq} />
         </div>
       </main>
     </StoreShell>

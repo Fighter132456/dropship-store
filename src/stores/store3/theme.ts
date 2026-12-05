@@ -1,10 +1,10 @@
 import type { TenantTheme } from "@/types/store";
-import { returnDays } from "@/themes/facts";
 
 /**
  * Rytm (store3) look: "Nocny zeszyt" (owner-approved, with corrections): dark ink-green desk, cream notebook pages.
  * Contrast: cream on ink 12.5:1, muted sand on ink 9.6:1, ink on cream 12.5:1. Copper is a rule/fill, never small text.
- * The store sells downloadable files: no delivery or shipping copy. Return window comes from the tenant's data.
+ * The store sells downloadable files: no delivery or shipping copy, and no 14-day return promise in the trust strip
+ * (a delivered file cannot be withdrawn; the product page and FAQ say so).
  */
 export function store3Theme(base: TenantTheme): Partial<TenantTheme> {
   return {
@@ -20,6 +20,8 @@ export function store3Theme(base: TenantTheme): Partial<TenantTheme> {
       accent: "#C97B4A",
     },
     typography: { heading: "Fraunces", body: "Source Sans 3" },
+    // files only: turns off delivery, goods-return and supplier clauses in the legal pages and shared texts
+    legal_flags: { ...base.legal_flags, digital_products: true, digital_only: true },
     radius: 6,
     layout: { hero: "center", cards: "plain" },
     copy: {
@@ -37,7 +39,7 @@ export function store3Theme(base: TenantTheme): Partial<TenantTheme> {
       { id: "file", label: "Plik PDF", detail: "do pobrania po zakupie" },
       { id: "print", label: "Do druku", detail: "w domu" },
       { id: "payment", label: "Bezpieczna płatność", detail: "Stripe Checkout" },
-      { id: "returns", label: "Zwroty", detail: `${returnDays(base.returns_days)} dni, szczegóły w stopce` },
+      { id: "returns", label: "Reklamacje", detail: "szczegóły w stopce" },
     ],
   };
 }

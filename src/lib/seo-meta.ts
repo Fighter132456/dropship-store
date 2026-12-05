@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Product, Tenant } from "@/types/store";
+import { isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 import { isPolishLegal } from "@/lib/legal-content";
 import type { LegalPageId } from "@/lib/legal-content";
@@ -45,7 +46,9 @@ const META_DESCRIPTION_MAX = 155;
 export function productMetaDescription(product: Product, tenant: Tenant): string {
   const price = formatPrice(product.price_cents);
   const tail = isPolishLegal(tenant)
-    ? `${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot ${returnDays(tenant.theme_json.returns_days)} dni.`
+    ? isDigital(product)
+      ? `${product.title} — plik PDF do druku, od ${price}. Pobierasz od razu po zapłacie w ${tenant.name}.`
+      : `${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot ${returnDays(tenant.theme_json.returns_days)} dni.`
     : `${product.title} — from ${price}. Shop at ${tenant.name}.`;
   // the "… " joiner is 2 characters; the snippet gets whatever room the fixed tail leaves
   const snippet = cutSnippet(product.description ?? "", META_DESCRIPTION_MAX - tail.length - 2);
