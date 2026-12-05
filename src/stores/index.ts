@@ -4,6 +4,8 @@ import { Store1Home } from "@/stores/store1/Home";
 import { Store1Product } from "@/stores/store1/Product";
 import { Store2Home } from "@/stores/store2/Home";
 import { Store2Product } from "@/stores/store2/Product";
+import { Store3Home } from "@/stores/store3/Home";
+import { Store3Product } from "@/stores/store3/Product";
 import { Store4Home } from "@/stores/store4/Home";
 import { Store4Product } from "@/stores/store4/Product";
 import type { StoreViews } from "@/stores/types";
@@ -12,6 +14,7 @@ import type { StoreViews } from "@/stores/types";
 const VIEWS: Record<string, Partial<StoreViews>> = {
   store1: { Home: Store1Home, Product: Store1Product },
   store2: { Home: Store2Home, Product: Store2Product },
+  store3: { Home: Store3Home, Product: Store3Product },
   store4: { Home: Store4Home, Product: Store4Product },
 };
 
