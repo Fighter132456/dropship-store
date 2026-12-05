@@ -33,7 +33,7 @@
 .card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
 .card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 320px; justify-self: center; width: 100%; }
 
-.faq { max-width: 760px; margin: 0 auto; padding: 56px 0 24px; scroll-margin-top: 8px; }
+.faq { max-width: 760px; margin: 0 auto; padding: 56px 0 68px; scroll-margin-top: 8px; }
 .faq h2 { margin: 0 0 16px; text-align: center; font-size: 1.65rem; }
 .faq details { padding: 4px 0; border-top: 1px solid #3E4F55; }
 .faq details:last-of-type { border-bottom: 1px solid #3E4F55; }

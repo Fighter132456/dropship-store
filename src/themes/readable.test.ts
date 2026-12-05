@@ -15,12 +15,16 @@ test("every store theme keeps the shared pages readable", () => {
   const slugs = readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(root, e.name, "theme.ts"))).map((e) => e.name);
   assert.ok(slugs.length >= 4, "the store folders are found");
   for (const slug of slugs) {
-    const source = readFileSync(join(root, slug, "theme.ts"), "utf8");
-    // the first colour of that name in the file is the theme's own
-    const colour = (name: string) => source.split(`${name}: "`)[1]?.slice(0, 7);
+    const block = readFileSync(join(root, slug, "theme.ts"), "utf8").split("colors: {")[1]?.split("}")[0] ?? "";
+    // a whole line of the colors block, so cta_primary and comments never pass for a colour
+    const colour = (name: string) => {
+      const line = block.split("\n").map((l) => l.trim()).find((l) => l.startsWith(name + ": "));
+      const value = line?.split('"')[1] ?? "";
+      assert.ok(value.length === 7 && value.startsWith("#"), slug + ": colors." + name + " is a six-digit hex in theme.ts");
+      return value;
+    };
     const [background, text, primary] = [colour("background"), colour("text"), colour("primary")];
-    for (const c of [background, text, primary]) assert.ok(c === undefined || /^#[0-9a-fA-F]{6}$/.test(c), `${slug}: theme colours are six-digit hex`);
-    if (background && text) assert.ok(light(background) > 0.6 && contrast(background, text) >= 4.5, `${slug}: the page background must be light and its text readable`);
-    if (primary) assert.ok(contrast(primary, "#ffffff") >= 4.5, `${slug}: white text must read on colors.primary`);
+    assert.ok(light(background) > 0.6 && contrast(background, text) >= 4.5, slug + ": the page background must be light and its text readable");
+    assert.ok(contrast(primary, "#ffffff") >= 4.5 && contrast(primary, background) >= 4.5, slug + ": colors.primary reads on the background and under white text");
   }
 });
