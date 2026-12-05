@@ -1,5 +1,5 @@
 /* Rytm "Nocny zeszyt". Only this store's views use these classes. Fonts: fonts.ts (--t3-display, --t3-body). */
-.root { font-family: var(--t3-body), system-ui, sans-serif; color: #F6F1E7; font-size: 17px; line-height: 1.5; }
+.root { display: flow-root; font-family: var(--t3-body), system-ui, sans-serif; background: #1E2B2F; color: #F6F1E7; font-size: 17px; line-height: 1.5; }
 .root h1, .root h2 { font-family: var(--t3-display), Georgia, serif; font-weight: 700; }
 
 .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; max-width: 1160px; margin: 0 auto; padding: 14px 20px; }
@@ -46,7 +46,7 @@
 .how ol { margin: 0; padding-left: 1.25rem; }
 .how li { padding: 2px 0; }
 
-.footer { margin-top: 44px; padding: 22px 20px; border-top: 1px solid #3E4F55; color: #D9CFBF; font-size: 0.95rem; text-align: center; }
+.footer { padding: 22px 20px; border-top: 1px solid #3E4F55; color: #D9CFBF; font-size: 0.95rem; text-align: center; }
 .footer nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
 .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
