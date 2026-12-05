@@ -1,0 +1,72 @@
+/* Tala "Dzień na biurku". Only this store's views use these classes. Fonts come from fonts.ts (--t4-display, --t4-body). */
+.root { font-family: var(--t4-body), system-ui, sans-serif; color: #2B2B2B; }
+.root h1, .root h2 { font-family: var(--t4-display), Georgia, serif; font-weight: 300; }
+
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 12px 20px; }
+.logo { display: inline-flex; min-height: 44px; align-items: center; }
+.logo img { width: 104px; height: auto; }
+.nav { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 600; color: #4F6350; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.hero { display: grid; gap: 28px; align-items: center; padding: 16px 0 36px; }
+.hero h1 { margin-bottom: 14px; font-size: 2.5rem; line-height: 1.1; text-wrap: balance; }
+.hero p { max-width: 36ch; margin-bottom: 22px; color: #4F6350; font-size: 1.05rem; }
+.heroImg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: #E9E4D8; display: block; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 0; border-radius: 14px; background: #4F6350; color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.button:hover { background: #3f503f; }
+.button:focus-visible, .card:focus-visible { outline: 3px solid #C9A27E; outline-offset: 3px; }
+
+.trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 0; border-block: 1px solid #6B7F6A; font-size: 0.875rem; list-style: none; }
+.trust li { display: flex; align-items: flex-start; gap: 8px; }
+.trust i { flex: none; width: 8px; height: 8px; margin-top: 0.5em; border-radius: 50%; background: #C9A27E; }
+
+.products { scroll-margin-top: 8px; }
+.products h2 { margin: 44px 0 18px; font-size: 1.75rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; padding: 12px; border-radius: 14px; background: #fff; }
+.card img, .noPhoto { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #F5F2EC; display: block; }
+.card h3 { min-height: 2.6em; margin: 10px 0 4px; font-size: 0.95rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.price { font-size: 1.25rem; font-weight: 700; }
+.card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+/* an odd last card takes the whole row: no orphan beside a hole */
+.card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.faq { padding: 56px 0 24px; }
+
+.footer { margin-top: 56px; padding: 28px 20px; border-top: 1px solid #6B7F6A; color: #4F6350; font-size: 0.9rem; text-align: center; }
+.footer nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer p { margin-top: 8px; }
+
+.pdp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 48px; align-content: start; align-items: start; width: 100%; max-width: 1200px; margin: 0 auto; padding: 6px 20px 72px; }
+.back { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; color: #4F6350; font-weight: 600; }
+.shot { min-width: 0; }
+.buy { display: flex; flex-direction: column; gap: 16px; line-height: 1.6; }
+.buy h1 { font-size: 2rem; line-height: 1.15; text-wrap: balance; }
+.buy .price { font-size: 1.75rem; }
+.buy .button { align-self: flex-start; }
+.facts { padding: 14px 0; border-block: 1px solid #6B7F6A; font-size: 0.9rem; list-style: none; }
+.facts li { position: relative; padding: 2px 0 2px 16px; }
+.facts li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; background: #C9A27E; }
+.sku { color: #4F6350; font-size: 0.85rem; }
+.safety { padding: 14px; border-radius: 14px; background: #fff; font-size: 0.9rem; }
+.safety h2 { margin-bottom: 6px; font-size: 1.1rem; }
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.05fr 1fr; padding: 48px 0 56px; }
+  .hero h1 { font-size: 3.5rem; }
+  .heroImg { aspect-ratio: 5 / 4; }
+  .trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card:last-child:nth-child(odd) { grid-column: auto; }
+  /* a lone last card in a row of three sits in the middle column */
+  .card:last-child:nth-child(3n + 1) { grid-column: 2; }
+  .pdp { grid-template-columns: 1.1fr 1fr; }
+  .back { grid-column: 1 / -1; }
+  .buy h1 { font-size: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
