@@ -22,6 +22,24 @@ export function readCartSnapshot(): CartItem[] {
   }
 }
 
+/** Entries of products the store no longer sells: the cart page hides them, so the header must not count them. */
+export function knownItems(items: CartItem[], productIds: Iterable<string>): CartItem[] {
+  const known = new Set(productIds);
+  return items.filter((item) => known.has(item?.productId));
+}
+
+/** Empties the cart once per paid session: opening the confirmation again later must not drop a newer cart. */
+export function clearPaidCart(sessionId: string): void {
+  const done = `cart_paid_${sessionId}`;
+  try {
+    if (localStorage.getItem(done)) return;
+    writeCart([]);
+    localStorage.setItem(done, "1");
+  } catch {
+    // storage unavailable: there is no cart to empty either
+  }
+}
+
 export function subscribeCart(onStoreChange: () => void): () => void {
   const handler = () => {
     cachedRaw = null;
