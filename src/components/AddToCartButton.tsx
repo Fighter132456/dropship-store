@@ -26,11 +26,13 @@ export function AddToCartButton({
   /** Set by each press: how many of this product the cart holds now. */
   const [added, setAdded] = useState<{ inCart: number } | null>(null);
 
+  const [held, setHeld] = useState(false);
+
   useEffect(() => {
-    if (!added) return;
+    if (!added || held) return;
     const timer = setTimeout(() => setAdded(null), 8000);
     return () => clearTimeout(timer);
-  }, [added]);
+  }, [added, held]);
 
   function handleAdd() {
     setAdded({ inCart: addToCart(productId, qty, single) });
@@ -38,8 +40,12 @@ export function AddToCartButton({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {single ? null : <QtyStepper value={qty} onChange={setQty} polish={polish} />}
+    <div className="flex flex-col gap-3">
+      {single ? null : (
+        <div className="self-start">
+          <QtyStepper value={qty} onChange={setQty} polish={polish} />
+        </div>
+      )}
       <button
         type="button"
         onClick={handleAdd}
@@ -50,7 +56,7 @@ export function AddToCartButton({
       </button>
       <div role="status" className="fixed inset-x-3 top-3 z-[60] sm:left-auto sm:w-96">
         {added ? (
-          <div className="rounded-xl bg-slate-900 p-4 text-white shadow-2xl">
+          <div className="rounded-xl bg-slate-900 p-4 text-white shadow-2xl" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
             <div className="flex items-start justify-between gap-3">
               <p className="font-semibold">
                 {polish ? "Dodano do koszyka" : "Added to cart"}
@@ -60,7 +66,10 @@ export function AddToCartButton({
                   </span>
                 )}
               </p>
-              <button type="button" onClick={() => setAdded(null)} className="-m-2 h-11 w-11 text-xl" aria-label={polish ? "Zamknij" : "Close"}>
+              <button type="button" onClick={() => {
+                setAdded(null);
+                setHeld(false);
+              }} className="-m-2 h-11 w-11 text-xl" aria-label={polish ? "Zamknij" : "Close"}>
                 ×
               </button>
             </div>
