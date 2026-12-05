@@ -70,6 +70,8 @@
 .price { font-family: var(--t4-display), system-ui, sans-serif; font-size: 2rem; font-weight: 700; line-height: 1.1; color: #3F5443; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: #3F5443; color: #fff; font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
 .button:hover { background: #2F4033; }
+/* The cookie bar is fixed to the bottom of the viewport; when the browser scrolls the button into view it must stop above that bar. */
+.button { scroll-margin-bottom: 120px; }
 
 .notes { margin: 48px 0 24px; padding: 8px 20px 20px; background: #fff; border: 2px solid #24302A; border-radius: 6px; }
 
@@ -138,7 +140,7 @@
   .tb > *:first-child { border-left: 0; }
 
   .drawing { padding: 24px 24px 20px; }
-  .slide { max-height: 520px; aspect-ratio: 4 / 3; }
+  .slide { max-height: min(520px, 38vh); aspect-ratio: 4 / 3; }
   .block { grid-template-columns: 72px minmax(0, 1fr) 200px 300px; }
   .block > div { border-top: 0; border-left: 2px solid #24302A; }
   .block > div:first-child { border-left: 0; }
