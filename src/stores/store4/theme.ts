@@ -26,6 +26,10 @@ export function store4Theme(base: TenantTheme): Partial<TenantTheme> {
     radius: 14,
     layout: { hero: "split", cards: "framed" },
     copy: {
+      // home <title> and meta description (SEO); the product pages take their own from product data
+      meta_home_title: "Klipsy i podstawki na biurko",
+      meta_home_description:
+        "Klipsy na kable, składana podstawka pod laptop i tablet oraz pierścień-podstawka na telefon. Porządek na biurku w domu.",
       hero: {
         eyebrow: "",
         headline: "Klipsy, podstawki i uchwyty na biurko",
@@ -37,7 +41,7 @@ export function store4Theme(base: TenantTheme): Partial<TenantTheme> {
       ...(delivery ? [{ id: "delivery", label: "Dostawa", detail: delivery }] : []),
       { id: "returns", label: "Zwroty", detail: `${returnDays(base.returns_days)} dni na zwrot` },
       { id: "payment", label: "Bezpieczna płatność", detail: "Stripe Checkout" },
-      { id: "contact", label: "Kontakt", detail: "Adres e-mail w stopce" },
+      { id: "contact", label: "Kontakt", detail: "Dane kontaktowe w stopce strony" },
     ],
   };
 }

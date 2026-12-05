@@ -5,6 +5,7 @@ import { isPolishLegal } from "@/lib/legal-content";
 import type { LegalPageId } from "@/lib/legal-content";
 import { legalPageTitle } from "@/lib/legal-content";
 import { returnDays } from "@/themes/facts";
+import { cutSnippet } from "@/lib/snippet";
 
 export function tenantOgImageUrl(tenant: Tenant, siteOrigin: string): string | undefined {
   const logo = tenant.theme_json.logo;
@@ -39,15 +40,20 @@ export function homePageH1(tenant: Tenant): string {
   return isPolishLegal(tenant) ? "Produkty" : "Products";
 }
 
+const META_DESCRIPTION_MAX = 155;
+
 export function productMetaDescription(product: Product, tenant: Tenant): string {
   const price = formatPrice(product.price_cents);
-  const snippet = product.description?.replace(/\s+/g, " ").trim().slice(0, 100);
-  if (isPolishLegal(tenant)) {
-    const lead = snippet ? `${snippet}… ` : "";
-    return `${lead}${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot ${returnDays(tenant.theme_json.returns_days)} dni.`;
+  const tail = isPolishLegal(tenant)
+    ? `${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot ${returnDays(tenant.theme_json.returns_days)} dni.`
+    : `${product.title} — from ${price}. Shop at ${tenant.name}.`;
+  // the "… " joiner is 2 characters; the snippet gets whatever room the fixed tail leaves
+  const snippet = cutSnippet(product.description ?? "", META_DESCRIPTION_MAX - tail.length - 2);
+  if (!snippet) {
+    return tail;
   }
-  const lead = snippet ? `${snippet}… ` : "";
-  return `${lead}${product.title} — from ${price}. Shop at ${tenant.name}.`;
+  const lead = /[.!?]$/.test(snippet) ? `${snippet} ` : `${snippet}… `;
+  return `${lead}${tail}`;
 }
 
 export function buildLegalMetadata(
