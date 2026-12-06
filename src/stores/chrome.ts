@@ -7,6 +7,7 @@ import { Store2Header } from "@/stores/store2/Header";
 import { Store3Footer } from "@/stores/store3/Footer";
 import { Store3Header } from "@/stores/store3/Header";
 import { fonts as Store3Fonts } from "@/stores/store3/fonts";
+import { Store4Consent } from "@/stores/store4/Consent";
 import { Store4Footer } from "@/stores/store4/Footer";
 import { Store4Header } from "@/stores/store4/Header";
 import { fonts as Store4Fonts } from "@/stores/store4/fonts";
@@ -20,7 +21,7 @@ const CHROME: Record<string, Partial<StoreChrome>> = {
   store1: { Header: Store1Header, Footer: Store1Footer },
   store2: { Header: Store2Header, Footer: Store2Footer },
   store3: { Header: Store3Header, Footer: Store3Footer, fonts: Store3Fonts },
-  store4: { Header: Store4Header, Footer: Store4Footer, fonts: Store4Fonts },
+  store4: { Header: Store4Header, Footer: Store4Footer, Consent: Store4Consent, fonts: Store4Fonts },
   store5: { Header: Store5Header, Footer: Store5Footer, fonts: Store5Fonts },
 };
 
