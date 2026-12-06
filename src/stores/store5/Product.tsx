@@ -92,10 +92,12 @@ export async function Store5Product({ tenant, product }: ProductViewProps) {
               const shot = photos(p)[0];
               return (
                 <Link key={p.id} href={`/products/${p.id}`} className={`${styles.tile} ${styles.tileLow}`} style={{ "--tone": tone(i) } as React.CSSProperties}>
-                  {shot ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={shot.url} alt={shot.alt ?? p.title} loading="lazy" />
-                  ) : null}
+                  <span className={styles.shot}>
+                    {shot ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={shot.url} alt={shot.alt ?? p.title} loading="lazy" />
+                    ) : null}
+                  </span>
                   <span className={styles.cap}>
                     <b>{p.title}</b>
                     <span className={styles.price}>{formatPrice(p.price_cents)}</span>
