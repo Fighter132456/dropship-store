@@ -58,10 +58,10 @@
 
 /* product page */
 .pdp { max-width: 1360px; margin: 0 auto; padding: 8px 16px 0; }
-.stage { display: block; }
+.stage { display: flex; flex-direction: column; }
 .shot { padding: 16px; border-radius: 20px; background: #F4F0F1; }
 .slide { aspect-ratio: 1; max-height: 52svh; }
-.spec { position: relative; z-index: 1; margin: -48px 12px 0; padding: 24px 22px 26px; border-radius: 20px; background: #fff; }
+.spec { order: -1; margin: 0 0 12px; padding: 16px 22px 22px; border-radius: 20px; background: #fff; }
 .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 14px; color: #5E5560; text-decoration: none; }
 .back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .spec h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; text-wrap: balance; }
@@ -89,7 +89,7 @@
   .stage { display: grid; grid-template-columns: 3fr 2fr; align-items: start; }
   .shot { padding: 32px; }
   .slide { max-height: min(640px, 70svh); }
-  .spec { position: sticky; top: 24px; margin: 56px 0 0 -72px; padding: 32px 32px 34px; }
+  .spec { order: 0; z-index: 1; position: sticky; top: 24px; margin: 56px 0 0 -72px; padding: 32px 32px 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

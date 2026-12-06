@@ -1,4 +1,4 @@
-// Tala "Wrzos i len", product page: a big pale frame with the photos; a white card overlaps it with name, price, button, delivery and returns.
+// Tala "Wrzos i len", product page: on a phone the white card (name, price, button, delivery, returns) comes first, so the button is never under the fixed cookie bar; the big photo frame follows. On desktop the card overlaps the frame.
 // Under it the full description, the safety facts when the owner has entered them, the questions.
 import Link from "next/link";
 import { AddToCartButton } from "@/components/AddToCartButton";
