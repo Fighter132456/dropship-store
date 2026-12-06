@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 
 const CONSENT_COOKIE = "cookie-consent";
 
-type CookieConsentProps = {
+export type ConsentProps = {
   primaryColor?: string;
   polish?: boolean;
 };
+
+type ConsentValue = "essential" | "analytics";
 
 function readConsent(): string | null {
   if (typeof document === "undefined") return null;
@@ -20,94 +22,107 @@ function subscribeConsent(callback: () => void): () => void {
   return () => window.removeEventListener("cookie-consent-update", callback);
 }
 
-function setConsent(value: "essential" | "analytics") {
+function setConsent(value: ConsentValue) {
   const maxAge = 60 * 60 * 24 * 365;
   document.cookie = `${CONSENT_COOKIE}=${value}; path=/; max-age=${maxAge}; SameSite=Lax`;
   window.dispatchEvent(new Event("cookie-consent-update"));
 }
 
-export function CookieConsent({ primaryColor = "#2563eb", polish = false }: CookieConsentProps) {
-  const consent = useSyncExternalStore(
-    subscribeConsent,
-    () => readConsent(),
-    () => null,
+/** State and action of the consent choice, for a store that draws its own banner (src/stores/<slug>/Consent.tsx, registered in chrome.ts). */
+export function useCookieConsent(): { visible: boolean; choose: (value: ConsentValue) => void } {
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
+  return { visible: consent === null, choose: setConsent };
+}
+
+/** The legal text and the labels of the banner: shared, so a store's own banner cannot drift from what the cookie policy says. */
+export function consentCopy(polish: boolean, linkClass: string, linkStyle?: CSSProperties) {
+  const link = (href: string, label: string): ReactNode => (
+    <a href={href} className={linkClass} style={linkStyle}>
+      {label}
+    </a>
   );
+  return polish
+    ? {
+        label: "Zgoda na pliki cookies",
+        text: (
+          <>
+            Niezbędne cookies: koszyk i rozpoznanie sklepu. Anonimowa analityka Umami (bez cookies reklamowych) może
+            działać przy każdej wizycie. {link("/cookie-policy", "Polityka cookies")}
+            {" · "}
+            {link("/privacy-policy", "prywatność")}
+          </>
+        ),
+        essential: "Tylko niezbędne",
+        analytics: "Akceptuj analitykę",
+      }
+    : {
+        label: "Cookie consent",
+        text: (
+          <>
+            Essential cookies: cart and checkout. Anonymous Umami analytics (cookieless, no data sold) runs on every
+            visit. {link("/cookie-policy", "Cookie Policy")}
+            {" · "}
+            {link("/privacy-policy", "Privacy")}
+          </>
+        ),
+        essential: "Essential only",
+        analytics: "Accept analytics",
+      };
+}
 
+/** The default banner: a full-width bar on a phone, a small card in the corner from sm up (it no longer covers the bottom of the first screen). */
+export function CookieConsent({ primaryColor = "#2563eb", polish = false }: ConsentProps) {
+  const { visible, choose } = useCookieConsent();
   const barRef = useRef<HTMLDivElement>(null);
-  const visible = consent === null;
 
-  // Reserve the bar's height at the bottom of the page while it is shown.
+  // On a phone, reserve the bar's height at the bottom of the page while it is shown; the corner card needs no room.
   useEffect(() => {
     const bar = barRef.current;
     if (!visible || !bar) return;
     const body = document.body;
     const previous = body.style.paddingBottom;
+    const query = window.matchMedia("(min-width: 640px)");
     const apply = () => {
-      body.style.paddingBottom = `${bar.getBoundingClientRect().height}px`;
+      body.style.paddingBottom = query.matches ? previous : `${bar.getBoundingClientRect().height}px`;
     };
     apply();
     const observer = new ResizeObserver(apply);
     observer.observe(bar);
+    query.addEventListener("change", apply);
     return () => {
       observer.disconnect();
+      query.removeEventListener("change", apply);
       body.style.paddingBottom = previous;
     };
   }, [visible]);
 
-  if (!visible) {
-    return null;
-  }
+  if (!visible) return null;
 
+  const copy = consentCopy(polish, "-my-3 inline-block py-3 underline", { color: primaryColor });
   return (
     <div
       ref={barRef}
       role="dialog"
-      aria-label={polish ? "Zgoda na pliki cookies" : "Cookie consent"}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-1.5 shadow-lg sm:px-6 sm:py-3"
+      aria-label={copy.label}
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white px-3 py-1.5 shadow-lg sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-80 sm:rounded-xl sm:border sm:p-4"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <p className="text-xs leading-snug text-slate-700 sm:text-sm">
-          {polish ? (
-            <>
-              Niezbędne cookies: koszyk i rozpoznanie sklepu. Anonimowa analityka Umami (bez cookies reklamowych)
-              może działać przy każdej wizycie.{" "}
-              <a href="/cookie-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
-                Polityka cookies
-              </a>
-              {" · "}
-              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
-                prywatność
-              </a>
-            </>
-          ) : (
-            <>
-              Essential cookies: cart and checkout. Anonymous Umami analytics (cookieless, no data sold) runs on every
-              visit.{" "}
-              <a href="/cookie-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
-                Cookie Policy
-              </a>
-              {" · "}
-              <a href="/privacy-policy" className="-my-3 inline-block py-3 underline" style={{ color: primaryColor }}>
-                Privacy
-              </a>
-            </>
-          )}
-        </p>
-        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
+      <div className="flex flex-col gap-1.5 sm:gap-3">
+        <p className="text-xs leading-snug text-slate-700 sm:text-sm">{copy.text}</p>
+        <div className="grid shrink-0 grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={() => setConsent("essential")}
-            className="min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm sm:px-4 font-medium text-slate-700 hover:bg-slate-50"
+            onClick={() => choose("essential")}
+            className="min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
-            {polish ? "Tylko niezbędne" : "Essential only"}
+            {copy.essential}
           </button>
           <button
             type="button"
-            onClick={() => setConsent("analytics")}
-            className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-white sm:px-4"
+            onClick={() => choose("analytics")}
+            className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-white"
             style={{ backgroundColor: primaryColor }}
           >
-            {polish ? "Akceptuj analitykę" : "Accept analytics"}
+            {copy.analytics}
           </button>
         </div>
       </div>

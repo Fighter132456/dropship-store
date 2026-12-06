@@ -115,11 +115,24 @@ function renderFaqAnswer(
   }
 }
 
-export async function FaqSection({ tenant }: FaqSectionProps) {
+/** The questions and answers of the store, as data: the wording (delivery, returns, legal links) is shared and stays true for every store;
+ *  a store that draws its own FAQ lays these out itself and keeps the default FaqSection otherwise. */
+export async function faqEntries(tenant: Tenant): Promise<{ intro: string; items: { id: string; question: string; answer: ReactNode }[] }> {
   const primary = tenant.theme_json.colors?.primary ?? "#2563eb";
   const supportEmail = getTenantSupportEmail(tenant);
   const siteOrigin = await getSiteOrigin(tenant);
-  const items = getFaqItems(tenant, siteOrigin);
+  return {
+    intro: getFaqIntro(tenant),
+    items: getFaqItems(tenant, siteOrigin).map((item) => ({
+      id: item.id,
+      question: item.question,
+      answer: renderFaqAnswer(tenant, item.id, primary, supportEmail),
+    })),
+  };
+}
+
+export async function FaqSection({ tenant }: FaqSectionProps) {
+  const { intro, items } = await faqEntries(tenant);
 
   return (
     <section
@@ -131,7 +144,7 @@ export async function FaqSection({ tenant }: FaqSectionProps) {
         <h2 id="faq-heading" className="text-2xl font-bold tracking-tight text-slate-900">
           Najczęściej zadawane pytania
         </h2>
-        <p className="mt-2 text-slate-600">{getFaqIntro(tenant)}</p>
+        <p className="mt-2 text-slate-600">{intro}</p>
       </div>
       <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white shadow-sm">
         {items.map((item) => (
@@ -150,7 +163,7 @@ export async function FaqSection({ tenant }: FaqSectionProps) {
               </span>
             </summary>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              {renderFaqAnswer(tenant, item.id, primary, supportEmail)}
+              {item.answer}
             </p>
           </details>
         ))}
