@@ -41,7 +41,7 @@ function Pictures({ product, variant }: { product: Product; variant: number }) {
 export async function Store5Home({ tenant, products }: HomeViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const hero = tenant.theme_json.copy?.hero;
-  const facts = tenant.theme_json.trust_strip ?? [];
+  const facts = (tenant.theme_json.trust_strip ?? []).filter((f) => !/stopce/i.test(f.detail ?? ""));
 
   return (
     <StoreShell tenant={tenant}>
