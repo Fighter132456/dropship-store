@@ -11,21 +11,15 @@ export function Store5Footer({ tenant }: { tenant: Tenant }) {
   return (
     <div className={`${fontVars} ${styles.root}`}>
       <footer className={styles.foot}>
-        <div className={styles.footGrid}>
-          <p className={styles.footName}>{tenant.name}</p>
-          <nav aria-label="Pomoc">
-            <Link href="/#faq">Najczęstsze pytania</Link>
-            <a href={`mailto:${email}`}>{email}</a>
-          </nav>
-          <nav aria-label="Dokumenty">
-            {footerLegalLinks(tenant).map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <p className={styles.footLine}>{footerLine(tenant)}</p>
+        <nav aria-label="Informacje" className={styles.footNav}>
+          <a href={`mailto:${email}`}>{email}</a>
+          {footerLegalLinks(tenant).map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <p>{footerLine(tenant)}</p>
       </footer>
     </div>
   );
