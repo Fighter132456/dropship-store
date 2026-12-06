@@ -6,32 +6,21 @@ import type { Tenant } from "@/types/store";
 import { fontVars } from "./fonts";
 import styles from "./store.module.css";
 
-/** The footer is the title block of the sheet: shop, help, documents. */
+/** Plum footer, centred: help, contact and the legal pages shared by every store. */
 export function Store4Footer({ tenant }: { tenant: Tenant }) {
   const email = getTenantSupportEmail(tenant);
   return (
-    <div className={`${fontVars} ${styles.root}`}>
-      <footer className={`${styles.w} ${styles.footer}`}>
-        <div className={styles.tb}>
-          <div>
-            <span className={styles.mono}>Sklep</span>
-            <b>{tenant.name}</b>
-            <span className={styles.mono}>akcesoria na domowe biurko</span>
-          </div>
-          <nav aria-label="Pomoc">
-            <span className={styles.mono}>Pomoc</span>
-            <Link href="/#faq">Najczęstsze pytania</Link>
-            <a href={`mailto:${email}`}>{email}</a>
-          </nav>
-          <nav aria-label="Dokumenty">
-            <span className={styles.mono}>Dokumenty</span>
-            {footerLegalLinks(tenant).map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
+    <div className={`${fontVars} ${styles.root} ${styles.footWrap}`}>
+      <footer className={styles.footer}>
+        <nav aria-label="Stopka">
+          <Link href="/#faq">Pytania</Link>
+          <a href={`mailto:${email}`}>Kontakt</a>
+          {footerLegalLinks(tenant).map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
         <p>{footerLine(tenant)}</p>
       </footer>
     </div>

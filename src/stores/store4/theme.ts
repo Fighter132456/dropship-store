@@ -1,48 +1,38 @@
 import type { TenantTheme } from "@/types/store";
-import { deliveryRange, returnDays } from "@/themes/facts";
 
 /**
- * Tala (store4) look: "Plan biurka" (owner-approved): the shop is a drawing sheet of a desk seen from above; products are points on the plan.
- * Shared pages (cart, legal, FAQ, cookies) stay light: dark text on the linen background, white on primary.
- * Contrast: text/background ~12:1, muted/background ~5.6:1, white on primary ~8.9:1. Accent (#B07F55) only draws lines, never text.
- * Delivery time and return window come from the tenant's data; no prices or counts typed here.
+ * Tala (store4) look: "Wrzos i len" (owner-approved): heather-lilac ground, a plum band for the list and the footer, tall photo frames.
+ * Shared pages (cart, legal, FAQ, cookies) stay light: dark text on the lilac background, white on plum.
+ * Contrast: text/background ~11:1, muted/background ~5.4:1, white on primary ~11:1; caramel is used for prices on plum only (bold 22 px).
+ * Delivery time and return window come from the tenant's data (productFacts); no prices or counts typed here.
  */
 export function store4Theme(base: TenantTheme): Partial<TenantTheme> {
-  const display: unknown = base.shipping?.display_pl;
-  const range = deliveryRange(base.shipping);
-  const delivery = range ?? (typeof display === "string" ? display.replace(/\.$/, "") : null);
+  void base;
   return {
     logo: "/stores/store4/logo.svg",
     favicon: "/stores/store4/favicon.svg",
     colors: {
-      background: "#F3EFE6",
-      surface: "#ffffff",
-      text: "#24302A",
-      muted: "#5C665F",
-      primary: "#3F5443",
-      secondary: "#5C665F",
-      accent: "#B07F55",
+      background: "#E7E0E3",
+      surface: "#F4F0F1",
+      text: "#2B2B2B",
+      muted: "#5E5560",
+      primary: "#5A2F52",
+      secondary: "#5E5560",
+      accent: "#C9A27E",
     },
-    typography: { heading: "Bricolage Grotesque", body: "IBM Plex Sans" },
-    radius: 6,
-    layout: { hero: "center", cards: "framed" },
+    typography: { heading: "Familjen Grotesk", body: "Manrope" },
+    radius: 20,
+    layout: { hero: "center", cards: "plain" },
     copy: {
-      // home <title> and meta description (SEO); the product pages take their own from product data
-      meta_home_title: "Spokojne akcesoria na domowe biurko",
+      meta_home_title: "Rzeczy do biurka w domu, bez zbędnego bałaganu",
       meta_home_description:
-        "Klipsy na kable, składana podstawka pod laptop i tablet oraz pierścień-podstawka na telefon. Każda rzecz ma swoje miejsce na planie biurka.",
+        "Magnetyczny klips na kable, składana podstawka pod laptop i tablet oraz złoty pierścień-podstawka na telefon: spokojne akcesoria na domowe biurko.",
       hero: {
-        eyebrow: "Arkusz 01 · plan biurka · widok z góry",
-        headline: "Spokojne akcesoria na domowe biurko",
-        subheadline: "Każda rzecz ma swoje miejsce na planie. Wybierz punkt i zobacz ją z bliska.",
-        cta_primary: "Zobacz rzecz",
+        eyebrow: "",
+        headline: "Rzeczy do biurka w domu, bez zbędnego bałaganu.",
+        subheadline: "Klips na kable, podstawka pod laptop i pierścień na telefon.",
+        cta_primary: "Zobacz produkty",
       },
     },
-    trust_strip: [
-      ...(delivery ? [{ id: "delivery", label: "Dostawa", detail: delivery }] : []),
-      { id: "returns", label: "Zwroty", detail: `${returnDays(base.returns_days)} dni na zwrot` },
-      { id: "payment", label: "Bezpieczna płatność", detail: "Stripe Checkout" },
-      { id: "contact", label: "Kontakt", detail: "Dane kontaktowe w stopce strony" },
-    ],
   };
 }

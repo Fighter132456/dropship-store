@@ -1,7 +1,6 @@
-// Tala "Plan biurka". THESIS: the shop is a drawing sheet of a desk seen from above. FIRST VIEWPORT: sheet label, headline, then the plan
-// itself: every product is a point with its photo, number and name. Under it the legend (one strip per product), then help as notes on the sheet.
+// Tala "Wrzos i len". Masthead (in the header), the claim, tall photo frames (one per product), then a plum band that lists every product with its price.
 import Link from "next/link";
-import { FaqSection } from "@/components/FaqSection";
+import type { CSSProperties } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { StoreShell } from "@/components/StoreShell";
 import { getFaqItems } from "@/lib/faq-content";
@@ -10,76 +9,71 @@ import { mainPhoto } from "@/lib/media";
 import { buildFaqPageSchema, buildItemListSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import type { HomeViewProps } from "@/stores/types";
+import { Store4Faq } from "./Faq";
 import { fontVars } from "./fonts";
-import { Plan, sheetNo } from "./Plan";
 import { firstSentence } from "./text";
 import styles from "./store.module.css";
+
+/** Desktop columns so the last row is never a lone card. */
+function columns(count: number): number {
+  if (count <= 3) return Math.max(count, 1);
+  return count % 3 === 1 && count % 2 === 0 ? 2 : 3;
+}
 
 export async function Store4Home({ tenant, products }: HomeViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const hero = tenant.theme_json.copy?.hero;
-  const items = products.map((product, i) => ({ product, n: i + 1 }));
+  const gridStyle = { "--cols": columns(products.length) } as CSSProperties;
 
   return (
     <StoreShell tenant={tenant}>
       <JsonLd data={buildFaqPageSchema(getFaqItems(tenant, siteOrigin))} />
       {products.length > 0 ? <JsonLd data={buildItemListSchema(products, siteOrigin)} /> : null}
-      <main className={`flex-1 ${fontVars} ${styles.root} ${styles.sheet}`}>
-        <div className={styles.w}>
-          <section className={styles.top}>
-            <span className={styles.mono}>{hero?.eyebrow}</span>
-            <h1>{hero?.headline}</h1>
-            <p>{hero?.subheadline}</p>
-            <div className={styles.dim} aria-hidden="true">
-              <span className={styles.mono}>blat</span>
-              <i />
-            </div>
-            <div id="plan" className={styles.anchor}>
-              {items.length > 0 ? <Plan items={items} /> : <p className={styles.empty}>Produkty pojawią się wkrótce.</p>}
-            </div>
-            <div className={styles.cap}>
-              <span className={styles.mono}>Wybierz punkt na planie</span>
-              <span className={styles.mono}>albo przewiń do legendy ↓</span>
-            </div>
-          </section>
+      <main className={`flex-1 ${fontVars} ${styles.root} ${styles.page}`}>
+        <h1 className={styles.claim}>{hero?.headline}</h1>
 
-          <section id="legenda" className={styles.legend} aria-labelledby="legenda-h">
-            <div className={styles.lh}>
-              <h2 id="legenda-h">Legenda</h2>
-              <span className={styles.mono}>rzeczy zaznaczone na planie</span>
-            </div>
-            {items.map(({ product, n }) => {
+        {products.length > 0 ? (
+          <section className={styles.tri} style={gridStyle} aria-label="Produkty">
+            {products.map((product, i) => {
               const photo = mainPhoto(product);
-              const desc = firstSentence(product.description);
               return (
-                <article key={product.id} className={styles.strip}>
-                  <span className={styles.no}>{sheetNo(n)}</span>
-                  <span className={styles.frame} data-label="Detal">
+                <Link key={product.id} href={`/products/${product.id}`} className={styles.card}>
+                  <span className={styles.fr}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {photo ? <img src={photo.url} alt="" loading="lazy" /> : null}
+                    {photo ? <img src={photo.url} alt="" loading={i === 0 ? "eager" : "lazy"} /> : null}
                   </span>
-                  <div className={styles.txt}>
-                    <h3>
-                      <Link href={`/products/${product.id}`} className={styles.cover}>
-                        {product.title}
-                      </Link>
-                    </h3>
-                    {desc ? <p>{desc}</p> : null}
-                  </div>
-                  <div className={styles.by}>
-                    <span className={styles.price}>{formatPrice(product.price_cents)}</span>
-                    <span className={styles.button} aria-hidden="true">
-                      Zobacz rzecz
-                    </span>
-                  </div>
-                </article>
+                  <h2 className={styles.cardTitle}>{product.title}</h2>
+                </Link>
               );
             })}
           </section>
+        ) : (
+          <p className={styles.empty}>Produkty pojawią się wkrótce.</p>
+        )}
 
-          <div className={styles.notes}>
-            <FaqSection tenant={tenant} />
-          </div>
+        {products.length > 0 ? (
+          <section id="lista" className={styles.band} aria-labelledby="lista-h">
+            <div className={styles.bandIn}>
+              <h2 id="lista-h">Wszystko, co stoi na biurku {tenant.name}.</h2>
+              {products.map((product) => {
+                const desc = firstSentence(product.description);
+                return (
+                  <article key={product.id} className={styles.row}>
+                    <h3>{product.title}</h3>
+                    {desc ? <p className={styles.d}>{desc}</p> : <span />}
+                    <p className={styles.p}>{formatPrice(product.price_cents)}</p>
+                    <Link href={`/products/${product.id}`} className={styles.b} aria-label={`Zobacz: ${product.title}`}>
+                      Zobacz
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
+
+        <div className={styles.faqWrap}>
+          <Store4Faq tenant={tenant} />
         </div>
       </main>
     </StoreShell>
