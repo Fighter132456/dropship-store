@@ -18,6 +18,8 @@ export type StoreChrome = {
   Footer: ComponentType<{ tenant: Tenant }>;
   /** The store's own fonts, for every page of the store, the shared ones included (src/stores/<slug>/fonts.ts). */
   fonts?: StoreFonts;
+  /** The store's own consent banner (a client component built on useCookieConsent and consentCopy); the default banner when absent. */
+  Consent?: ComponentType<{ primaryColor?: string; polish?: boolean }>;
 };
 
 export type StoreFonts = {

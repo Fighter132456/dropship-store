@@ -1,3 +1,4 @@
+import { isPolishLegal } from "@/lib/legal-content";
 import type { Tenant } from "@/types/store";
 
 type LegalSection = {
@@ -18,8 +19,12 @@ export function LegalDocument({ tenant, title, sections }: LegalDocumentProps) {
     <article className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
       <h1 className="mb-2 text-3xl font-bold">{title}</h1>
       <p className="mb-8 text-sm text-slate-600">
-        {tenant.name} · Last updated: {new Date().toISOString().slice(0, 10)} · Draft for
-        pre-launch review
+        {tenant.name}
+        {tenant.theme_json.launched
+          ? ""
+          : isPolishLegal(tenant)
+            ? " · Wersja robocza przed uruchomieniem sprzedaży"
+            : " · Draft for pre-launch review"}
       </p>
       <div className="space-y-8">
         {sections.map((section) => (

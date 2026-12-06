@@ -115,7 +115,9 @@ export default async function RootLayout({
   const typography = tenant?.theme_json.typography;
   const radius = tenant?.theme_json.radius;
   // a store's own fonts win; the table below serves the theme names of the older stores
-  const storeFonts = tenant ? storeChrome(tenant.slug).fonts : undefined;
+  const chrome = tenant ? storeChrome(tenant.slug) : undefined;
+  const storeFonts = chrome?.fonts;
+  const Consent = chrome?.Consent ?? CookieConsent;
   const bodyFont = storeFonts?.body ?? (typography?.body ? FONT_VARS[typography.body] : undefined);
   const headingFont = storeFonts?.heading ?? (typography?.heading ? FONT_VARS[typography.heading] : undefined);
   const themeVars = {
@@ -166,7 +168,7 @@ export default async function RootLayout({
           dsn={process.env.NEXT_PUBLIC_SENTRY_DSN}
           environment={process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? "development"}
         />
-        <CookieConsent
+        <Consent
           primaryColor={primary}
           polish={tenant ? isPolishLegal(tenant) : false}
         />
