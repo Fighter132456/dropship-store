@@ -10,6 +10,7 @@ import { AddToCartButton } from "@/components/AddToCartButton";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { StoreShell } from "@/components/StoreShell";
+import { isDigital } from "@/lib/digital";
 import { getFaqItems } from "@/lib/faq-content";
 import { formatPrice } from "@/lib/format";
 import { photos } from "@/lib/media";
@@ -31,7 +32,7 @@ function Pictures({ product, variant }: { product: Product; variant: number }) {
     <div className={`${styles.shots} ${styles[`shots${variant}`]}`}>
       {list.map((p, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={p.url} src={p.url} alt={p.alt ?? `${product.title}, zdjęcie ${i + 1}`} loading="lazy" />
+        <img key={`${p.url}-${i}`} src={p.url} alt={p.alt ?? `${product.title}, zdjęcie ${i + 1}`} loading="lazy" />
       ))}
     </div>
   );
@@ -92,7 +93,7 @@ export async function Store5Home({ tenant, products }: HomeViewProps) {
                 {delivery ? <p className={styles.dim}>Dostawa: {delivery}</p> : null}
                 <p className={`${styles.price} ${styles.big}`}>{formatPrice(product.price_cents)}</p>
                 <div className={styles.buy}>
-                  <AddToCartButton productId={product.id} polish className={styles.button} />
+                  <AddToCartButton productId={product.id} polish className={styles.button} single={isDigital(product)} />
                   <Link href={`/products/${product.id}`} className={styles.more}>
                     Szczegóły produktu
                   </Link>

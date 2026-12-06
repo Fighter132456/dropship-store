@@ -16,7 +16,7 @@ export function Store5Header({ tenant }: { tenant: Tenant }) {
         <nav className={styles.nav} aria-label="Menu">
           <Link href="/#sklep">Sklep</Link>
           <Link href="/#faq">Pomoc</Link>
-          <CartCountLink primaryColor="#8A4A28" polish={isPolishLegal(tenant)} />
+          <CartCountLink primaryColor={tenant.theme_json.colors?.primary ?? "#8A4A28"} polish={isPolishLegal(tenant)} />
         </nav>
       </header>
     </div>
