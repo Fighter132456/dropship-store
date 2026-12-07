@@ -40,3 +40,33 @@ test("when not even one whole word fits, nothing is returned", async () => {
   assert.equal(cutSnippet("supercalifragilistycznie", 5), "");
   assert.equal(cutSnippet("długi tekst", 0), "");
 });
+
+test("at the 155-character product limit a short description is unchanged", async () => {
+  const { cutSnippet } = await load();
+  const short = "Metalowy pierścień-podstawka na telefon w kolorze złotym.";
+  assert.equal(cutSnippet(short, 155), short);
+});
+
+test("at 155 characters a long multi-sentence description ends on a sentence end, within the limit", async () => {
+  const { cutSnippet } = await load();
+  const text =
+    "Magnetyczny klips na kable pod biurko w wariancie białym. W opakowaniu 6 sztuk. " +
+    "Klipsy wykonane są z tworzywa ABS. Mocuje się je na klej, bez gwoździ. " +
+    "Trzymają m.in. przewody do ładowarek, kable USB, HDMI i przewody zasilające. " +
+    "Według dostawcy klips utrzymuje obciążenie do 2 kg.";
+  const result = cutSnippet(text, 155);
+  assert.ok(result.length <= 155);
+  assert.match(result, /[.!?]$/);
+  assert.ok(text.startsWith(result));
+});
+
+test("at 155 characters a long single-sentence description is cut before a space, never mid-word", async () => {
+  const { cutSnippet } = await load();
+  const text =
+    "Regulowana, składana i przenośna podstawka pod laptop i tablet z regulowaną wysokością, której konstrukcja pozwala ustawić ekran na wygodnej wysokości przy biurku lub w podróży";
+  const result = cutSnippet(text, 155);
+  assert.ok(result.length <= 155);
+  assert.ok(result.length > 0);
+  assert.ok(text.startsWith(result));
+  assert.equal(text[result.length], " ", "the cut must fall right before a space");
+});
