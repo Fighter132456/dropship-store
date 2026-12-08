@@ -50,6 +50,10 @@ export function productMetaDescription(product: Product, tenant: Tenant): string
       ? `${product.title} — plik PDF do druku, od ${price}. Pobierasz od razu po zapłacie w ${tenant.name}.`
       : `${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot ${returnDays(tenant.theme_json.returns_days)} dni.`
     : `${product.title} — from ${price}. Shop at ${tenant.name}.`;
+  // a fixed tail that alone exceeds the limit is cut at a word boundary too, never mid-word
+  if (tail.length > META_DESCRIPTION_MAX) {
+    return cutSnippet(tail, META_DESCRIPTION_MAX);
+  }
   // the "… " joiner is 2 characters; the snippet gets whatever room the fixed tail leaves
   const snippet = cutSnippet(product.description ?? "", META_DESCRIPTION_MAX - tail.length - 2);
   if (!snippet) {

@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     return { title: "Product not found" };
   }
 
-  const description = productMetaDescription(product, tenant).slice(0, 160);
+  // already at most 155 characters and cut at a word boundary (see productMetaDescription)
+  const description = productMetaDescription(product, tenant);
 
   return {
     title: product.title,
