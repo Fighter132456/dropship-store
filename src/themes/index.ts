@@ -4,6 +4,7 @@ import { store2Theme } from "@/stores/store2/theme";
 import { store3Theme } from "@/stores/store3/theme";
 import { store4Theme } from "@/stores/store4/theme";
 import { store5Theme } from "@/stores/store5/theme";
+import { store6Theme } from "@/stores/store6/theme";
 
 /** A theme is fixed tokens, or a function of the tenant's data when its copy states facts from that data. */
 type ThemeFile = Partial<TenantTheme> | ((base: TenantTheme) => Partial<TenantTheme>);
@@ -14,6 +15,7 @@ const THEMES: Record<string, ThemeFile> = {
   store3: store3Theme,
   store4: store4Theme,
   store5: store5Theme,
+  store6: store6Theme,
 };
 
 /** Merge a tenant's code theme (src/stores/<slug>/theme.ts) over its theme_json; nested objects merge one level deep. */
