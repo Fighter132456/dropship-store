@@ -1,6 +1,6 @@
 /* Ład cookie card: white, 4px radius, light shadow, no border. Text #2F3B36 on white ~11:1; white on rust #9A4429 ~6.5:1. */
-.card { position: fixed; z-index: 50; left: 12px; right: 12px; bottom: 12px; max-width: 420px; background: #fff; color: #2f3b36; padding: 16px; border-radius: 4px; box-shadow: 0 6px 24px rgba(47, 59, 54, 0.18); font-family: var(--font-lad-body), system-ui, sans-serif; }
-.text { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+.card { position: relative; z-index: 50; width: 100%; background: #fff; color: #2f3b36; padding: 10px 16px; border-bottom: 1px solid #c9b79c; font-family: var(--font-lad-body), system-ui, sans-serif; }
+.text { margin: 0 0 8px; font-size: 13px; line-height: 1.4; }
 .link { display: inline-block; margin: -12px 0; padding: 12px 0; color: #9a4429; text-decoration: underline; text-underline-offset: 3px; }
 .link:focus-visible, .btn:focus-visible { outline: 3px solid #2f3b36; outline-offset: 3px; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -8,4 +8,4 @@
 .solid { background: #9a4429; color: #fff; border: 1.5px solid #9a4429; }
 .ghost { background: transparent; color: #2f3b36; border: 1.5px solid #2f3b36; }
 .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 900px) { .card { right: auto; left: 20px; bottom: 20px; width: 420px; } }
+@media (min-width: 900px) { .card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 56px; } .text { margin: 0; font-size: 14px; max-width: 90ch; } .actions { grid-template-columns: auto auto; flex-shrink: 0; } }
