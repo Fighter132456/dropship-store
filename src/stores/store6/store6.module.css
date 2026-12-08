@@ -60,6 +60,9 @@
 .faq details { padding: 14px 0; }
 .faq summary { cursor: pointer; font-family: var(--font-lad-heading), Georgia, serif; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; min-height: 44px; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: "+"; flex: none; font-family: system-ui, sans-serif; font-size: 28px; line-height: 1; }
+.faq details[open] > summary::after { content: "\2212"; }
 .faq summary:hover { text-decoration: underline; text-underline-offset: 6px; }
 .faq details p { margin: 12px 0 0; max-width: 62ch; color: var(--tx); }
 .faq details p a { text-decoration: underline; text-underline-offset: 3px; }
