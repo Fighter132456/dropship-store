@@ -110,6 +110,8 @@ export async function POST(request: Request) {
               allowed_countries: ["PL", "DE", "CZ", "SK", "AT", "NL", "BE", "FR", "IT", "ES"] as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
             },
             phone_number_collection: { enabled: true },
+            // prices include delivery: the payment page says so instead of leaving the cost out
+            shipping_options: [{ shipping_rate_data: { type: "fixed_amount" as const, fixed_amount: { amount: 0, currency: "pln" }, display_name: isPolishLegal(tenant) ? "Dostawa" : "Delivery" } }],
           }
         : {}),
       metadata: {
