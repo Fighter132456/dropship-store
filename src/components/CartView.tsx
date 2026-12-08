@@ -119,6 +119,14 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
       </ul>
       </fieldset>
 
+      {lines.some((line) => !isDigital(line.product)) ? (
+        // prices include delivery: checkout adds nothing, and the terms promise the cost is shown before payment
+        <p className="flex justify-between gap-4 px-4 text-sm">
+          <span>{polish ? "Dostawa" : "Delivery"}</span>
+          <span>{formatPrice(0)}</span>
+        </p>
+      ) : null}
+
       <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
         <span className="text-lg font-semibold">{polish ? "Razem" : "Total"}</span>
         <span className="text-xl font-bold">{formatPrice(totalCents)}</span>
