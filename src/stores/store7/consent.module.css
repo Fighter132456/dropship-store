@@ -1,0 +1,12 @@
+/* Kalmo cookie card: surface #FBF6E6, text #26231C ~14:1; white on red #9B2335 ~8:1. */
+.card { position: relative; z-index: 50; width: 100%; background: #fbf6e6; color: #26231c; padding: 10px 16px; border-bottom: 1px solid #d8c88f; font-family: var(--font-store7-body), system-ui, sans-serif; }
+.text { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+.link { display: inline-block; margin: -12px 0; padding: 12px 0; color: #9b2335; text-decoration: underline; text-underline-offset: 4px; }
+.link:focus-visible, .btn:focus-visible { outline: 2px solid #9b2335; outline-offset: 3px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { min-height: 44px; padding: 0 12px; border-radius: 20px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.solid { background: #9b2335; color: #fff; border: 1.5px solid #9b2335; }
+.solid:hover { background: #7e1a2a; }
+.ghost { background: transparent; color: #26231c; border: 1.5px solid #26231c; }
+@media (min-width: 900px) { .card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 56px; } .text { margin: 0; max-width: 90ch; } .actions { grid-template-columns: auto auto; flex-shrink: 0; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }

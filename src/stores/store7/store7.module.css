@@ -1,0 +1,114 @@
+/* Kalmo (store7), "Żółta kartka". Yellow note-pad page, cream tiles, one red accent (prices, buttons). Radius 20, soft shadow, no borders on tiles.
+   Contrast: text/bg ~12:1, muted/bg ~5.6:1, white/primary ~8:1. */
+.root {
+  --bg: #efe3b8;
+  --sf: #fbf6e6;
+  --tx: #26231c;
+  --mu: #5e5743;
+  --pr: #9b2335;
+  --prd: #7e1a2a;
+  --line: #d8c88f;
+  --pad: clamp(20px, 4vw, 56px);
+  --rail: 240px;
+  font-family: var(--font-store7-body), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--tx);
+  caret-color: var(--pr);
+}
+.root *, .root *::before, .root *::after { box-sizing: border-box; }
+.root ::selection { background: var(--pr); color: #fff; }
+.root a { color: inherit; text-decoration: none; }
+.root a:focus-visible, .root button:focus-visible, .root summary:focus-visible { outline: 2px solid var(--pr); outline-offset: 3px; border-radius: 8px; }
+.root h1, .root h2 { font-family: var(--font-store7-heading), Georgia, serif; font-weight: 400; margin: 0; }
+
+/* rail: one wrapping top line on a phone */
+.rail { padding: 12px var(--pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; border-bottom: 1px solid var(--line); }
+.mark { display: block; line-height: 0; }
+.mark img { display: block; width: clamp(120px, 40vw, 180px); height: auto; }
+.railNav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.railNav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.railNav a:hover { color: var(--pr); }
+.cart { min-height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--tx); font-weight: 600; }
+.cart:hover { color: var(--pr); border-color: var(--pr); }
+
+.main { padding: clamp(32px, 5vw, 72px) var(--pad) 0; min-width: 0; overflow-x: hidden; }
+.empty { color: var(--mu); }
+
+/* home */
+.h1 { font-size: clamp(2.4rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 14ch; text-wrap: balance; }
+.leadText { color: var(--mu); font-size: 1.1875rem; max-width: 42ch; margin: 0 0 clamp(32px, 5vw, 64px); }
+.sheet { display: grid; gap: 24px clamp(28px, 4vw, 64px); padding: clamp(24px, 3vw, 40px) 0 clamp(48px, 6vw, 88px); border-top: 1.5px solid var(--tx); }
+.tile { display: block; background: var(--sf); border-radius: 20px; aspect-ratio: 1; padding: clamp(20px, 4vw, 56px); box-shadow: 0 14px 34px -22px rgba(38, 35, 28, 0.35); transition: box-shadow 0.2s; }
+.tile:hover { box-shadow: 0 20px 44px -20px rgba(38, 35, 28, 0.45); }
+.tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.info h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 14px; text-wrap: balance; }
+.info p { color: var(--mu); margin: 0 0 24px; max-width: 46ch; }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.price { font-family: var(--font-store7-heading), Georgia, serif; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--pr); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 20px; background: var(--pr); color: #fff !important; font-weight: 600; transition: background 0.2s; }
+.btn:hover { background: var(--prd); }
+
+/* FAQ: native details on the surface colour, drawn chevron */
+.faq { padding: 8px 0 24px; max-width: 920px; border-top: 1.5px solid var(--tx); padding-top: clamp(32px, 4vw, 56px); }
+.faq h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); margin-bottom: 16px; }
+.faqIntro { color: var(--mu); margin: 0 0 24px; max-width: 56ch; }
+.faq details { background: var(--sf); border-radius: 20px; padding: 4px 24px; margin-bottom: 12px; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; min-height: 56px; list-style: none; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--pr); }
+.chev { flex-shrink: 0; transition: transform 0.2s; }
+.faq details[open] .chev { transform: rotate(180deg); }
+.faq details p { margin: 0 0 16px; max-width: 62ch; color: var(--mu); }
+.faq details p a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--pr); }
+
+/* product page */
+.pdp { display: grid; gap: 24px; }
+.pdpPics { min-width: 0; }
+.slide { aspect-ratio: 1 / 1; max-height: 55vh; background: var(--sf); border-radius: 20px; padding: 4%; }
+.slide img { object-fit: contain; }
+.pdpInfo { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.pdpInfo h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.pdpPrice { margin: 0; font-family: var(--font-store7-heading), Georgia, serif; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--pr); font-variant-numeric: lining-nums tabular-nums; }
+.button { min-height: 48px; padding: 0 28px; background: var(--pr); color: #fff; border: 0; border-radius: 20px; font: 600 16px var(--font-store7-body), sans-serif; cursor: pointer; transition: background 0.2s; }
+.button:hover { background: var(--prd); }
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+.lines { margin: 2px 0 0; display: grid; gap: 4px; color: var(--mu); font-size: 15px; }
+.lines dt { font-weight: 600; display: inline; }
+.lines dt::after { content: ": "; }
+.lines dd { display: inline; margin: 0; }
+.desc { margin-top: 22px; display: grid; gap: 16px; max-width: 52ch; }
+.desc p { margin: 0; }
+.descLead { font-family: var(--font-store7-heading), Georgia, serif; font-size: 22px; line-height: 1.3; }
+.safety { color: var(--mu); font-size: 15px; }
+.safety h2 { font-size: 22px; color: var(--tx); margin-bottom: 8px; }
+.safety dl { margin: 0; display: grid; gap: 4px; }
+.safety dt, .safety dd { display: inline; margin: 0; }
+.safety dt { font-weight: 600; }
+
+/* footer */
+.foot { border-top: 1.5px solid var(--tx); margin: 0 var(--pad); padding: 28px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; color: var(--mu); }
+.footName { font-family: var(--font-store7-heading), Georgia, serif; font-size: 1.25rem; color: var(--tx); margin: 0; }
+.footNav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.footNav a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--pr); }
+.footLine { flex-basis: 100%; margin: 0; font-size: 15px; }
+
+@media (min-width: 800px) {
+  .sheet { grid-template-columns: 7fr 5fr; align-items: center; }
+  .pdp { grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .pdpInfo { position: sticky; top: 32px; }
+  .slide { max-height: none; }
+}
+
+/* desktop: the rail is a fixed left column; main and footer make room for it */
+@media (min-width: 1000px) {
+  .rail { position: fixed; top: 0; left: 0; bottom: 0; width: var(--rail); z-index: 20; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; padding: 36px 28px; border-bottom: 0; border-right: 1px solid var(--line); background: var(--bg); }
+  .railNav { flex-direction: column; margin-top: 40px; }
+  .cart { margin-top: auto; }
+  .main { margin-left: var(--rail); }
+  .foot { margin-left: calc(var(--rail) + var(--pad)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

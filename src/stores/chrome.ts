@@ -18,6 +18,10 @@ import { Store6Consent } from "@/stores/store6/Consent";
 import { Store6Footer } from "@/stores/store6/Footer";
 import { Store6Header } from "@/stores/store6/Header";
 import { fonts as Store6Fonts } from "@/stores/store6/fonts";
+import { Store7Consent } from "@/stores/store7/Consent";
+import { Store7Footer } from "@/stores/store7/Footer";
+import { Store7Header } from "@/stores/store7/Header";
+import { fonts as Store7Fonts } from "@/stores/store7/fonts";
 import type { StoreChrome } from "@/stores/types";
 
 /** Header and footer a store draws itself, by tenant slug. Separate from index.ts: every page view imports the shell. */
@@ -28,6 +32,7 @@ const CHROME: Record<string, Partial<StoreChrome>> = {
   store4: { Header: Store4Header, Footer: Store4Footer, Consent: Store4Consent, fonts: Store4Fonts },
   store5: { Header: Store5Header, Footer: Store5Footer, fonts: Store5Fonts },
   store6: { Header: Store6Header, Footer: Store6Footer, Consent: Store6Consent, fonts: Store6Fonts },
+  store7: { Header: Store7Header, Footer: Store7Footer, Consent: Store7Consent, fonts: Store7Fonts },
 };
 
 export function storeChrome(slug: string): StoreChrome {
