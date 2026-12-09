@@ -63,12 +63,12 @@
 .faq details p a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--pr); }
 
 /* product page */
-.pdp { display: grid; gap: 24px; }
+.pdp { display: grid; gap: 14px; margin-top: -16px; }
 .pdpPics { min-width: 0; }
-.slide { aspect-ratio: 1 / 1; max-height: 55vh; background: var(--sf); border-radius: 20px; padding: 4%; }
+.slide { aspect-ratio: 1 / 1; max-height: 256px; background: var(--sf); border-radius: 20px; padding: 4%; }
 .slide img { object-fit: contain; }
 .pdpInfo { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
-.pdpInfo h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.pdpInfo h1 { font-size: clamp(1.6rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
 .pdpPrice { margin: 0; font-family: var(--font-store7-heading), Georgia, serif; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--pr); font-variant-numeric: lining-nums tabular-nums; }
 .button { min-height: 48px; padding: 0 28px; background: var(--pr); color: #fff; border: 0; border-radius: 20px; font: 600 16px var(--font-store7-body), sans-serif; cursor: pointer; transition: background 0.2s; }
 .button:hover { background: var(--prd); }
@@ -97,7 +97,8 @@
   .sheet { grid-template-columns: 7fr 5fr; align-items: center; }
   .pdp { grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 64px); align-items: start; }
   .pdpInfo { position: sticky; top: 32px; }
-  .slide { max-height: none; }
+  .slide { aspect-ratio: 1 / 1; max-height: none; }
+  .pdp { margin-top: 0; }
 }
 
 /* desktop: the rail is a fixed left column; main and footer make room for it */
