@@ -78,6 +78,8 @@
 .vbar { transform-origin: center; transition: transform 0.2s, opacity 0.2s; }
 .faq details[open] .vbar { transform: rotate(90deg); opacity: 0; }
 .faq details p { color: var(--mu); max-width: 65ch; margin: 0 0 20px; }
+/* shared answers colour links inline with the light-page primary; on the dark page use the ochre (inline style needs !important) */
+.faq details p a { color: var(--ac) !important; text-decoration: underline; text-underline-offset: 4px; }
 
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 28px var(--pad) 36px; color: var(--mu); font-size: 0.95rem; }
@@ -104,6 +106,19 @@
 .lines div { display: flex; gap: 12px; }
 .lines dt { color: var(--tx); font-weight: 600; min-width: 72px; }
 .lines dd { margin: 0; }
+/* phone: photo beside name, price, button (the photo keeps its size: 178 px wide, 237 px tall at 390 px) */
+@media (max-width: 899px) {
+  .pdp { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; padding-top: 20px; align-items: start; }
+  .pdpPic { padding: 6px; }
+  .slide { aspect-ratio: 3 / 4; }
+  .pdpInfo { gap: 10px; min-width: 0; }
+  .pdpInfo h1 { font-size: clamp(1.25rem, 5.2vw, 1.6rem); line-height: 1.15; }
+  .pdpPrice { font-size: 1.35rem; }
+  .button { width: 100%; padding: 0 12px; font-size: 15px; }
+  .lines { font-size: 0.9rem; }
+  .lines div { flex-direction: column; gap: 0; }
+  .lines dt { min-width: 0; }
+}
 .story { max-width: 1100px; margin: 0 auto; padding: 90px var(--pad) 40px; display: grid; gap: 20px; }
 .storyLead { font-family: var(--font-k7-head), sans-serif; font-weight: 600; font-size: clamp(1.6rem, 3.6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0; max-width: 24ch; }
 .storyText { color: var(--mu); max-width: 65ch; margin: 0; }
