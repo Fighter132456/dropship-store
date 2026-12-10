@@ -36,7 +36,7 @@
 .root a:hover { text-underline-offset: 4px; }
 
 /* home head */
-.h1 { font-weight: 800; font-size: clamp(2.6rem, 8vw, 6rem); line-height: 0.98; letter-spacing: -0.035em; text-align: center; margin: 56px auto 16px; max-width: 13ch; padding: 0 18px; text-wrap: balance; }
+.root .h1 { font-weight: 800; font-size: clamp(2.6rem, 8vw, 6rem); line-height: 0.98; letter-spacing: -0.035em; text-align: center; margin: 56px auto 16px; max-width: 13ch; padding: 0 18px; text-wrap: balance; }
 .sub { text-align: center; color: var(--mu); margin: 0 auto 48px; max-width: 44ch; padding: 0 18px; font-size: 1.1rem; }
 .empty { text-align: center; color: var(--mu); padding: 0 var(--pad); }
 
