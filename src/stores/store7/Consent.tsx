@@ -2,21 +2,21 @@
 
 import { consentCopy, useCookieConsent } from "@/components/CookieConsent";
 import { fontVars } from "./fonts";
-import styles from "./consent.module.css";
+import styles from "./store7.module.css";
 
-/** Kalmo's cookie card: surface colour, primary button. Texts, links and choices come from the shared consentCopy / useCookieConsent. */
+/** Kalmo's cookie card: graphite surface, ochre button. Texts and choices come from the shared consentCopy / useCookieConsent. */
 export function Store7Consent({ polish = true }: { primaryColor?: string; polish?: boolean }) {
   const { visible, choose } = useCookieConsent();
   if (!visible) return null;
-  const copy = consentCopy(polish, styles.link!);
+  const copy = consentCopy(polish, styles.consentLink!);
   return (
-    <div role="dialog" aria-label={copy.label} className={`${fontVars} ${styles.card}`}>
-      <p className={styles.text}>{copy.text}</p>
-      <div className={styles.actions}>
-        <button type="button" onClick={() => choose("essential")} className={`${styles.btn} ${styles.ghost}`}>
+    <div role="dialog" aria-label={copy.label} className={`${fontVars} ${styles.consent}`}>
+      <p className={styles.consentText}>{copy.text}</p>
+      <div className={styles.consentActions}>
+        <button type="button" onClick={() => choose("essential")} className={`${styles.cbtn} ${styles.ghost}`}>
           {copy.essential}
         </button>
-        <button type="button" onClick={() => choose("analytics")} className={`${styles.btn} ${styles.solid}`}>
+        <button type="button" onClick={() => choose("analytics")} className={`${styles.cbtn} ${styles.solid}`}>
           {copy.analytics}
         </button>
       </div>

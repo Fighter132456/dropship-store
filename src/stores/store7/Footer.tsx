@@ -11,15 +11,15 @@ export function Store7Footer({ tenant }: { tenant: Tenant }) {
   return (
     <div className={`${fontVars} ${styles.root}`}>
       <footer id="kontakt" className={styles.foot}>
-        <p className={styles.footName}>{tenant.name}</p>
         <nav aria-label="Informacje" className={styles.footNav}>
           <Link href="/#pytania">Pytania</Link>
-          <a href={`mailto:${email}`}>{email}</a>
+          <a href={`mailto:${email}`}>Kontakt: {email}</a>
           {footerLegalLinks(tenant).map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
           ))}
+          <span>{tenant.name}</span>
         </nav>
         <p className={styles.footLine}>{footerLine(tenant)}</p>
       </footer>
