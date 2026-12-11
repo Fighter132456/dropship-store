@@ -27,10 +27,8 @@ export function deliveryReturnsLine(delivery: string | null, returns: string | n
   const clean = (s: string) => s.trim().replace(/[.\s]+$/, "");
   const d = delivery ? clean(delivery) : "";
   const dl = d ? (/^dostawa\b/i.test(d) ? d : `Dostawa: ${d}`) : "";
-  return [dl, returns ? clean(returns) : ""]
-    .filter(Boolean)
-    .map((s) => `${s}.`)
-    .join(" ");
+  const parts = [dl, returns ? clean(returns) : ""].filter(Boolean);
+  return parts.length ? `${parts.join(", ")}.` : "";
 }
 
 /** Drops the catalogue-name remark about hand washing (not a verified product fact). */

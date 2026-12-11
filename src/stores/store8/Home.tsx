@@ -82,9 +82,7 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
         <section id="dostawa" className={styles.del}>
           <h2>Dostawa i&nbsp;zwroty</h2>
           <div>
-            <p>
-              {deliveryReturnsLine(delivery, returns)} Zasady zwrotów opisuje polityka zwrotów.
-            </p>
+            <p>{deliveryReturnsLine(delivery, returns)}</p>
             <p className={styles.delLinks}>
               <Link href="/refund-policy">Polityka zwrotów</Link>
               <Link href="/terms-of-service">Regulamin</Link>
