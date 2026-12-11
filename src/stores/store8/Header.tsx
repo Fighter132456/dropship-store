@@ -11,6 +11,7 @@ export async function Store8Header({ tenant }: { tenant: Tenant }) {
   const products = await getProductsForCurrentTenant();
   return (
     <div className={`${fontVars} ${styles.root}`}>
+      <style>{`@media (min-width:960px){body{padding-left:300px}}`}</style>
       <header className={styles.rail}>
         <Link href="/" className={styles.brand} aria-label={`${tenant.name}, strona główna`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

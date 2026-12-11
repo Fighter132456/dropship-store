@@ -40,11 +40,11 @@
 .root .cart:hover { background: var(--pr); }
 
 /* intro */
-.intro { padding: 24px 16px 20px; display: grid; gap: 14px; }
-.intro h1 { font-weight: 800; font-size: clamp(2.1rem, 6.4vw, 6rem); max-width: 13ch; }
+.intro { padding: 14px 16px 16px; display: grid; gap: 8px; }
+.intro h1 { font-weight: 800; font-size: clamp(1.75rem, 6.4vw, 6rem); }
 .sub { text-align: center; }
-.sub p { color: var(--mu); margin: 0 auto 18px; max-width: 46ch; }
-.root .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: var(--pr); color: #fff; border: 2px solid var(--ink); font-weight: 600; transition: background 0.2s; }
+.sub p { color: var(--mu); margin: 0 auto 12px; max-width: 46ch; font-size: 0.95rem; line-height: 1.45; }
+.root .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; background: var(--pr); color: #fff; border: 2px solid var(--ink); font-weight: 600; transition: background 0.2s; }
 .root .btn:hover { background: var(--pr-h); }
 .empty { padding: 48px 16px; color: var(--mu); }
 
@@ -105,10 +105,10 @@
 
 /* product page */
 .split { display: grid; }
-.pdpPic { padding: 8px 16px 0; max-width: 400px; margin: 0 auto; width: 100%; }
+.pdpPic { padding: 8px 16px 0; max-width: 272px; margin: 0 auto; width: 100%; }
 .slide { aspect-ratio: 1 / 1; background: transparent; }
 .slide img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.pdpData { background: var(--wood); color: var(--ink); padding: 22px 16px 32px; display: grid; gap: 14px; align-content: start; }
+.pdpData { background: var(--wood); color: var(--ink); padding: 16px 16px 28px; display: grid; gap: 10px; align-content: start; }
 .pdpData h1 { font-weight: 800; font-size: clamp(1.5rem, 2.8vw, 2.8rem); }
 .specBig dd { font-size: 1rem; font-family: var(--font-store8-body), system-ui, sans-serif; font-weight: 500; line-height: 1.4; }
 .specBig dd.price { font: 700 1.6rem/1.1 var(--font-store8-heading), system-ui, sans-serif; letter-spacing: -0.03em; }
@@ -154,7 +154,7 @@
   .idx a:hover { color: var(--pr); }
   .idx span { font-weight: 700; }
   .root .cart { order: 0; margin-top: auto; width: 100%; min-height: 48px; }
-  .after { margin-left: var(--rail-w); }
+  .intro h1 { max-width: 13ch; }
 
   .sub { text-align: left; }
   .sub p { margin-left: 0; }
@@ -176,7 +176,7 @@
   .pdpPic { padding: 56px; max-width: none; margin: 0; }
   .pdpData { position: sticky; top: 0; min-height: 100vh; padding: 72px 48px; align-content: center; }
   .desc { padding: 88px 56px; grid-template-columns: 1fr 1.4fr; column-gap: 56px; }
-  .consent { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: auto; margin-left: var(--rail-w); padding: 12px 56px; }
+  .consent { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: auto; padding: 12px 56px; }
   .consentText { margin: 0; max-width: 90ch; }
   .consentActions { grid-template-columns: auto auto; flex-shrink: 0; }
 }

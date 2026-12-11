@@ -23,7 +23,7 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
     <StoreShell tenant={tenant}>
       <JsonLd data={buildFaqPageSchema(getFaqItems(tenant, siteOrigin))} />
       {products.length > 0 ? <JsonLd data={buildItemListSchema(products, siteOrigin)} /> : null}
-      <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main} ${styles.after}`}>
+      <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={styles.intro}>
           <h1>Dzbanek i&nbsp;kubki do porannej kawy</h1>
           <div className={styles.sub}>

@@ -9,7 +9,7 @@ import styles from "./store8.module.css";
 export function Store8Footer({ tenant }: { tenant: Tenant }) {
   const email = getTenantSupportEmail(tenant);
   return (
-    <div className={`${fontVars} ${styles.root} ${styles.after}`}>
+    <div className={`${fontVars} ${styles.root}`}>
       <footer id="kontakt" className={styles.foot}>
         <strong>{tenant.name}</strong>
         <nav aria-label="Informacje" className={styles.footNav}>

@@ -26,7 +26,7 @@ export async function Store8Product({ tenant, product }: ProductViewProps) {
   return (
     <StoreShell tenant={tenant}>
       <JsonLd data={[buildProductSchema(product, tenant, siteOrigin), buildProductBreadcrumbSchema(tenant, product, siteOrigin)]} />
-      <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main} ${styles.after}`}>
+      <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={styles.split}>
           <div className={styles.pdpPic}>
             <ProductGallery media={shots} title={product.title} polish slideClassName={styles.slide} />
