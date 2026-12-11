@@ -21,3 +21,20 @@ export function firstSentence(description: string | null | undefined, max = 160)
   const { lead } = splitDescription(description);
   return lead.length > max ? `${lead.slice(0, max - 1).trimEnd()}…` : lead;
 }
+
+/** One clean delivery-and-returns sentence: no doubled label, no doubled full stop. */
+export function deliveryReturnsLine(delivery: string | null, returns: string | null): string {
+  const clean = (s: string) => s.trim().replace(/[.\s]+$/, "");
+  const d = delivery ? clean(delivery) : "";
+  const dl = d ? (/^dostawa\b/i.test(d) ? d : `Dostawa: ${d}`) : "";
+  return [dl, returns ? clean(returns) : ""]
+    .filter(Boolean)
+    .map((s) => `${s}.`)
+    .join(" ");
+}
+
+/** Drops the catalogue-name remark about hand washing (not a verified product fact). */
+export function withoutCatalogueNote(paras: string[]): string[] {
+  const note = /Nazwa produktu w katalogu podaje mycie ręczne\.?/gi;
+  return paras.map((p) => p.replace(note, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+}

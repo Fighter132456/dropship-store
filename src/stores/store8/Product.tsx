@@ -13,13 +13,14 @@ import { getSiteOrigin } from "@/lib/site-url";
 import type { ProductViewProps } from "@/stores/types";
 import { Store8Faq } from "./Faq";
 import { fontVars } from "./fonts";
-import { splitDescription } from "./text";
+import { splitDescription, withoutCatalogueNote } from "./text";
 import styles from "./store8.module.css";
 
 export async function Store8Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const { delivery, returns, safety } = productFacts(tenant, product);
-  const { lead, rest } = splitDescription(product.description);
+  const split = splitDescription(product.description);
+  const [lead = "", ...rest] = withoutCatalogueNote([split.lead, ...split.rest]);
   const shots = photos(product);
 
   return (

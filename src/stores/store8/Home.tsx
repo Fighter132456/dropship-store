@@ -11,7 +11,7 @@ import { getSiteOrigin } from "@/lib/site-url";
 import type { HomeViewProps } from "@/stores/types";
 import { Store8Faq } from "./Faq";
 import { fontVars } from "./fonts";
-import { firstSentence } from "./text";
+import { deliveryReturnsLine, firstSentence } from "./text";
 import styles from "./store8.module.css";
 
 export async function Store8Home({ tenant, products }: HomeViewProps) {
@@ -83,9 +83,7 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
           <h2>Dostawa i&nbsp;zwroty</h2>
           <div>
             <p>
-              {delivery ? `Dostawa: ${delivery}. ` : ""}
-              {returns ? `Zwroty: ${returns}. ` : ""}
-              Zasady zwrotów opisuje polityka zwrotów.
+              {deliveryReturnsLine(delivery, returns)} Zasady zwrotów opisuje polityka zwrotów.
             </p>
             <p className={styles.delLinks}>
               <Link href="/refund-policy">Polityka zwrotów</Link>
