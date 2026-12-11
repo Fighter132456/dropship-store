@@ -36,9 +36,7 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
         <section id="jak" className={styles.why}>
           <h2>Rano nie masz porządku przy stanowisku do parzenia.</h2>
           <p>
-            Sprzęt jest rozrzucony, a&nbsp;kawa trzymana w&nbsp;kilku miejscach. Wiemy, jak to jest, gdy kawa miała być chwilą spokoju, a&nbsp;jest pierwszym bałaganem
-            dnia. Tak być nie musi. Bez porządku każdy poranek zaczyna się od szukania; gdy dzbanek i&nbsp;kubek stoją na swoim miejscu przy stanowisku, zaczyna się od
-            parzenia.
+            Sprzęt stoi w&nbsp;różnych miejscach, kawa w&nbsp;kilku. Gdy dzbanek i&nbsp;kubek mają swoje miejsce przy stanowisku, poranek zaczyna się od parzenia.
           </p>
           <ul className={styles.steps}>
             <li>
