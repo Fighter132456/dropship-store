@@ -11,13 +11,12 @@ import { getSiteOrigin } from "@/lib/site-url";
 import type { HomeViewProps } from "@/stores/types";
 import { Store8Faq } from "./Faq";
 import { fontVars } from "./fonts";
-import { firstSentence, returnsLine } from "./text";
+import { firstSentence } from "./text";
 import styles from "./store8.module.css";
 
 export async function Store8Home({ tenant, products }: HomeViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
-  const { delivery } = productFacts(tenant);
-  const returns = returnsLine(tenant.theme_json.returns_days);
+  const { delivery, returns } = productFacts(tenant);
 
   return (
     <StoreShell tenant={tenant}>
