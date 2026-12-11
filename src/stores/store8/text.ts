@@ -11,6 +11,11 @@ export function splitDescription(description: string | null | undefined): { lead
   return { lead: cut, rest: [...(tail ? [tail] : []), ...blocks.slice(1)] };
 }
 
+/** Return line only from the tenant's own `returns_days`; the fallback applies when the tenant has not set it (no code default). */
+export function returnsLine(days: unknown, fallback: string | null = null): string | null {
+  return typeof days === "number" && days >= 14 ? `${Math.floor(days)} dni na zwrot` : fallback;
+}
+
 /** First sentence of a description, clipped; empty when there is none. */
 export function firstSentence(description: string | null | undefined, max = 160): string {
   const { lead } = splitDescription(description);

@@ -13,12 +13,13 @@ import { getSiteOrigin } from "@/lib/site-url";
 import type { ProductViewProps } from "@/stores/types";
 import { Store8Faq } from "./Faq";
 import { fontVars } from "./fonts";
-import { splitDescription } from "./text";
+import { returnsLine, splitDescription } from "./text";
 import styles from "./store8.module.css";
 
 export async function Store8Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
-  const { delivery, returns, safety } = productFacts(tenant, product);
+  const { delivery, returns: facts, safety } = productFacts(tenant, product);
+  const returns = isDigital(product) ? facts : returnsLine(tenant.theme_json.returns_days);
   const { lead, rest } = splitDescription(product.description);
   const shots = photos(product);
 
@@ -41,10 +42,14 @@ export async function Store8Product({ tenant, product }: ProductViewProps) {
                   <dd>{delivery}</dd>
                 </>
               ) : null}
-              <dt>Zwrot</dt>
-              <dd>
-                <Link href="/refund-policy">{returns}</Link>
-              </dd>
+              {returns ? (
+                <>
+                  <dt>Zwrot</dt>
+                  <dd>
+                    <Link href="/refund-policy">{returns}</Link>
+                  </dd>
+                </>
+              ) : null}
             </dl>
             <AddToCartButton productId={product.id} polish className={styles.add} single={isDigital(product)} />
           </div>

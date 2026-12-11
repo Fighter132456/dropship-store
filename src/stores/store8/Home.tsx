@@ -11,12 +11,13 @@ import { getSiteOrigin } from "@/lib/site-url";
 import type { HomeViewProps } from "@/stores/types";
 import { Store8Faq } from "./Faq";
 import { fontVars } from "./fonts";
-import { firstSentence } from "./text";
+import { firstSentence, returnsLine } from "./text";
 import styles from "./store8.module.css";
 
 export async function Store8Home({ tenant, products }: HomeViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
-  const { delivery, returns } = productFacts(tenant);
+  const { delivery } = productFacts(tenant);
+  const returns = returnsLine(tenant.theme_json.returns_days);
 
   return (
     <StoreShell tenant={tenant}>
@@ -26,7 +27,7 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
         <section className={styles.intro}>
           <h1>Dzbanek i&nbsp;kubki do porannej kawy</h1>
           <div className={styles.sub}>
-            <p>Szklany dzbanek z&nbsp;filtrem i&nbsp;kubki, każda rzecz opisana osobno.</p>
+            <p>Szklany dzbanek z&nbsp;filtrem i&nbsp;kubki, dzięki którym poranna kawa ma swoje miejsce na blacie.</p>
             <a className={styles.btn} href="#spis">
               Przejrzyj spis
             </a>
@@ -34,10 +35,11 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
         </section>
 
         <section id="jak" className={styles.why}>
-          <h2>Stanowisko do kawy rzadko jest kompletne.</h2>
+          <h2>Rano nie masz porządku przy stanowisku do parzenia.</h2>
           <p>
-            Dzbanek pęka, kubek nie pasuje do reszty, a&nbsp;rano wszystko stoi w&nbsp;innym miejscu. Porządek przy porannej kawie zaczyna się od kilku rzeczy,
-            które do siebie pasują.
+            Sprzęt jest rozrzucony, a&nbsp;kawa trzymana w&nbsp;kilku miejscach. Wiemy, jak to jest, gdy kawa miała być chwilą spokoju, a&nbsp;jest pierwszym bałaganem
+            dnia. Tak być nie musi. Bez porządku każdy poranek zaczyna się od szukania; gdy dzbanek i&nbsp;kubek stoją na swoim miejscu przy stanowisku, zaczyna się od
+            parzenia.
           </p>
           <ul className={styles.steps}>
             <li>
@@ -85,7 +87,8 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
           <div>
             <p>
               {delivery ? `Dostawa: ${delivery}. ` : ""}
-              Zwroty: {returns}. Te same informacje są przy przycisku kupna każdego produktu.
+              {returns ? `Zwroty: ${returns}. ` : ""}
+              Zasady zwrotów opisuje polityka zwrotów.
             </p>
             <p className={styles.delLinks}>
               <Link href="/refund-policy">Polityka zwrotów</Link>
