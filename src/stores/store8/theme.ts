@@ -21,10 +21,10 @@ export const store8Theme: Partial<TenantTheme> = {
   layout: { hero: "split", cards: "framed" },
   copy: {
     meta_home_title: "Ranek: dzbanek i kubki do porannej kawy",
-    meta_home_description: "Szklany dzbanek z filtrem i kubki do kawy przelewowej. Cena, dostawa i zwroty przy każdym produkcie.",
+    meta_home_description: "Szklany dzbanek z filtrem do kawy przelewowej oraz kubki ceramiczne i kamionkowe. Cena, dostawa i zwroty przy każdym produkcie.",
     hero: {
       headline: "Dzbanek i kubki do porannej kawy",
-      subheadline: "Szklany dzbanek z filtrem i kubki, każda rzecz opisana osobno.",
+      subheadline: "Szklany dzbanek z filtrem do kawy przelewowej i kubki: wybierasz, zamawiasz, parzysz.",
     },
   },
 };

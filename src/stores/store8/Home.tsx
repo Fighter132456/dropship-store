@@ -26,18 +26,18 @@ export async function Store8Home({ tenant, products }: HomeViewProps) {
         <section className={styles.intro}>
           <h1>Dzbanek i&nbsp;kubki do porannej kawy</h1>
           <div className={styles.sub}>
-            <p>Szklany dzbanek z&nbsp;filtrem i&nbsp;kubki, dzięki którym poranna kawa ma swoje miejsce na blacie.</p>
+            <p>Szklany dzbanek z&nbsp;filtrem do kawy przelewowej i&nbsp;kubki: wybierasz, zamawiasz, parzysz.</p>
             <a className={styles.btn} href="#spis">
-              Przejrzyj spis
+              Zobacz dzbanek i&nbsp;kubki
             </a>
           </div>
         </section>
 
         <section id="jak" className={styles.why}>
-          <h2>Rano nie masz porządku przy stanowisku do parzenia.</h2>
-          <p>
-            Sprzęt stoi w&nbsp;różnych miejscach, kawa w&nbsp;kilku. Gdy dzbanek i&nbsp;kubek mają swoje miejsce przy stanowisku, poranek zaczyna się od parzenia.
-          </p>
+          <h2>Rano szukasz dzbanka i&nbsp;kubka zamiast parzyć kawę.</h2>
+          <p>Każdy poranek zaczyna się od szukania. Wiemy, jak to irytuje, zanim w&nbsp;ogóle poczujesz zapach kawy.</p>
+          <p>Bez stałego miejsca na sprzęt tracisz rano czas. Gdy dzbanek i&nbsp;kubek stoją na swoim miejscu, parzysz kawę od razu.</p>
+          <p>Wymiary, wagę i&nbsp;materiał każdego produktu podajemy z&nbsp;karty dostawcy.</p>
           <ul className={styles.steps}>
             <li>
               <b>Wybierz</b>rzecz, której brakuje.
