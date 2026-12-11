@@ -18,7 +18,7 @@ export function returnsLine(days: unknown, fallback: string | null = null): stri
 
 /** First sentence of a description, clipped; empty when there is none. */
 export function firstSentence(description: string | null | undefined, max = 160): string {
-  const { lead } = splitDescription(description);
+  const lead = withoutCatalogueNote([splitDescription(description).lead])[0] ?? "";
   return lead.length > max ? `${lead.slice(0, max - 1).trimEnd()}…` : lead;
 }
 
