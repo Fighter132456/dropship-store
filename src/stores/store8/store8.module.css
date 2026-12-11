@@ -48,11 +48,11 @@
 .root .btn:hover { background: var(--pr-h); }
 .empty { padding: 48px 16px; color: var(--mu); }
 
-/* order: a phone sees the first product before the problem */
+/* order: a phone sees the first product before the problem (.rowFirst must come after .row: same specificity, later wins) */
 .intro { order: 1; }
-.rowFirst { order: 2; }
 .why { order: 3; }
 .row { order: 4; }
+.rowFirst { order: 2; }
 .del { order: 5; }
 .faq { order: 6; }
 
@@ -94,7 +94,8 @@
 .faq summary::-webkit-details-marker { display: none; }
 .plus { flex: none; transition: transform 0.2s; }
 .faq details[open] .plus { transform: rotate(45deg); }
-.faq details p { padding: 0 0 18px; max-width: 64ch; color: var(--mu); }
+.faq details p { padding: 0 0 18px; max-width: 64ch; color: var(--mu); overflow-wrap: anywhere; }
+.faq > * { min-width: 0; }
 
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 32px 16px; display: grid; gap: 8px; }
@@ -145,6 +146,7 @@
 
 @media (min-width: 960px) {
   .rail { position: fixed; left: 0; top: 0; bottom: 0; width: var(--rail-w); z-index: 40; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 32px; padding: 32px 28px; border-right: 1px solid var(--line); overflow-y: auto; }
+  .main, .foot { margin-left: var(--rail-w); }
   .brand { min-height: 44px; }
   .nav { order: 0; width: auto; display: grid; gap: 0; border-top: 0; margin-top: 0; }
   .nav a { font-size: 1rem; }
