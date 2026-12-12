@@ -19,13 +19,16 @@ export function productFacts(tenant: Tenant, product?: Product) {
   const regions = theme.shipping?.regions ?? [];
   const minDays = regions.length ? Math.min(...regions.map((r) => r.days_min)) : null;
   const maxDays = regions.length ? Math.max(...regions.map((r) => r.days_max)) : null;
-  const delivery =
+  const time =
     theme.shipping?.display_pl ??
     (minDays !== null && maxDays !== null && Number.isFinite(minDays) && Number.isFinite(maxDays)
       ? polish
         ? `${minDays}–${maxDays} dni roboczych`
         : `${minDays}–${maxDays} business days`
       : null);
+  // prices include delivery (the cart and checkout charge nothing more): the product page says so next to the buy button
+  const included = polish ? "Dostawa w cenie produktu" : "Delivery included in the price";
+  const delivery = !time ? included : /w cenie|included/i.test(time) ? time : `${included}, ${time.charAt(0).toLowerCase()}${time.slice(1)}`;
   const ps = theme.product_safety;
   const join = (a?: string, b?: string) => [a, b].filter(Boolean).join(", ");
   const safety = [

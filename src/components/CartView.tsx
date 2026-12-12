@@ -123,7 +123,7 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
         // prices include delivery: checkout adds nothing, and the terms promise the cost is shown before payment
         <p className="flex justify-between gap-4 px-4 text-sm">
           <span>{polish ? "Dostawa" : "Delivery"}</span>
-          <span>{formatPrice(0)}</span>
+          <span>{polish ? "w cenie produktu" : "included in the price"}</span>
         </p>
       ) : null}
 

@@ -16,6 +16,7 @@ test("the delivery range follows the shipping data", async () => {
   const { deliveryRange } = await load();
   assert.equal(deliveryRange({ display_pl: "4-15 dni roboczych (wysyłka z Chin)" }), "4–15 dni roboczych");
   assert.equal(deliveryRange({ display_pl: "Szacowany czas: 7 – 21 dni roboczych po płatności." }), "7–21 dni roboczych");
+  assert.equal(deliveryRange({ display_pl: "Dostawa w cenie produktu, orientacyjnie 7–12 dni roboczych." }), "7–12 dni roboczych", "the text the automaton writes");
   assert.equal(deliveryRange({ regions: [{ days_min: 5, days_max: 12 }, { days_min: 7, days_max: 14 }] }), "5–14 dni roboczych");
   // a text without a range wins over regions (the product page shows the text), so the theme claims no number
   assert.equal(deliveryRange({ display_pl: "Termin podajemy przy produkcie.", regions: [{ days_min: 1, days_max: 2 }] }), null);
