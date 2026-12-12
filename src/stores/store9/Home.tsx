@@ -26,6 +26,11 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={`${styles.w} ${styles.lead}`}>
           <h1>Gumy oporowe do&nbsp;ćwiczeń w&nbsp;mieszkaniu</h1>
+          <div className={styles.cta}>
+            <a className={styles.btn} href="#sprzet">
+              Zobacz sprzęt
+            </a>
+          </div>
           {mat.length > 0 ? (
             <div className={styles.mat} data-n={mat.length}>
               {mat.map((product, i) => {
@@ -43,9 +48,6 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
           ) : null}
           <div className={styles.sub}>
             <p>Prosty sprzęt, który czeka w&nbsp;domu na wieczorny trening. Bez dojazdu i&nbsp;bez karnetu.</p>
-            <a className={styles.btn} href="#sprzet">
-              Zobacz sprzęt
-            </a>
           </div>
         </section>
 
@@ -102,9 +104,10 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
               <b>2</b>Zamów i&nbsp;zapłać online
             </li>
             <li>
-              <b>3</b>Ćwicz na&nbsp;podłodze w&nbsp;domu
+              <b>3</b>Ćwicz w&nbsp;domu
             </li>
           </ol>
+          <p className={styles.after}>Po&nbsp;wszystkim ćwiczysz w&nbsp;domu, zamiast dojeżdżać na&nbsp;siłownię.</p>
         </section>
 
         <section id="dostawa" className={styles.del}>

@@ -50,8 +50,10 @@
 .mat a:first-child { grid-column: 1 / -1; width: 72%; justify-self: center; }
 .mat[data-n="1"] a:first-child, .mat[data-n="2"] a:first-child { width: 60%; }
 .mat img { width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
+.cta { margin-top: 16px; }
+.after { margin-top: 18px; font-weight: 700; }
 .sub { margin-top: 24px; }
-.sub p { color: var(--m); font-weight: 700; max-width: 44ch; margin: 0 auto 18px; }
+.sub p { color: var(--m); font-weight: 700; max-width: 44ch; margin: 0 auto; }
 
 /* cards */
 .sheets { display: grid; gap: clamp(20px, 3vw, 40px); padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(56px, 8vw, 120px); scroll-margin-top: 8px; }
