@@ -35,9 +35,10 @@ export function deliveryReturnsLine(delivery: string | null, returns: string | n
 export function withoutCatalogueNote(paras: string[]): string[] {
   const note = /Nazwa produktu w katalogu podaje mycie ręczne\.?/gi;
   // supplier-card leftovers: "(dane dostawcy)", "wg dostawcy", "około" before a size
-  const supplier = /\s*\((?:wg\s+|według\s+|z\s+)?dane?\s+dostawcy\)|\s*\((?:wg|według)\s+dostawcy\)/gi;
+  const supplier = /\s*\([^()]*dostawc[^()]*\)|\b(?:wg|według|od|z)\s+(?:karty\s+|danych\s+|katalogu\s+)?dostawcy,?\s*|\bdane\s+(?:od\s+)?dostawcy:?\s*/gi;
   const approx = /\b(?:około|ok\.)\s+(?=\d)/gi;
   return paras
-    .map((p) => p.replace(note, "").replace(supplier, "").replace(approx, "").replace(/\s+/g, " ").replace(/\s+([.,;])/g, "$1").trim())
+    .map((p) => p.replace(note, "").replace(supplier, "").replace(approx, "").replace(/\s+/g, " ").replace(/\s+([.,;:])/g, "$1").trim())
+    .map((p) => p.replace(/(^|[.!?]\s+)[^.!?]*dostawc[^.!?]*[.!?]?\s*/gi, "$1").trim())
     .filter(Boolean);
 }
