@@ -16,23 +16,6 @@ export function deliveryRange(shipping: TenantTheme["shipping"]): string | null 
   return `${Math.min(...days)}–${Math.max(...days)} dni roboczych`;
 }
 
-/**
- * The shipping text the tenant data holds, without the supplier-card leftovers an older automaton wrote ("(dane dostawcy)", "według karty dostawcy").
- * Every page reads the text through this, so old data needs no repair. Null when nothing readable is left.
- */
-export function shippingText(shipping: TenantTheme["shipping"]): string | null {
-  const text: unknown = shipping?.display_pl;
-  if (typeof text !== "string") return null;
-  const clean = text
-    .replace(/\s*[(\[][^)\]]*dostawc[^)\]]*[)\]]/giu, "")
-    .replace(/[,;]?\s*(?:według|wg|z|na podstawie) kart[ayię] (?:dostawcy|cj|sprzedawcy)/giu, "")
-    .replace(/[,;]?\s*dane (?:od )?dostawcy/giu, "")
-    .replace(/\s+/g, " ")
-    .replace(/\s+([.,;])/g, "$1")
-    .trim();
-  return clean || null;
-}
-
 /** The return window; never below the 14-day EU withdrawal right. */
 export function returnDays(days: TenantTheme["returns_days"]): number {
   return typeof days === "number" && days >= 14 ? Math.floor(days) : 14;

@@ -1,5 +1,4 @@
 import type { Tenant } from "@/types/store";
-import { shippingText } from "@/themes/facts";
 
 type LegalSection = {
   title: string;
@@ -58,8 +57,8 @@ function returnsDays(tenant: Tenant): number {
 
 function shippingNote(tenant: Tenant, polish: boolean): string {
   return (
-    polish && shippingText(tenant.theme_json.shipping)
-      ? shippingText(tenant.theme_json.shipping)!
+    tenant.theme_json.shipping?.display_pl && polish
+      ? tenant.theme_json.shipping.display_pl
       : polish
         ? fill("czas dostawy, np. 10–20 dni roboczych")
         : fill("delivery time, e.g. 10–20 working days")

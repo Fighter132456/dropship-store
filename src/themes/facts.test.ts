@@ -4,7 +4,6 @@ import test from "node:test";
 type Facts = {
   deliveryRange: (shipping: unknown) => string | null;
   returnDays: (days: unknown) => number;
-  shippingText: (shipping: unknown) => string | null;
 };
 
 async function load(): Promise<Facts> {
@@ -44,14 +43,4 @@ test("the return window is never below 14 days", async () => {
   assert.equal(returnDays(undefined), 14);
   assert.equal(returnDays(7), 14);
   assert.equal(returnDays(30), 30);
-});
-
-test("the shipping text loses the supplier-card leftovers an older automaton wrote", async () => {
-  const { shippingText } = await load();
-  assert.equal(shippingText({ display_pl: "Dostawa orientacyjnie 4–9 dni (dane dostawcy)" }), "Dostawa orientacyjnie 4–9 dni");
-  assert.equal(shippingText({ display_pl: "4–9 dni roboczych, według karty dostawcy." }), "4–9 dni roboczych.");
-  assert.equal(shippingText({ display_pl: "Dostawa w cenie produktu, orientacyjnie 7–12 dni roboczych." }), "Dostawa w cenie produktu, orientacyjnie 7–12 dni roboczych.");
-  assert.equal(shippingText({ display_pl: "(dane dostawcy)" }), null);
-  assert.equal(shippingText({ display_pl: 7 }), null);
-  assert.equal(shippingText(undefined), null);
 });
