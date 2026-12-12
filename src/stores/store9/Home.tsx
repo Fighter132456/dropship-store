@@ -25,7 +25,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
       {products.length > 0 ? <JsonLd data={buildItemListSchema(products, siteOrigin)} /> : null}
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={`${styles.w} ${styles.lead}`}>
-          <h1>Gumy i&nbsp;klocek do&nbsp;ćwiczeń w&nbsp;mieszkaniu</h1>
+          <h1>Gumy oporowe do&nbsp;ćwiczeń w&nbsp;mieszkaniu</h1>
           {mat.length > 0 ? (
             <div className={styles.mat} data-n={mat.length}>
               {mat.map((product, i) => {
@@ -96,7 +96,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
           <h2>Jak zacząć</h2>
           <ol className={styles.steps}>
             <li>
-              <b>1</b>Wybierz gumę albo klocek
+              <b>1</b>Wybierz gumę oporową
             </li>
             <li>
               <b>2</b>Zamów i&nbsp;zapłać online
