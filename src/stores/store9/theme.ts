@@ -2,7 +2,7 @@ import type { TenantTheme } from "@/types/store";
 
 /**
  * Opora (store9), "Karta sprzętu": warm sand ground, light plates under the photos, dark data panels, one rust colour for buttons (store9.module.css).
- * The shared pages (cart, legal, FAQ, cookies) are light: text on background ~16:1, muted ~5.6:1, white on primary ~5.2:1.
+ * The shared pages (cart, legal, FAQ, cookies) are light: text on background ~16:1, muted ~5.6:1, white on primary ~6.5:1, primary on background ~5.6:1.
  * Delivery and returns are read from the tenant's data, never typed here.
  */
 export const store9Theme: Partial<TenantTheme> = {
@@ -13,7 +13,7 @@ export const store9Theme: Partial<TenantTheme> = {
     surface: "#FFFFFF",
     text: "#1F1A17",
     muted: "#6B5E55",
-    primary: "#C2411C",
+    primary: "#B23A16",
     secondary: "#6B5E55",
     accent: "#F2B634",
   },
