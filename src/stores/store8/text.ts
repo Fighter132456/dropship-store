@@ -34,5 +34,11 @@ export function deliveryReturnsLine(delivery: string | null, returns: string | n
 /** Drops the catalogue-name remark about hand washing (not a verified product fact). */
 export function withoutCatalogueNote(paras: string[]): string[] {
   const note = /Nazwa produktu w katalogu podaje mycie ręczne\.?/gi;
-  return paras.map((p) => p.replace(note, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  // supplier-card leftovers: "(dane dostawcy)", "wg dostawcy", "około" before a size
+  const supplier = /\s*\([^()]*dostawc[^()]*\)|\b(?:wg|według|od|z)\s+(?:karty\s+|danych\s+|katalogu\s+)?dostawcy,?\s*|\bdane\s+(?:od\s+)?dostawcy:?\s*/gi;
+  const approx = /\b(?:około|ok\.)\s+(?=\d)/gi;
+  return paras
+    .map((p) => p.replace(note, "").replace(supplier, "").replace(approx, "").replace(/\s+/g, " ").replace(/\s+([.,;:])/g, "$1").trim())
+    .map((p) => p.replace(/(^|[.!?]\s+)[^.!?]*dostawc[^.!?]*[.!?]?\s*/gi, "$1").trim())
+    .filter(Boolean);
 }
