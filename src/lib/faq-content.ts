@@ -1,4 +1,5 @@
 import type { Tenant } from "@/types/store";
+import { shippingText } from "@/themes/facts";
 
 /** Shown on the page and in the FAQ schema: one text, so they cannot disagree. No product facts here: products change. */
 export const PET_SIZING_ANSWER =
@@ -32,7 +33,7 @@ function deliverySchemaAnswer(tenant: Tenant): string {
     return "To pliki do pobrania: dostęp dostajesz od razu po zapłacie, na stronie potwierdzenia i w e-mailu. Nic nie wysyłamy pocztą.";
   }
   const display =
-    tenant.theme_json.shipping?.display_pl ??
+    shippingText(tenant.theme_json.shipping) ??
     "Standardowa wysyłka na teren Polski i UE zwykle trwa 7–14 dni roboczych od potwierdzenia płatności.";
   return `${/[.!?]$/.test(display.trim()) ? display.trim() : `${display.trim()}.`} Dokładny termin zależy od magazynu i przewoźnika — numer śledzenia otrzymasz e-mailem po nadaniu paczki.`;
 }
@@ -116,7 +117,7 @@ export function getFaqItems(tenant: Tenant, siteOrigin: string): FaqItemContent[
 export function getDeliveryFaqParagraph(tenant: Tenant): string {
   if (tenant.theme_json.legal_flags?.digital_only) return deliverySchemaAnswer(tenant);
   const display =
-    tenant.theme_json.shipping?.display_pl ??
+    shippingText(tenant.theme_json.shipping) ??
     "Standardowa wysyłka na teren Polski i UE zwykle trwa 7–14 dni roboczych od potwierdzenia płatności.";
   return `${/[.!?]$/.test(display.trim()) ? display.trim() : `${display.trim()}.`} Dokładny termin zależy od magazynu i przewoźnika — numer śledzenia otrzymasz e-mailem po nadaniu paczki.`;
 }
