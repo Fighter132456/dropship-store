@@ -1,7 +1,9 @@
 import { isDigital } from "@/lib/digital";
 import { isPolishLegal } from "@/lib/legal-content";
 import type { Product, Tenant } from "@/types/store";
-import { returnDays } from "@/themes/facts";
+import { returnDays, shippingText } from "@/themes/facts";
+
+const lowerFirst = (t: string) => `${t.charAt(0).toLowerCase()}${t.slice(1)}`;
 
 /** What every product page states from the tenant's data: delivery time, return window, GPSR contacts. */
 export function productFacts(tenant: Tenant, product?: Product) {
@@ -20,7 +22,7 @@ export function productFacts(tenant: Tenant, product?: Product) {
   const minDays = regions.length ? Math.min(...regions.map((r) => r.days_min)) : null;
   const maxDays = regions.length ? Math.max(...regions.map((r) => r.days_max)) : null;
   const time =
-    theme.shipping?.display_pl ??
+    shippingText(theme.shipping) ??
     (minDays !== null && maxDays !== null && Number.isFinite(minDays) && Number.isFinite(maxDays)
       ? polish
         ? `${minDays}–${maxDays} dni roboczych`
@@ -28,7 +30,7 @@ export function productFacts(tenant: Tenant, product?: Product) {
       : null);
   // prices include delivery (the cart and checkout charge nothing more): the product page says so next to the buy button
   const included = polish ? "Dostawa w cenie produktu" : "Delivery included in the price";
-  const delivery = !time ? included : /w cenie|included/i.test(time) ? time : `${included}, ${time.charAt(0).toLowerCase()}${time.slice(1)}`;
+  const delivery = !time ? included : /w cenie|included/i.test(time) ? time : `${included}, ${lowerFirst(time.replace(/^dostawa\s+/i, ""))}`;
   const ps = theme.product_safety;
   const join = (a?: string, b?: string) => [a, b].filter(Boolean).join(", ");
   const safety = [
