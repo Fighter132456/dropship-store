@@ -29,6 +29,8 @@ for (const [name, viewport] of [["phone", { width: 390, height: 844 }], ["deskto
     const main = page.getByRole("main");
     await expect(main).toContainText("× 3");
     await expect(main).toContainText("37,50");
+    await expect(main).toContainText(/w cenie produktu|included in the price/);
+    await expect(main).not.toContainText("0,00");
 
     await main.getByRole("button", { name: /^(More|Więcej)/ }).click();
     await expect(main).toContainText("× 4");
