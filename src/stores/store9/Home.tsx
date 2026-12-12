@@ -105,9 +105,9 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
             </li>
             <li>
               <b>3</b>Ćwicz w&nbsp;domu
+              <p className={styles.after}>Po&nbsp;wszystkim ćwiczysz w&nbsp;domu, zamiast dojeżdżać na&nbsp;siłownię.</p>
             </li>
           </ol>
-          <p className={styles.after}>Po&nbsp;wszystkim ćwiczysz w&nbsp;domu, zamiast dojeżdżać na&nbsp;siłownię.</p>
         </section>
 
         <section id="dostawa" className={styles.del}>
