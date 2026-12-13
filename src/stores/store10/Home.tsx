@@ -12,7 +12,7 @@ import type { HomeViewProps } from "@/stores/types";
 import { Store10Faq } from "./Faq";
 import { fontVars } from "./fonts";
 import { Strip } from "./Strip";
-import { deliveryReturnsLine } from "./text";
+import { deliveryReturnsLine, firstSentence } from "./text";
 import styles from "./store10.module.css";
 
 export async function Store10Home({ tenant, products }: HomeViewProps) {
@@ -67,6 +67,21 @@ export async function Store10Home({ tenant, products }: HomeViewProps) {
             </div>
             <div className={styles.closeText}>
               <h2>Zobacz, co jest w&nbsp;zestawie</h2>
+              <ul className={styles.kit}>
+                {products.map((product) => {
+                  const lead = firstSentence(product.description);
+                  return (
+                    <li key={product.id}>
+                      <Link href={`/products/${product.id}`}>
+                        <b>{product.title}</b>
+                        {lead ? <span>{lead}</span> : null}
+                        <em>{formatPrice(product.price_cents)}</em>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p>{deliveryReturnsLine(delivery, returns)}</p>
             </div>
           </section>
         ) : null}
