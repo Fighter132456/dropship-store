@@ -53,7 +53,9 @@
 .arrow:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* close-up */
-.close { display: grid; margin-top: 40px; }
+.close { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+.close > *, .kit li, .kit a, .kit span, .kit b, .panel h2, .closeText p { min-width: 0; overflow-wrap: anywhere; }
+.panel { min-width: 0; }
 .zoom { background: #fff; height: 300px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .zoom img { width: 100%; height: 100%; object-fit: contain; transform: scale(2.6); }
 .closeText { padding: 36px 20px; align-self: center; display: grid; gap: 14px; }
@@ -97,8 +99,10 @@
 .faq details p { padding: 0 0 18px; max-width: 64ch; color: var(--m); overflow-wrap: anywhere; }
 
 /* footer */
-.foot { background: var(--r); color: #fff; border-top: 1px solid var(--m); padding: 32px 20px; display: grid; gap: 8px; }
+.foot { background: #6b1f2a; color: #fff; border-top: 1px solid var(--m); padding: 32px 20px; display: grid; gap: 8px; }
 .foot strong { font: 400 1.6rem/1.1 var(--font-store10-heading), Impact, sans-serif; text-transform: uppercase; }
+.foot a, .foot p, .foot strong { color: #fff; }
+.foot .footLine { color: var(--m); }
 .footNav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .footNav a { min-height: 44px; display: inline-flex; align-items: center; }
 .footLine { color: var(--m); font-size: 0.9rem; }
@@ -144,7 +148,7 @@
   .panel { flex-basis: calc((100% - 24px) / 3); }
   .arrows { padding: 12px 0 0; }
 
-  .close { grid-template-columns: 7fr 5fr; margin-top: 56px; }
+  .close { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: 56px; }
   .zoom { height: 520px; }
   .closeText { padding: 56px; }
   .steps { padding: 72px max(56px, calc((100% - 1240px) / 2)); }
