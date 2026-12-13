@@ -63,7 +63,7 @@ export async function Store10Home({ tenant, products }: HomeViewProps) {
           <p>Śruby w&nbsp;małym sprzęcie mają drobne łby w&nbsp;różnych kształtach. Dlatego przy każdym narzędziu piszemy wprost: co jest w&nbsp;zestawie, ile kosztuje i&nbsp;jak je zwrócić.</p>
           <ol className={styles.steps}>
             <li>
-              <b>Wybierz</b>Zestaw końcówek, wkrętak elektryczny albo końcówki trójkątne.
+              <b>Wybierz</b>Zestaw 115 końcówek albo wkrętak elektryczny.
             </li>
             <li>
               <b>Zamów</b>Zapłać online.

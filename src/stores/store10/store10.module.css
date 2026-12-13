@@ -47,12 +47,12 @@
 .root [data-buy-now] + p { margin-top: 6px; font-size: 0.85rem; line-height: 1.4; }
 .root .more { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
-/* first screen: the featured tool. The photo has no background of its own, so multiply drops the supplier's white onto the yellow */
+/* first screen: the featured tool. The supplier photo sits on its own white plate, so its colours stay true */
 .hero { position: relative; padding: 4px 20px 36px; overflow: hidden; background: var(--y); }
 .hero > * { position: relative; z-index: 1; }
 .hero > .giant { position: absolute; z-index: 0; left: -0.02em; bottom: -0.17em; font: 900 clamp(8rem, 42vw, 30rem)/0.8 var(--tork-heading), sans-serif; color: var(--y2); text-transform: uppercase; user-select: none; pointer-events: none; white-space: nowrap; }
-.heroPic { position: relative; display: block; margin: 0 -20px; height: min(34vh, 300px); }
-.heroPic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.heroPic { position: relative; display: block; margin: 0; height: min(34vh, 300px); background: #fff; padding: 10px; box-shadow: 0 22px 40px -22px rgba(23, 23, 23, 0.55); }
+.heroPic img { width: 100%; height: 100%; object-fit: contain; }
 .badge { position: absolute; left: 20px; top: 4px; background: var(--b); color: var(--w); font-weight: 600; font-size: 0.85rem; padding: 4px 12px; }
 .heroTxt { min-width: 0; }
 .heroTxt h1 { font-size: clamp(2rem, 8.5vw, 3.6rem); margin-top: 6px; hyphens: manual; }
@@ -72,8 +72,8 @@
 .sheet { background: var(--k); color: var(--w); padding: 88px 20px 64px; margin-top: -32px; background-image: linear-gradient(180deg, #171717 0, #242424 100%); }
 .sheet > h2 { font-size: clamp(2.3rem, 8vw, 5rem); color: var(--y); margin-bottom: 36px; max-width: 12ch; }
 .spec { display: grid; margin-bottom: 56px; min-width: 0; }
-.pic { display: block; background: var(--y); aspect-ratio: 1 / 1; padding: 6%; box-shadow: 0 28px 50px -22px rgba(0, 0, 0, 0.8); }
-.pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.pic { display: block; background: #fff; aspect-ratio: 1 / 1; padding: 6%; box-shadow: 0 28px 50px -22px rgba(0, 0, 0, 0.8); }
+.pic img { width: 100%; height: 100%; object-fit: contain; }
 .data { padding-top: 22px; min-width: 0; }
 .data h3 { font-size: clamp(1.9rem, 5vw, 3rem); }
 .data p { color: #ebe7da; max-width: 50ch; margin: 12px 0 18px; }
@@ -119,8 +119,7 @@
 /* product page */
 .pp { background: var(--y); padding-bottom: 8px; }
 .ppPic { padding: 0 12px; }
-.root .slide { background: transparent; height: clamp(230px, 27vh, 260px); }
-.root .slide img { mix-blend-mode: multiply; }
+.root .slide { background: #fff; height: clamp(230px, 27vh, 260px); }
 .card { position: relative; background: var(--k); color: var(--w); margin: -6px 12px 0; padding: 14px 18px 16px; box-shadow: 0 26px 44px -22px rgba(0, 0, 0, 0.7); }
 .card h1 { font-size: clamp(1.3rem, 5.6vw, 3rem); line-height: 1; }
 .cardPrice { display: block; font: 800 1.9rem/1 var(--tork-heading), sans-serif; color: var(--y); margin: 6px 0 10px; font-variant-numeric: tabular-nums; }

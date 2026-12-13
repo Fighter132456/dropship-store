@@ -21,7 +21,7 @@ export const store10Theme: Partial<TenantTheme> = {
   layout: { hero: "split", cards: "plain" },
   copy: {
     meta_home_title: "Tork: małe wkrętaki i końcówki do drobnych napraw",
-    meta_home_description: "Zestaw 115 końcówek, mały wkrętak elektryczny i końcówki trójkątne. Cena, dostawa i zwroty przy każdym narzędziu.",
+    meta_home_description: "Zestaw 115 końcówek i mały wkrętak elektryczny. Cena, dostawa i zwroty przy każdym narzędziu.",
     hero: {
       headline: "Małe wkrętaki i końcówki do drobnych napraw",
       subheadline: "Przy każdym narzędziu piszemy, co dokładnie dostajesz.",
