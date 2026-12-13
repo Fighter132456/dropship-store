@@ -60,13 +60,13 @@ export async function Store10Home({ tenant, products }: HomeViewProps) {
 
         <section id="jak" className={styles.why}>
           <h2>Śruba jest mała, a&nbsp;końcówka musi pasować</h2>
-          <p>Śruby w&nbsp;małym sprzęcie mają drobne łby w&nbsp;różnych kształtach. Zwykły śrubokręt z&nbsp;szuflady może do&nbsp;nich nie pasować. Dlatego przy każdym narzędziu piszemy wprost: co jest w&nbsp;zestawie, ile kosztuje i&nbsp;jak je zwrócić.</p>
+          <p>Śruby w&nbsp;małym sprzęcie mają drobne łby w&nbsp;różnych kształtach. Dlatego przy każdym narzędziu piszemy wprost: co jest w&nbsp;zestawie, ile kosztuje i&nbsp;jak je zwrócić.</p>
           <ol className={styles.steps}>
             <li>
               <b>Wybierz</b>Zestaw końcówek, wkrętak elektryczny albo końcówki trójkątne.
             </li>
             <li>
-              <b>Zamów</b>Zapłać online, bez zakładania konta.
+              <b>Zamów</b>Zapłać online.
             </li>
             <li>
               <b>Dokręć</b>Odbierz paczkę i&nbsp;weź się za swoją śrubę.

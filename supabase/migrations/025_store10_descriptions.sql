@@ -3,7 +3,7 @@
 -- Tenant po slugu 'store10', produkt po początku tytułu. Nie zmienia cen, widoczności ani zdjęć. Idempotentne.
 
 UPDATE public.products p
-SET description = $d$Śruby w małym sprzęcie, na przykład w okularach, zegarku czy telefonie, są drobne i mają różne łby. Zwykły śrubokręt z szuflady do nich nie pasuje. Szukanie właściwej końcówki zabiera więcej czasu niż sama naprawa.
+SET description = $d$Śruby w małym sprzęcie, na przykład w okularach, zegarku czy telefonie, są drobne i mają różne łby. Każdy kształt łba wymaga innej końcówki.
 
 W tym zestawie wszystkie końcówki masz w jednym pudełku. Są krzyżakowe, płaskie, pięcioramienne, Torx, sześciokątne, trójkątne, U i Y. Wybierasz tę, która pasuje do łba śruby, i zaczynasz. Zestaw jest magnetyczny.
 
@@ -14,7 +14,7 @@ WHERE p.tenant_id = t.id AND t.slug = 'store10'
   AND p.title ILIKE '115 w 1%';
 
 UPDATE public.products p
-SET description = $d$Gdy śrub jest kilka albo kilkanaście, kręcenie każdej ręką trwa. Duża wkrętarka do małych śrub się nie nadaje.
+SET description = $d$Małe śruby można wkręcać ręcznie albo elektrycznie.
 
 Ten mały wkrętak elektryczny kręci za Ciebie: 170 obrotów na minutę przy momencie 3 kg·cm. Gdy śruba stawia opór, dokręcasz ją ręcznie, do 30 kg·cm. Ładujesz go przez port USB-C, a pełne ładowanie trwa około 2–3 godzin. Według sprzedawcy jedno ładowanie wystarcza na ponad 500 śrub M2×5.
 
@@ -25,7 +25,7 @@ WHERE p.tenant_id = t.id AND t.slug = 'store10'
   AND p.title ILIKE 'Mały wkrętak elektryczny%';
 
 UPDATE public.products p
-SET description = $d$Niektóre śruby mają łeb w kształcie trójkąta. Zwykła końcówka krzyżakowa ani płaska ich nie obróci.
+SET description = $d$Niektóre śruby mają łeb w kształcie trójkąta. Do takiego łba potrzebna jest końcówka trójkątna.
 
 Ten komplet to pięć końcówek trójkątnych w rozmiarach 1,8; 2,0; 2,3; 2,7 i 3,0 mm. Dobierasz rozmiar do śruby i wkładasz końcówkę do wkrętaka elektrycznego. Końcówki są magnetyczne, więc łatwiej utrzymać na nich śrubę przy wkręcaniu.
 
