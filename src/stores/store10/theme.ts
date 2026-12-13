@@ -21,10 +21,10 @@ export const store10Theme: Partial<TenantTheme> = {
   radius: 0,
   layout: { hero: "split", cards: "plain" },
   copy: {
-    meta_home_title: "Tork: wkrętaki i mata robocza do małych napraw",
-    meta_home_description: "Magnetyczny zestaw wkrętaków, mały wkrętak elektryczny i magnetyczna mata robocza. Cena, dostawa i zwroty przy każdym produkcie.",
+    meta_home_title: "Tork: wkrętaki i narzędzia do małych napraw",
+    meta_home_description: "Narzędzia do małych śrub i napraw. Cena, dostawa i zwroty przy każdym produkcie.",
     hero: {
-      headline: "Wkrętaki do małych śrub i magnetyczna mata robocza",
+      headline: "Narzędzia do małych śrub i napraw",
       subheadline: "Widzisz, co dostajesz, zanim cokolwiek zamówisz.",
     },
   },

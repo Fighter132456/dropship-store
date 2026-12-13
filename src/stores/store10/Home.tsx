@@ -28,7 +28,7 @@ export async function Store10Home({ tenant, products }: HomeViewProps) {
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={styles.hero}>
           <div className={styles.intro}>
-            <h1>Wkrętaki do małych śrub i&nbsp;magnetyczna mata robocza</h1>
+            <h1>Narzędzia do małych śrub i&nbsp;napraw</h1>
             <p>Widzisz, co dostajesz, zanim cokolwiek zamówisz.</p>
             {first ? (
               <Link className={styles.btn} href={`/products/${first.id}`}>
@@ -66,7 +66,7 @@ export async function Store10Home({ tenant, products }: HomeViewProps) {
               <img src={firstShot.url} alt="" loading="lazy" />
             </div>
             <div className={styles.closeText}>
-              <h2>Zobacz, co jest w&nbsp;zestawie</h2>
+              <h2>Zobacz, co sprzedajemy</h2>
               <ul className={styles.kit}>
                 {products.map((product) => {
                   const lead = firstSentence(product.description);

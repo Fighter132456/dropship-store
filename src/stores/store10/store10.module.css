@@ -41,11 +41,11 @@
 
 .stripWrap { min-width: 0; }
 .strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 16px 20px 12px; scrollbar-color: var(--y) transparent; }
-.panel { flex: 0 0 78%; scroll-snap-align: start; display: flex; flex-direction: column; }
+.panel { flex: 0 0 78%; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
 .ph { display: flex; align-items: center; justify-content: center; background: #fff; aspect-ratio: 4 / 4.2; overflow: hidden; }
 .ph img { width: 84%; height: 84%; object-fit: contain; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .panel:hover img { transform: scale(1.04); }
-.panel h2 { font-size: 1.5rem; margin-top: 12px; }
+.panel h2 { font-size: 1.5rem; line-height: 1.1; margin-top: 12px; padding-bottom: 2px; overflow: visible; }
 .panel b { font: 400 1.6rem/1 var(--font-store10-heading), Impact, sans-serif; color: var(--y); margin-top: 6px; }
 .arrows { display: flex; gap: 8px; padding: 0 20px 8px; }
 .arrow { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: var(--k); color: #fff; border: 2px solid var(--y); border-radius: 0; cursor: pointer; transition: background 0.2s, color 0.2s; }
