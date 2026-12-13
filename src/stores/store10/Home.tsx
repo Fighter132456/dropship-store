@@ -66,8 +66,7 @@ export async function Store10Home({ tenant, products }: HomeViewProps) {
               <img src={firstShot.url} alt="" loading="lazy" />
             </div>
             <div className={styles.closeText}>
-              <h2>Śruba mała, a&nbsp;w&nbsp;domu tylko duży śrubokręt</h2>
-              <p>Do drobnych śrub potrzebna jest mała końcówka. Przy każdym narzędziu piszemy konkretnie, co jest w&nbsp;środku i&nbsp;ile kosztuje razem z&nbsp;dostawą.</p>
+              <h2>Zobacz, co jest w&nbsp;zestawie</h2>
             </div>
           </section>
         ) : null}
