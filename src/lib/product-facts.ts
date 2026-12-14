@@ -1,7 +1,7 @@
 import { isDigital } from "@/lib/digital";
 import { isPolishLegal } from "@/lib/legal-content";
 import type { Product, Tenant } from "@/types/store";
-import { returnDays, shippingText } from "@/themes/facts";
+import { shippingText, statedReturnDays } from "@/themes/facts";
 
 const lowerFirst = (t: string) => `${t.charAt(0).toLowerCase()}${t.slice(1)}`;
 
@@ -13,7 +13,6 @@ export function productFacts(tenant: Tenant, product?: Product) {
     return {
       delivery: polish ? "plik do pobrania od razu po zapłacie" : "file to download right after payment",
       returns: polish ? "po pobraniu pliku bez prawa odstąpienia (za Twoją zgodą przed zapłatą)" : "no withdrawal once the file is delivered (with your consent before payment)",
-      returnsDays: returnDays(tenant.theme_json.returns_days),
       safety: [] as { label: string; value: string }[],
     };
   }
@@ -43,6 +42,9 @@ export function productFacts(tenant: Tenant, product?: Product) {
       value: join(ps?.eu_responsible_person?.trim(), ps?.eu_responsible_address?.trim()),
     },
   ].filter((row) => row.value);
-  const days = returnDays(theme.returns_days);
-  return { delivery, returns: polish ? `${days} dni na zwrot` : `${days} days to return`, returnsDays: days, safety };
+  const days = statedReturnDays(theme.returns_days);
+  const returns = days
+    ? polish ? `${days} dni na zwrot` : `${days} days to return`
+    : polish ? "zasady zwrotu w polityce zwrotów" : "return terms in the refund policy";
+  return { delivery, returns, safety };
 }

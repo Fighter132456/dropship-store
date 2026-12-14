@@ -33,7 +33,8 @@ export function shippingText(shipping: TenantTheme["shipping"]): string | null {
   return clean || null;
 }
 
-/** The return window; never below the 14-day EU withdrawal right. */
-export function returnDays(days: TenantTheme["returns_days"]): number {
-  return typeof days === "number" && days >= 14 ? Math.floor(days) : 14;
+/** The return window the tenant's data states, null when it states none: a page shows no number the store did not set
+ *  (the legal pages state the 14-day EU withdrawal right on their own). */
+export function statedReturnDays(days: TenantTheme["returns_days"]): number | null {
+  return typeof days === "number" && days >= 14 ? Math.floor(days) : null;
 }

@@ -1,5 +1,5 @@
 import type { TenantTheme } from "@/types/store";
-import { deliveryRange, returnDays } from "@/themes/facts";
+import { deliveryRange, statedReturnDays } from "@/themes/facts";
 
 /**
  * Store 1 (Kudlo) look: "Makatka" (owner-approved direction D): a cross-stitched kitchen hanging, white linen, red and cobalt thread.
@@ -9,7 +9,8 @@ import { deliveryRange, returnDays } from "@/themes/facts";
  */
 export function store1Theme(base: TenantTheme): Partial<TenantTheme> {
   const delivery = deliveryRange(base.shipping);
-  const returns = `${returnDays(base.returns_days)} dni na zwrot`;
+  const days = statedReturnDays(base.returns_days);
+  const returns = days ? `${days} dni na zwrot` : "zasady w polityce zwrotów";
   return {
     logo: "/stores/store1/logo.svg",
     favicon: "/stores/store1/favicon.svg",
@@ -27,7 +28,7 @@ export function store1Theme(base: TenantTheme): Partial<TenantTheme> {
     copy: {
       hero: {
         headline: "Dom pełen łap.",
-        subheadline: `Akcesoria dla psów i kotów: zabawa, pielęgnacja, karmienie. ${delivery ? `Dostawa w ${delivery}.` : `Masz ${returns}.`}`,
+        subheadline: `Akcesoria dla psów i kotów: zabawa, pielęgnacja, karmienie. ${delivery ? `Dostawa w ${delivery}.` : days ? `Masz ${returns}.` : ""}`,
         cta_primary: "Zobacz produkty",
       },
     },
