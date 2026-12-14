@@ -180,3 +180,11 @@
 @media (prefers-reduced-motion: reduce) {
   .root *, .consent * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Phone: the buy button must sit inside the first 390x844 screen, so the photo plate is shorter and the gaps above the button are tighter. */
+@media (max-width: 820px) {
+  .sp { gap: 8px; padding-top: 8px; }
+  .slide { aspect-ratio: 3 / 2; }
+  .pdpData h1 { margin-bottom: 6px; }
+  .price { margin: 4px 0 10px; font-size: 32px; }
+}
