@@ -1,5 +1,5 @@
 import type { TenantTheme } from "@/types/store";
-import { deliveryRange, returnDays } from "@/themes/facts";
+import { deliveryRange, statedReturnDays } from "@/themes/facts";
 
 /**
  * Store 2 (PawNest) look: "Mapa wybiegu" (owner-approved direction C): flat colour lobes like a park map, products as places.
@@ -14,7 +14,8 @@ export function store2Theme(base: TenantTheme): Partial<TenantTheme> {
   const delivery = range ?? (typeof display === "string" ? display : null);
   // the hero says only what the tenant data says
   const shipped = range ? ` Wysyłka z Chin w ${range}.` : delivery ? ` Dostawa: ${delivery.replace(/\.$/, "")}.` : "";
-  const returns = `${returnDays(base.returns_days)} dni na zwrot`;
+  const days = statedReturnDays(base.returns_days);
+  const returns = days ? `${days} dni na zwrot` : "zasady w polityce zwrotów";
   return {
     logo: "/stores/store2/logo.svg",
     favicon: "/stores/store2/favicon.svg",
