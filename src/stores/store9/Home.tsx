@@ -113,7 +113,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
         <section id="dostawa" className={styles.del}>
           <div className={styles.w}>
             <h2>Dostawa i&nbsp;zwroty</h2>
-            <p>{deliveryReturnsLine(delivery, returns) || "Koszt i termin dostawy zobaczysz w koszyku, zanim zapłacisz."}</p>
+            {deliveryReturnsLine(delivery, returns) ? <p>{deliveryReturnsLine(delivery, returns)}</p> : null}
             <p className={styles.delLinks}>
               <Link href="/refund-policy">Polityka zwrotów</Link>
               <Link href="/terms-of-service">Regulamin</Link>

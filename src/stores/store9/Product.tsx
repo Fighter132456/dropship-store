@@ -1,5 +1,6 @@
 // Opora "Karta sprzętu", product "sticky-split": photo plate that stays in place on a desktop, then name, price, buy button, delivery and returns tiles, dark "Co dostajesz" panel, steps.
 import Link from "next/link";
+import { BuyNowButton } from "@/components/BuyNowButton";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductGallery } from "@/components/ProductGallery";
@@ -34,7 +35,10 @@ export async function Store9Product({ tenant, product }: ProductViewProps) {
           <div className={styles.pdpData}>
             <h1>{nb(product.title)}</h1>
             <p className={styles.price}>{formatPrice(product.price_cents)}</p>
-            <AddToCartButton productId={product.id} polish className={styles.add} single={isDigital(product)} />
+            <div className={styles.buyRow}>
+              <BuyNowButton productId={product.id} polish className={styles.add} digital={isDigital(product)} />
+              <AddToCartButton productId={product.id} polish className={styles.addAlt} single={isDigital(product)} />
+            </div>
             {delivery || returns ? (
               <div className={styles.facts}>
                 {delivery ? (
