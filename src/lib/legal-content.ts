@@ -1,4 +1,5 @@
 import type { Tenant } from "@/types/store";
+import { shippingText } from "@/themes/facts";
 
 type LegalSection = {
   title: string;
@@ -57,8 +58,8 @@ function returnsDays(tenant: Tenant): number {
 
 function shippingNote(tenant: Tenant, polish: boolean): string {
   return (
-    tenant.theme_json.shipping?.display_pl && polish
-      ? tenant.theme_json.shipping.display_pl
+    polish && shippingText(tenant.theme_json.shipping)
+      ? shippingText(tenant.theme_json.shipping)!
       : polish
         ? fill("czas dostawy, np. 10–20 dni roboczych")
         : fill("delivery time, e.g. 10–20 working days")
@@ -269,7 +270,7 @@ function termsSectionsPl(tenant: Tenant): LegalSection[] {
     {
       title: "4. Dostawa",
       body:
-        `${shippingNote(tenant, true)} Towar wysyła nasz dostawca (CJ Dropshipping), zwykle z magazynu poza Polską. Numer przesyłki wysyłamy e-mailem, gdy jest dostępny. Koszt dostawy jest podany przed zapłatą. ` +
+        `${shippingNote(tenant, true)} Towar wysyła nasz dostawca (CJ Dropshipping), zwykle z magazynu poza Polską. O numer przesyłki możesz zapytać e-mailem po nadaniu paczki. Koszt dostawy jest podany przed zapłatą. ` +
         `Ryzyko utraty lub uszkodzenia towaru w transporcie ponosi sprzedawca do wydania towaru konsumentowi. Dostawa poza Polską może wiązać się z cłem lub podatkiem w kraju odbiorcy ${fill("zasady VAT/OSS i opłat")}.`,
     },
     {
@@ -333,7 +334,7 @@ function termsSectionsEn(tenant: Tenant): LegalSection[] {
     {
       title: "4. Delivery",
       body:
-        `${shippingNote(tenant, false)} Goods are shipped by our supplier (CJ Dropshipping), usually from outside the EU. We send a tracking number by e-mail when available. The delivery cost is shown before payment. ` +
+        `${shippingNote(tenant, false)} Goods are shipped by our supplier (CJ Dropshipping), usually from outside the EU. You can ask us for the tracking number by e-mail after dispatch. The delivery cost is shown before payment. ` +
         `The seller bears the risk of loss or damage in transit until delivery to the consumer. Customs or taxes may apply outside the EU ${fill("VAT/OSS and fees")}.`,
     },
     {

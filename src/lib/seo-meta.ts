@@ -5,7 +5,7 @@ import { formatPrice } from "@/lib/format";
 import { isPolishLegal } from "@/lib/legal-content";
 import type { LegalPageId } from "@/lib/legal-content";
 import { legalPageTitle } from "@/lib/legal-content";
-import { returnDays } from "@/themes/facts";
+import { statedReturnDays } from "@/themes/facts";
 import { cutSnippet } from "@/lib/snippet";
 
 export function tenantOgImageUrl(tenant: Tenant, siteOrigin: string): string | undefined {
@@ -45,10 +45,11 @@ const META_DESCRIPTION_MAX = 155;
 
 export function productMetaDescription(product: Product, tenant: Tenant): string {
   const price = formatPrice(product.price_cents);
+  const days = statedReturnDays(tenant.theme_json.returns_days);
   const tail = isPolishLegal(tenant)
     ? isDigital(product)
       ? `${product.title} — plik PDF do druku, od ${price}. Pobierasz od razu po zapłacie w ${tenant.name}.`
-      : `${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE, zwrot ${returnDays(tenant.theme_json.returns_days)} dni.`
+      : `${product.title} — od ${price}. Kup w ${tenant.name}. Wysyłka PL i UE${days ? `, zwrot ${days} dni` : ""}.`
     : `${product.title} — from ${price}. Shop at ${tenant.name}.`;
   // a fixed tail that alone exceeds the limit is cut at a word boundary too, never mid-word
   if (tail.length > META_DESCRIPTION_MAX) {

@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { E2E_MOCK_TENANT } from "@/lib/e2e-mock";
-import { resolveTenantLookup } from "@/lib/tenant";
+import { resolveTenantLookup } from "@/lib/tenant-lookup";
 
 export async function middleware(request: NextRequest) {
   if (request.nextUrl.pathname === "/tenant-not-found") {
@@ -21,7 +21,7 @@ export async function middleware(request: NextRequest) {
 
   const host = request.headers.get("host") ?? "localhost";
   const tenantParam = request.nextUrl.searchParams.get("tenant");
-  const lookup = resolveTenantLookup(host, tenantParam);
+  const lookup = resolveTenantLookup(host, tenantParam, request.cookies.get("tenant-slug")?.value ?? null);
 
   if (!lookup) {
     return NextResponse.json({ error: "Tenant not found" }, { status: 404 });

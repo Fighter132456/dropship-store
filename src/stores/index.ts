@@ -18,6 +18,8 @@ import { Store8Home } from "@/stores/store8/Home";
 import { Store8Product } from "@/stores/store8/Product";
 import { Store9Home } from "@/stores/store9/Home";
 import { Store9Product } from "@/stores/store9/Product";
+import { Store10Home } from "@/stores/store10/Home";
+import { Store10Product } from "@/stores/store10/Product";
 import type { StoreViews } from "@/stores/types";
 
 /** Pages a store draws itself, by tenant slug. Colours and copy live in src/stores/<slug>/theme.ts, registered in src/themes/index.ts. */
@@ -31,6 +33,7 @@ const VIEWS: Record<string, Partial<StoreViews>> = {
   store7: { Home: Store7Home, Product: Store7Product },
   store8: { Home: Store8Home, Product: Store8Product },
   store9: { Home: Store9Home, Product: Store9Product },
+  store10: { Home: Store10Home, Product: Store10Product },
 };
 
 export function storeViews(slug: string): StoreViews {

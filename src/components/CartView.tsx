@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CartItem, Product } from "@/types/store";
 import { QtyStepper } from "@/components/QtyStepper";
 import { knownItems, readCartSnapshot, subscribeCart, withQty, writeCart } from "@/lib/cart-store";
+import { startCheckout } from "@/lib/checkout-client";
 import { consentText, isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 
@@ -63,19 +64,7 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
     setError(null);
 
     try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: lines.map((line) => line.item), digitalConsent: needsConsent && consent }),
-      });
-
-      const data = (await response.json()) as { url?: string; error?: string };
-
-      if (!response.ok || !data.url) {
-        throw new Error(data.error ?? checkoutFailed);
-      }
-
-      window.location.assign(data.url);
+      await startCheckout(lines.map((line) => line.item), needsConsent && consent, checkoutFailed);
     } catch (err) {
       setError(err instanceof Error ? err.message : checkoutFailed);
       setLoading(false);
