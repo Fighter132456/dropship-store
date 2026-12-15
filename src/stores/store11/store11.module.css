@@ -42,13 +42,13 @@
 /* home: hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "h h" "s b" "l l"; column-gap: 16px; align-items: start; padding: 12px 16px 44px; background: linear-gradient(165deg, #b53a1c 0, #9c2f16 55%, #8a2912 100%); }
 .hero h1 { grid-area: h; font-size: 1.45rem; margin: 4px 0 14px; }
-.stack { grid-area: s; position: relative; padding-right: 0; }
+.stack { grid-area: s; position: relative; padding-right: 26px; }
 .stack .pic { width: 100%; max-width: 380px; }
-.sticker { position: absolute; right: -8px; bottom: 14px; display: grid; gap: 6px; padding: 8px 10px; background: var(--y); color: var(--dk); border-radius: 4px; transform: rotate(3deg); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35); }
+.sticker { position: absolute; right: 0; bottom: -14px; z-index: 1; display: grid; gap: 6px; padding: 8px 10px; background: var(--y); color: var(--dk); border-radius: 4px; transform: rotate(3deg); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35); }
 .sticker span { font: 700 12px/1 var(--t-head), sans-serif; text-transform: uppercase; letter-spacing: 0.1em; }
 .sticker strong { font: 800 1.2rem/1 var(--t-head), sans-serif; font-variant-numeric: tabular-nums; }
 .lead { grid-area: l; margin-top: 22px; max-width: 52ch; color: var(--mut); }
-.heroBuy { grid-area: b; margin-top: 0; }
+.heroBuy { grid-area: b; margin-top: 0; position: relative; z-index: 2; }
 .heroBuy .btn { width: 100%; padding: 0 12px; }
 .root .heroName { margin: 0 0 10px; font-family: var(--t-head), system-ui, sans-serif; font-weight: 800; font-size: 1rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -64,10 +64,10 @@
 .shelf > h2 { font-size: 2.1rem; margin-bottom: 44px; }
 .row { display: grid; gap: 64px; }
 .it { display: grid; grid-template-rows: auto; align-content: start; }
-.stand { padding: 0 18%; }
+.stand { padding: 0 18% 14px; }
 .stand::after { content: ""; display: block; height: 16px; margin: 0 -24%; background: var(--y); border-radius: 2px; box-shadow: 0 14px 22px rgba(0, 0, 0, 0.45); }
 .stand .pic { margin-bottom: -2px; }
-.nm { font-size: 1.4rem; margin: 26px 0 8px; }
+.nm { position: relative; z-index: 2; font-size: 1.4rem; margin: 40px 0 8px; }
 .root .nm { color: #fff7e6; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .about { color: var(--mut); font-size: 16px; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; align-self: end; }
