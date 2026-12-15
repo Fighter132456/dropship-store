@@ -34,7 +34,7 @@ export async function Store11Home({ tenant, products }: HomeViewProps) {
                 <Link href={`/products/${first.id}`} className={styles.pic} aria-label={first.title}>
                   {firstShot ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={firstShot.url} alt={firstShot.alt ?? first.title} loading="eager" />
+                    <img src={firstShot.url} alt={firstShot.alt ?? first.title} width={420} height={594} loading="eager" fetchPriority="high" />
                   ) : null}
                 </Link>
                 <div className={styles.sticker}>
