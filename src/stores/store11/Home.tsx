@@ -44,6 +44,7 @@ export async function Store11Home({ tenant, products }: HomeViewProps) {
               </div>
               {lead ? <p className={styles.lead}>{lead}</p> : null}
               <div className={styles.heroBuy}>
+                <p className={styles.heroName}>{nb(first.title)}</p>
                 <BuyNowButton productId={first.id} polish className={`${styles.btn} ${styles.buy}`} digital={isDigital(first)} />
               </div>
             </>

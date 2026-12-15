@@ -50,6 +50,7 @@
 .lead { margin-top: 22px; max-width: 52ch; color: var(--mut); }
 .heroBuy { margin-top: 16px; }
 .heroBuy .btn { width: 100%; }
+.root .heroName { margin: 0 0 10px; font-family: var(--t-head), system-ui, sans-serif; font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
 
 /* home: need */
 .need { display: grid; gap: 30px; padding: 72px 16px; background: var(--g); }
