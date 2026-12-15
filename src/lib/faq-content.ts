@@ -44,7 +44,7 @@ function defaultFaqItems(tenant: Tenant, siteOrigin: string): FaqItemContent[] {
   return [
     {
       id: "delivery",
-      question: "Jak długo trwa dostawa?",
+      question: tenant.theme_json.legal_flags?.digital_only ? "Jak dostanę plik po zapłacie?" : "Jak długo trwa dostawa?",
       schemaAnswer: deliverySchemaAnswer(tenant),
     },
     {
