@@ -6,7 +6,7 @@ import { getTenant } from "@/lib/tenant";
 export const dynamic = "force-dynamic";
 
 const page = (status: number, html: string) =>
-  new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex, nofollow" } });
+  new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src https:" } });
 const note = (status: number, text: string) => page(status, `<!doctype html><meta charset="utf-8"><title>E-mail</title><p>${text}</p>`);
 
 /** The store's e-mail with an example order: what the owner, the judge and the tests look at. Nothing is sent. */
