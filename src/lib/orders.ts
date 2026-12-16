@@ -88,7 +88,8 @@ function buildShippingJson(session: Stripe.Checkout.Session): Record<string, unk
   const shipping = extended.shipping_details ?? extended.collected_information?.shipping_details;
 
   return {
-    name: details?.name ?? shipping?.name ?? null,
+    // the parcel goes to the person named for delivery, not to the payer
+    name: shipping?.name ?? details?.name ?? null,
     email: details?.email ?? session.customer_email ?? null,
     phone: details?.phone ?? null,
     address: shipping?.address ?? details?.address ?? null,

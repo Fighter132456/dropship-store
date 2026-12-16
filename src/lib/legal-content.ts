@@ -1,4 +1,5 @@
 import type { Tenant } from "@/types/store";
+import { newsletterOpen } from "@/lib/newsletter";
 import { shippingText } from "@/themes/facts";
 
 type LegalSection = {
@@ -224,8 +225,18 @@ function privacySectionsEn(tenant: Tenant): LegalSection[] {
   ];
 }
 
+/** Shown only where the signup form is: it needs the same named controller. */
+function newsletterSection(tenant: Tenant): LegalSection[] {
+  if (!newsletterOpen(tenant)) return [];
+  return isPolishLegal(tenant)
+    ? [{ title: "Informacje na e-mail (newsletter)", body: "Jeśli się zapiszesz i potwierdzisz zapis linkiem z wiadomości, przetwarzamy Twój adres e-mail oraz datę i treść zgody, żeby wysyłać informacje o produktach i ofertach. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a RODO oraz art. 398 Prawa komunikacji elektronicznej). Wiadomości wysyła dla nas Resend. Zgodę wycofasz w każdej chwili linkiem wypisania lub pisząc na adres kontaktowy, bez wpływu na wcześniejsze przetwarzanie. Adres przechowujemy do wycofania zgody; po nim zostaje zapis o zgodzie i jej wycofaniu do czasu przedawnienia roszczeń." }]
+    : [{ title: "E-mail news (newsletter)", body: "If you sign up and confirm with the link we send, we process your e-mail address and the date and wording of your consent to send news about products and offers. Legal basis: your consent (GDPR art. 6(1)(a)). Resend sends the messages for us. You can withdraw at any time with the unsubscribe link or by writing to us, without affecting earlier processing. The address is kept until you withdraw; the record of consent and withdrawal is kept while claims can still be made." }];
+}
+
 export function privacySections(tenant: Tenant): LegalSection[] {
-  const sections = isPolishLegal(tenant) ? privacySectionsPl(tenant) : privacySectionsEn(tenant);
+  const base = isPolishLegal(tenant) ? privacySectionsPl(tenant) : privacySectionsEn(tenant);
+  // before the rights and complaint sections, which cover it too
+  const sections = [...base.slice(0, 2), ...newsletterSection(tenant), ...base.slice(2)];
   if (!digitalOnly(tenant)) return sections;
   // a store of files sends no address to a supplier or a courier, and nothing to China
   const polish = isPolishLegal(tenant);
