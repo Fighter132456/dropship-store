@@ -25,7 +25,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
       {products.length > 0 ? <JsonLd data={buildItemListSchema(products, siteOrigin)} /> : null}
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={`${styles.w} ${styles.lead}`}>
-          <h1>Gumy oporowe do&nbsp;ćwiczeń w&nbsp;mieszkaniu</h1>
+          <h1>Gumy oporowe do&nbsp;ćwiczeń</h1>
           <div className={styles.cta}>
             <a className={styles.btn} href="#sprzet">
               Zobacz sprzęt
@@ -47,7 +47,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
             </div>
           ) : null}
           <div className={styles.sub}>
-            <p>Prosty sprzęt do&nbsp;ćwiczeń w&nbsp;domu. Wybierasz gumę, płacisz online i&nbsp;ćwiczysz u&nbsp;siebie.</p>
+            <p>Gumy oporowe do&nbsp;przysiadów, bioder, pośladków, ramion i&nbsp;pleców. Wybierasz gumę i&nbsp;płacisz online.</p>
           </div>
         </section>
 
@@ -88,9 +88,9 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
         </section>
 
         <section className={`${styles.w} ${styles.prob}`}>
-          <h2>Chcesz ćwiczyć w&nbsp;domu, bez wielkiego sprzętu.</h2>
+          <h2>Chcesz ćwiczyć z&nbsp;oporem.</h2>
           <p>
-            Do&nbsp;ćwiczeń z&nbsp;oporem wystarczy guma. Wybierasz tę, która pasuje do&nbsp;Twoich ćwiczeń: do&nbsp;pośladków, bioder, ramion albo pleców. Resztę robisz u&nbsp;siebie.
+            Do&nbsp;ćwiczeń z&nbsp;oporem wystarczy guma. Wybierasz tę, która pasuje do&nbsp;Twoich ćwiczeń: do&nbsp;pośladków, bioder, ramion albo pleców.
           </p>
         </section>
 
@@ -104,8 +104,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
               <b>2</b>Zamów i&nbsp;zapłać online
             </li>
             <li>
-              <b>3</b>Ćwicz w&nbsp;domu
-              <p className={styles.after}>Ćwiczysz u&nbsp;siebie, w&nbsp;domu.</p>
+              <b>3</b>Ćwicz z&nbsp;gumą
             </li>
           </ol>
         </section>

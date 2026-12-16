@@ -24,8 +24,8 @@ export const store9Theme: Partial<TenantTheme> = {
     meta_home_title: "Opora: gumy oporowe do ćwiczeń",
     meta_home_description: "Gumy oporowe do przysiadów, bioder, pośladków, ramion i pleców. Cena i czas dostawy przy każdym produkcie.",
     hero: {
-      headline: "Gumy oporowe do ćwiczeń w mieszkaniu",
-      subheadline: "Prosty sprzęt do ćwiczeń w domu. Wybierasz gumę, płacisz online i ćwiczysz u siebie.",
+      headline: "Gumy oporowe do ćwiczeń",
+      subheadline: "Gumy oporowe do przysiadów, bioder, pośladków, ramion i pleców. Wybierasz gumę i płacisz online.",
     },
   },
 };
