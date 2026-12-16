@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { firstPhoto, storeEmail, storeFields } from "@/lib/email-data";
+import { getProductsForCurrentTenant } from "@/lib/products";
 import { isPolishLegal } from "@/lib/legal-content";
 import { cleanEmail, consentSentence, newsletterOpen, newsletterWebhook, SEND_LIMITS } from "@/lib/newsletter";
 import { getSiteOrigin } from "@/lib/site-url";
@@ -63,10 +65,16 @@ export async function POST(request: Request) {
     const url = newsletterWebhook(process.env.N8N_ORDER_FULFILL_WEBHOOK_URL);
     if (!url) throw new Error("newsletter webhook is not configured");
     const link = `${await getSiteOrigin(tenant)}/newsletter?t=${saved.data.token}`;
+    const links = { confirm_url: `${link}&a=confirm`, unsubscribe_url: `${link}&a=unsubscribe` };
+    let own = null;
+    if (tenant.theme_json.emails?.signup) {
+      const product = (await getProductsForCurrentTenant())[0];
+      own = storeEmail(tenant, "signup", { ...storeFields(tenant, new URL(link).origin), product: product?.title, image: firstPhoto(product?.images_json), confirmUrl: links.confirm_url, unsubscribeUrl: links.unsubscribe_url });
+    }
     const sent = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Webhook-Secret": process.env.N8N_ORDER_FULFILL_SECRET ?? "" },
-      body: JSON.stringify({ to: email, store_name: tenant.name, polish, confirm_url: `${link}&a=confirm`, unsubscribe_url: `${link}&a=unsubscribe` }),
+      body: JSON.stringify({ to: email, store_name: tenant.name, polish, ...links, ...(own ? { email: own } : {}) }),
       signal: AbortSignal.timeout(8000),
     });
     if (!sent.ok) {
