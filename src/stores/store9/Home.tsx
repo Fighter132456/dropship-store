@@ -47,7 +47,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
             </div>
           ) : null}
           <div className={styles.sub}>
-            <p>Prosty sprzęt, który czeka w&nbsp;domu na wieczorny trening. Bez dojazdu i&nbsp;bez karnetu.</p>
+            <p>Prosty sprzęt do&nbsp;ćwiczeń w&nbsp;domu. Wybierasz gumę, płacisz online i&nbsp;ćwiczysz u&nbsp;siebie.</p>
           </div>
         </section>
 
@@ -88,9 +88,9 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
         </section>
 
         <section className={`${styles.w} ${styles.prob}`}>
-          <h2>Wieczorem nie chce się już wychodzić z&nbsp;domu.</h2>
+          <h2>Chcesz ćwiczyć w&nbsp;domu, bez wielkiego sprzętu.</h2>
           <p>
-            Dojazd i&nbsp;karnet zjadają czas po&nbsp;pracy. Ćwiczenie nie powinno zależeć od&nbsp;tego, czy zdążysz na&nbsp;siłownię. Gdy sprzęt leży w&nbsp;szafce, jest pod ręką, kiedy masz chwilę.
+            Do&nbsp;ćwiczeń z&nbsp;oporem wystarczy guma. Wybierasz tę, która pasuje do&nbsp;Twoich ćwiczeń: do&nbsp;pośladków, bioder, ramion albo pleców. Resztę robisz u&nbsp;siebie.
           </p>
         </section>
 
@@ -105,7 +105,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
             </li>
             <li>
               <b>3</b>Ćwicz w&nbsp;domu
-              <p className={styles.after}>Po&nbsp;wszystkim ćwiczysz w&nbsp;domu, zamiast dojeżdżać na&nbsp;siłownię.</p>
+              <p className={styles.after}>Ćwiczysz u&nbsp;siebie, w&nbsp;domu.</p>
             </li>
           </ol>
         </section>

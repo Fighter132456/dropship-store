@@ -21,11 +21,11 @@ export const store9Theme: Partial<TenantTheme> = {
   radius: 28,
   layout: { hero: "center", cards: "plain" },
   copy: {
-    meta_home_title: "Opora: gumy oporowe do ćwiczeń w mieszkaniu",
-    meta_home_description: "Gumy oporowe i sprzęt do ćwiczeń w domu. Cena, dostawa i zwroty przy każdym produkcie.",
+    meta_home_title: "Opora: gumy oporowe do ćwiczeń",
+    meta_home_description: "Gumy oporowe do przysiadów, bioder, pośladków, ramion i pleców. Cena i czas dostawy przy każdym produkcie.",
     hero: {
       headline: "Gumy oporowe do ćwiczeń w mieszkaniu",
-      subheadline: "Prosty sprzęt, który czeka w domu na wieczorny trening. Bez dojazdu i bez karnetu.",
+      subheadline: "Prosty sprzęt do ćwiczeń w domu. Wybierasz gumę, płacisz online i ćwiczysz u siebie.",
     },
   },
 };
