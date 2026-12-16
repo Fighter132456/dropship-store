@@ -33,7 +33,7 @@
 .root .blue { background: var(--y); color: #6e200e; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
 .root [data-buy-now] + p { display: none; }
 .root .termsOnce { margin: 12px 0 0; font-size: 14px; }
-.root .termsOnce a { text-decoration: underline; }
+.root .termsOnce a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: underline; }
 .root .add { background: transparent; color: var(--p); border: 2px solid var(--p); }
 .pic { position: relative; display: block; isolation: isolate; }
 .pic::before, .pic::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 2px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3); }
@@ -118,7 +118,7 @@
 .pacts .btn { width: 100%; }
 .facts { margin-top: 16px; font-size: 15px; }
 .facts > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(243, 238, 223, 0.3); }
-.facts a { text-decoration: underline; text-underline-offset: 4px; }
+.facts a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .st { padding: 64px 16px; }
 .st h2 { font-size: 2rem; margin-bottom: 16px; }
 .st p { max-width: 64ch; margin-bottom: 14px; }

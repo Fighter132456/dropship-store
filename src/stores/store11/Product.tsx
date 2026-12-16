@@ -59,7 +59,7 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
         <section className={`${styles.st} ${styles.s1}`}>
           <div className={styles.in}>
             <h2>Twoja sytuacja</h2>
-            <p>Prowadzisz małą firmę albo pracujesz przy biurku. Chcesz zacząć używać AI w&nbsp;pracy w&nbsp;uporządkowany sposób.</p>
+            <p>Chcesz używać AI w&nbsp;pracy, ale nie masz gotowych, uporządkowanych materiałów i&nbsp;zaczynasz od&nbsp;zera. Bez nich tracisz czas na układanie planu, dziennika i&nbsp;poleceń od&nbsp;podstaw.</p>
           </div>
         </section>
 
@@ -88,7 +88,7 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
                 <b>Pobierz</b>Plik pobierasz po zakupie.
               </li>
               <li>
-                <b>Wypełnij</b>Zacznij od&nbsp;pierwszej strony.
+                <b>Wypełnij</b>Uzupełnij pola własnymi danymi.
               </li>
             </ol>
           </section>
