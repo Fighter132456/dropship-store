@@ -7,6 +7,7 @@ import { store5Theme } from "@/stores/store5/theme";
 import { store6Theme } from "@/stores/store6/theme";
 import { store7Theme } from "@/stores/store7/theme";
 import { store8Theme } from "@/stores/store8/theme";
+import { store9Theme } from "@/stores/store9/theme";
 import { store10Theme } from "@/stores/store10/theme";
 import { store11Theme } from "@/stores/store11/theme";
 
@@ -22,6 +23,7 @@ const THEMES: Record<string, ThemeFile> = {
   store6: store6Theme,
   store7: store7Theme,
   store8: store8Theme,
+  store9: store9Theme,
   store10: store10Theme,
   store11: store11Theme,
 };
