@@ -26,6 +26,10 @@ import { Store8Consent } from "@/stores/store8/Consent";
 import { Store8Footer } from "@/stores/store8/Footer";
 import { Store8Header } from "@/stores/store8/Header";
 import { fonts as Store8Fonts } from "@/stores/store8/fonts";
+import { Store9Consent } from "@/stores/store9/Consent";
+import { Store9Footer } from "@/stores/store9/Footer";
+import { Store9Header } from "@/stores/store9/Header";
+import { fonts as Store9Fonts } from "@/stores/store9/fonts";
 import { Store10Consent } from "@/stores/store10/Consent";
 import { Store10Footer } from "@/stores/store10/Footer";
 import { Store10Header } from "@/stores/store10/Header";
@@ -46,6 +50,7 @@ const CHROME: Record<string, Partial<StoreChrome>> = {
   store6: { Header: Store6Header, Footer: Store6Footer, Consent: Store6Consent, fonts: Store6Fonts },
   store7: { Header: Store7Header, Footer: Store7Footer, Consent: Store7Consent, fonts: Store7Fonts },
   store8: { Header: Store8Header, Footer: Store8Footer, Consent: Store8Consent, fonts: Store8Fonts },
+  store9: { Header: Store9Header, Footer: Store9Footer, Consent: Store9Consent, fonts: Store9Fonts },
   store10: { Header: Store10Header, Footer: Store10Footer, Consent: Store10Consent, fonts: Store10Fonts },
   store11: { Header: Store11Header, Footer: Store11Footer, Consent: Store11Consent, fonts: Store11Fonts },
 };
