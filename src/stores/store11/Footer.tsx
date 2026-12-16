@@ -1,0 +1,29 @@
+import Link from "next/link";
+import { footerLine } from "@/components/Footer";
+import { getTenantSupportEmail } from "@/lib/faq-content";
+import { footerLegalLinks } from "@/lib/legal-content";
+import type { Tenant } from "@/types/store";
+import { fontVars } from "./fonts";
+import styles from "./store11.module.css";
+
+export function Store11Footer({ tenant }: { tenant: Tenant }) {
+  const email = getTenantSupportEmail(tenant);
+  return (
+    <div className={`${fontVars} ${styles.root}`}>
+      <footer id="kontakt" className={styles.foot}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/stores/store11/logo-light.svg" alt="" width={156} height={30} />
+        <nav aria-label="Informacje" className={styles.footNav}>
+          <Link href="/#pytania">Pytania</Link>
+          <a href={`mailto:${email}`}>Kontakt: {email}</a>
+          {footerLegalLinks(tenant).map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <p className={styles.footLine}>{footerLine(tenant)}</p>
+      </footer>
+    </div>
+  );
+}
