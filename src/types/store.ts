@@ -85,6 +85,8 @@ export type TenantTheme = {
   };
   umami_website_id?: string;
   support_email?: string;
+  /** The store's own e-mails (lib/emails.ts); absent = the plain ones n8n writes. */
+  emails?: { order?: { subject: string; html: string }; signup?: { subject: string; html: string } };
   /** Pre-launch seller identification — replace placeholders before go-live. */
   legal_entity?: {
     business_name?: string;
