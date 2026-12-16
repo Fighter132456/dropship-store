@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { orderEmail } from "@/lib/email-data";
 import { triggerOrderFulfill } from "@/lib/n8n";
 import { createPaidOrderFromSession } from "@/lib/orders";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -14,7 +15,9 @@ export async function fulfilPaidSession(session: Stripe.Checkout.Session) {
   if (claim.error) throw new Error(claim.error.message);
   if (claim.data.length > 0) {
     try {
-      await triggerOrderFulfill(result.order);
+      const origin = session.success_url ? new URL(session.success_url).origin : "";
+      const email = origin ? await orderEmail(result.order, origin) : null;
+      await triggerOrderFulfill({ ...result.order, ...(email ? { email } : {}) });
     } catch (err) {
       console.error("[fulfil] n8n trigger failed:", err);
       // no answer in time is not a failure: n8n may still be working, and a second send could order the goods twice

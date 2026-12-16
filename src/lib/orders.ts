@@ -29,6 +29,8 @@ export type FulfillPayload = {
   /** Set when the order holds a file: the page that offers it, and the consent the confirmation e-mail repeats. */
   download_url?: string;
   digital_consent?: { at: string; text: string };
+  /** The confirmation in the store's own look, ready to send; absent = n8n writes the plain one. */
+  email?: { subject: string; html: string; from_name: string };
 };
 
 type ProductRow = {
