@@ -31,7 +31,7 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
           <span className={styles.pic}>
             {shot ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={shot.url} alt={shot.alt ?? product.title} loading="eager" />
+              <img src={shot.url} alt={shot.alt ?? product.title} width={420} height={594} loading="eager" fetchPriority="high" />
             ) : null}
           </span>
           <div className={styles.info}>
@@ -41,25 +41,22 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
               <BuyNowButton productId={product.id} polish className={`${styles.btn} ${styles.buy}`} digital={digital} />
               <AddToCartButton productId={product.id} polish className={`${styles.btn} ${styles.add}`} single={digital} />
             </div>
-            <dl className={styles.facts}>
-              <div>
-                <dt>Forma</dt>
-                <dd>Plik do pobrania</dd>
-              </div>
-              <div>
-                <dt>Zasady zakupu i&nbsp;odstąpienia</dt>
-                <dd>
-                  <Link href="/terms-of-service">Regulamin</Link>
-                </dd>
-              </div>
-            </dl>
+            <ul className={styles.facts}>
+              <li>Plik do pobrania po zakupie</li>
+              <li>
+                <Link href="/terms-of-service">Zasady zakupu i&nbsp;odstąpienia (regulamin)</Link>
+              </li>
+            </ul>
           </div>
         </section>
 
         <section className={`${styles.st} ${styles.s1}`}>
           <div className={styles.in}>
-            <h2>Twoja sytuacja</h2>
-            <p>Prowadzisz małą firmę albo pracujesz przy biurku. Chcesz zacząć używać AI w&nbsp;pracy w&nbsp;uporządkowany sposób.</p>
+            <h2>Bez gotowych materiałów robisz wszystko sam</h2>
+            <div className={styles.situ}>
+              <p>Chcesz używać AI w&nbsp;pracy, ale nie masz uporządkowanych materiałów i&nbsp;zaczynasz od&nbsp;zera.</p>
+              <p>Bez gotowego planu układasz wszystko sam od&nbsp;zera: plan, dziennik prób i&nbsp;polecenia. Z&nbsp;plikiem wypełniasz gotowe pola, krok po&nbsp;kroku.</p>
+            </div>
           </div>
         </section>
 
@@ -71,12 +68,6 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
                 <p key={i}>{para}</p>
               ))}
             </div>
-            {shot ? (
-              <div className={styles.crop} aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={shot.url} alt="" loading="lazy" />
-              </div>
-            ) : null}
           </section>
           <section className={`${styles.st} ${styles.s3}`}>
             <h2>Jak zacząć</h2>
@@ -88,7 +79,7 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
                 <b>Pobierz</b>Plik pobierasz po zakupie.
               </li>
               <li>
-                <b>Wypełnij</b>Zacznij od&nbsp;pierwszej strony.
+                <b>Wypełnij</b>Uzupełnij pola własnymi danymi.
               </li>
             </ol>
           </section>

@@ -4,7 +4,8 @@ import styles from "./store11.module.css";
 
 /** The shared questions: native details with a drawn plus that turns into a cross when open. */
 export async function Store11Faq({ tenant }: { tenant: Tenant }) {
-  const { intro, items } = await faqEntries(tenant);
+  const { items } = await faqEntries(tenant);
+  const intro = "Krótkie odpowiedzi o pobieraniu plików, odstąpieniu od umowy i kontakcie. Pełne informacje prawne znajdziesz w linkowanych dokumentach.";
   if (items.length === 0) return null;
   return (
     <section id="pytania" aria-labelledby="pytania-h" className={styles.faq}>
