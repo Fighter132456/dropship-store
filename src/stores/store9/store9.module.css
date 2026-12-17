@@ -188,3 +188,4 @@
   .pdpData h1 { margin-bottom: 6px; }
   .price { margin: 4px 0 10px; font-size: 32px; }
 }
+.buyRow a, .facts a { display: inline-flex; align-items: center; min-height: 44px; }
