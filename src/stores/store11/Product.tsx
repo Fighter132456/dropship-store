@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { StoreShell } from "@/components/StoreShell";
 import { isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
+import { photos } from "@/lib/media";
 import { buildProductBreadcrumbSchema, buildProductSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import type { ProductViewProps } from "@/stores/types";
@@ -18,6 +19,7 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const split = splitDescription(product.description);
   const paras = [split.lead, ...split.rest].filter(Boolean);
+  const shot = photos(product)[0];
   const digital = isDigital(product);
   const title = nb(product.title);
 
@@ -27,6 +29,10 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={styles.phero}>
           <span className={styles.pic}>
+            {shot ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={shot.url} alt={shot.alt ?? product.title} width={420} height={594} loading="eager" fetchPriority="high" />
+            ) : null}
           </span>
           <div className={styles.info}>
             <h1>{title}</h1>

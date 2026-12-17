@@ -111,7 +111,7 @@
 
 /* product */
 .phero { display: grid; gap: 22px; padding: 14px 16px 48px; background: linear-gradient(165deg, #b53a1c 0, #9c2f16 55%, #8a2912 100%); }
-.phero > .pic { width: 46vw; max-width: 320px; margin-left: 4px; }
+.phero > .pic { width: max(46vw, 190px); max-width: 320px; margin-left: 4px; }
 .info h1 { font-size: 1.5rem; }
 .pprice { display: block; margin: 12px 0 14px; font: 800 1.9rem/1 var(--t-head), sans-serif; color: #fff7e6; font-variant-numeric: tabular-nums; }
 .pacts { display: grid; gap: 10px; }
