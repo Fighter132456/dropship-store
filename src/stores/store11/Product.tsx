@@ -41,18 +41,12 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
               <BuyNowButton productId={product.id} polish className={`${styles.btn} ${styles.buy}`} digital={digital} />
               <AddToCartButton productId={product.id} polish className={`${styles.btn} ${styles.add}`} single={digital} />
             </div>
-            <dl className={styles.facts}>
-              <div>
-                <dt>Forma</dt>
-                <dd>Plik do pobrania</dd>
-              </div>
-              <div>
-                <dt>Zasady zakupu i&nbsp;odstąpienia</dt>
-                <dd>
-                  <Link href="/terms-of-service">Regulamin</Link>
-                </dd>
-              </div>
-            </dl>
+            <ul className={styles.facts}>
+              <li>Plik do pobrania po zakupie</li>
+              <li>
+                <Link href="/terms-of-service">Zasady zakupu i&nbsp;odstąpienia (regulamin)</Link>
+              </li>
+            </ul>
           </div>
         </section>
 
