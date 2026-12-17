@@ -84,7 +84,7 @@ export async function Store9Product({ tenant, product }: ProductViewProps) {
                 <b>2</b>Odbierz paczkę
               </li>
               <li>
-                <b>3</b>Ćwicz na&nbsp;podłodze w&nbsp;domu
+                <b>3</b>Ćwicz z&nbsp;gumą
               </li>
             </ol>
             <Link href="/#sprzet" className={styles.back}>

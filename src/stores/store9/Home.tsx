@@ -25,7 +25,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
       {products.length > 0 ? <JsonLd data={buildItemListSchema(products, siteOrigin)} /> : null}
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={`${styles.w} ${styles.lead}`}>
-          <h1>Gumy oporowe do&nbsp;ćwiczeń w&nbsp;mieszkaniu</h1>
+          <h1>Gumy oporowe do&nbsp;ćwiczeń</h1>
           <div className={styles.cta}>
             <a className={styles.btn} href="#sprzet">
               Zobacz sprzęt
@@ -47,7 +47,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
             </div>
           ) : null}
           <div className={styles.sub}>
-            <p>Prosty sprzęt, który czeka w&nbsp;domu na wieczorny trening. Bez dojazdu i&nbsp;bez karnetu.</p>
+            <p>Gumy oporowe do&nbsp;przysiadów, bioder, pośladków, ramion i&nbsp;pleców. Wybierasz gumę i&nbsp;płacisz online.</p>
           </div>
         </section>
 
@@ -88,9 +88,9 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
         </section>
 
         <section className={`${styles.w} ${styles.prob}`}>
-          <h2>Wieczorem nie chce się już wychodzić z&nbsp;domu.</h2>
+          <h2>Chcesz ćwiczyć z&nbsp;oporem.</h2>
           <p>
-            Dojazd i&nbsp;karnet zjadają czas po&nbsp;pracy. Ćwiczenie nie powinno zależeć od&nbsp;tego, czy zdążysz na&nbsp;siłownię. Gdy sprzęt leży w&nbsp;szafce, jest pod ręką, kiedy masz chwilę.
+            Do&nbsp;ćwiczeń z&nbsp;oporem wystarczy guma. Wybierasz tę, która pasuje do&nbsp;Twoich ćwiczeń: do&nbsp;pośladków, bioder, ramion albo pleców.
           </p>
         </section>
 
@@ -104,8 +104,7 @@ export async function Store9Home({ tenant, products }: HomeViewProps) {
               <b>2</b>Zamów i&nbsp;zapłać online
             </li>
             <li>
-              <b>3</b>Ćwicz w&nbsp;domu
-              <p className={styles.after}>Po&nbsp;wszystkim ćwiczysz w&nbsp;domu, zamiast dojeżdżać na&nbsp;siłownię.</p>
+              <b>3</b>Ćwicz z&nbsp;gumą
             </li>
           </ol>
         </section>
