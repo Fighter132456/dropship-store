@@ -59,7 +59,7 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
         <section className={`${styles.st} ${styles.s1}`}>
           <div className={styles.in}>
             <h2>Twoja sytuacja</h2>
-            <p>Chcesz używać AI w&nbsp;pracy, ale nie masz gotowych, uporządkowanych materiałów i&nbsp;zaczynasz od&nbsp;zera. Bez nich tracisz czas na układanie planu, dziennika i&nbsp;poleceń od&nbsp;podstaw.</p>
+            <p>Chcesz używać AI w&nbsp;pracy, ale nie masz gotowych, uporządkowanych materiałów i&nbsp;zaczynasz od&nbsp;zera.</p>
           </div>
         </section>
 

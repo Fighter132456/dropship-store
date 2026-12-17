@@ -61,7 +61,7 @@ export async function Store11Home({ tenant, products }: HomeViewProps) {
             <h2 className={styles.big}>Chcesz używać AI w&nbsp;pracy w&nbsp;uporządkowany sposób.</h2>
             <p className={`${styles.big} ${styles.bigY}`}>Zacznij od&nbsp;czystej kartki.</p>
           </div>
-          <p className={styles.paper}>Chcesz używać AI w&nbsp;pracy, ale nie masz gotowych, uporządkowanych materiałów i&nbsp;zaczynasz od&nbsp;zera. Tu dostajesz pliki, które wypełniasz sam: arkusze planu wdrożenia AI w&nbsp;małej firmie, 60 kart dziennika testowania promptów i&nbsp;szkielety poleceń do&nbsp;pracy biurowej.<br /><br />Bez nich tracisz czas na układanie planu, dziennika i&nbsp;poleceń od&nbsp;podstaw.<br />Z&nbsp;AI da się pracować w&nbsp;porządku, krok po&nbsp;kroku.</p>
+          <p className={styles.paper}>Chcesz używać AI w&nbsp;pracy, ale nie masz gotowych, uporządkowanych materiałów i&nbsp;zaczynasz od&nbsp;zera. Tu dostajesz pliki, które wypełniasz sam: arkusze planu wdrożenia AI w&nbsp;małej firmie, 60 kart dziennika testowania promptów i&nbsp;szkielety poleceń do&nbsp;pracy biurowej.<br /><br />Z&nbsp;AI da się pracować w&nbsp;porządku, krok po&nbsp;kroku.</p>
         </section>
 
         <section id="pliki" className={styles.shelf}>
