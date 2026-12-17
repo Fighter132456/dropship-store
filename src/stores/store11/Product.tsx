@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { StoreShell } from "@/components/StoreShell";
 import { isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
-import { photos } from "@/lib/media";
 import { buildProductBreadcrumbSchema, buildProductSchema } from "@/lib/schema";
 import { getSiteOrigin } from "@/lib/site-url";
 import type { ProductViewProps } from "@/stores/types";
@@ -19,7 +18,6 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const split = splitDescription(product.description);
   const paras = [split.lead, ...split.rest].filter(Boolean);
-  const shot = photos(product)[0];
   const digital = isDigital(product);
   const title = nb(product.title);
 
@@ -29,10 +27,6 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <section className={styles.phero}>
           <span className={styles.pic}>
-            {shot ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={shot.url} alt={shot.alt ?? product.title} loading="eager" />
-            ) : null}
           </span>
           <div className={styles.info}>
             <h1>{title}</h1>
@@ -65,12 +59,6 @@ export async function Store11Product({ tenant, product }: ProductViewProps) {
                 <p key={i}>{para}</p>
               ))}
             </div>
-            {shot ? (
-              <div className={styles.crop} aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={shot.url} alt="" loading="lazy" />
-              </div>
-            ) : null}
           </section>
           <section className={`${styles.st} ${styles.s3}`}>
             <h2>Jak zacząć</h2>

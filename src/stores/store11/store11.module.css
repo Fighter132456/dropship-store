@@ -130,8 +130,6 @@
 .s3 li { border-top: 3px solid var(--y); padding-top: 14px; }
 .s3 b { display: block; font: 800 1.5rem var(--t-head), sans-serif; color: var(--y); }
 .copy { display: grid; }
-.crop { margin-top: 26px; box-sizing: border-box; padding: 18px; background: var(--y); border-radius: 4px; }
-.crop img { display: block; width: 100%; height: clamp(220px, 40vw, 360px); object-fit: cover; object-position: top center; background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
 .endActs { display: grid; gap: 12px; width: 100%; max-width: 520px; }
 .endActs .btn { width: 100%; }
 .endActs .pprice { margin: 0; }
