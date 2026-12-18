@@ -34,11 +34,28 @@ test("a link that is not https never gets into the e-mail", async () => {
   assert.match(renderEmail("order", order, { ...data, image: "javascript:alert(1)" })!.html, /<img src="">/);
 });
 
-test("no template, or one that lacks what must be said, means the plain e-mail", async () => {
+test("a Polish store without a usable template gets the default one, with the withdrawal link and no empty fields", async () => {
   const { renderEmail } = await load();
-  assert.equal(renderEmail("order", undefined, data), null);
-  assert.equal(renderEmail("order", { subject: "x", html: "{{items}}{{total}}" }, data), null);
+  for (const template of [undefined, { subject: "x", html: "{{items}}{{total}}" }]) {
+    const mail = renderEmail("order", template, { ...data, orderNo: "abc" })!;
+    assert.equal(mail.subject, 'Potwierdzenie zamówienia abc w sklepie Sklep "X"');
+    assert.match(mail.html, /refund-policy[\s\S]*a@b\.pl/);
+    assert.doesNotMatch(mail.html, /\{\{|<script/);
+  }
+  // the store's delivery text is a whole sentence: nothing is put in front of it
+  assert.match(renderEmail("order", undefined, { ...data, delivery: "Dostawa w cenie produktu." })!.html, /<p>Dostawa w cenie produktu\.<\/p>/);
+  const files = renderEmail("order", order, { ...data, shipping: undefined, downloadUrl: "https://s.example/d" })!;
+  assert.match(files.html, /Pobierz pliki/);
+  assert.doesNotMatch(files.html, /Adres dostawy/);
+  assert.match(renderEmail("signup", undefined, { ...data, confirmUrl: "https://s.example/c", unsubscribeUrl: "https://s.example/u" })!.html, /s\.example\/c[\s\S]*s\.example\/u/);
+});
+
+test("in another language no template, or a lacking one, means the plain e-mail", async () => {
+  const { renderEmail } = await load();
+  const data_en = { ...data, polish: false };
+  assert.equal(renderEmail("order", undefined, data_en), null);
+  assert.equal(renderEmail("order", { subject: "x", html: "{{items}}{{total}}" }, data_en), null);
   // a store that sells files needs the download and the consent in its template
-  assert.equal(renderEmail("order", order, { ...data, downloadUrl: "https://s.example/d" }), null);
-  assert.equal(renderEmail("signup", { subject: "x", html: "{{confirm_url}}{{seller}}" }, data), null);
+  assert.equal(renderEmail("order", order, { ...data_en, downloadUrl: "https://s.example/d" }), null);
+  assert.equal(renderEmail("signup", { subject: "x", html: "{{confirm_url}}{{seller}}" }, data_en), null);
 });
