@@ -32,7 +32,6 @@ export async function orderEmail(order: FulfillPayload, origin: string): Promise
     const { data } = await admin.from("tenants").select("id, slug, domain, name, theme_json, status").eq("id", order.tenant_id).maybeSingle();
     if (!data) return null;
     const tenant = { ...data, theme_json: applyTenantTheme(data.slug, data.theme_json) } as Tenant;
-    if (!tenant.theme_json.emails?.order) return null;
     const first = order.items[0];
     const photo = first ? await admin.from("products").select("images_json").eq("id", first.product_id).maybeSingle() : null;
     const goods = order.items.some((i) => !i.digital);

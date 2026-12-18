@@ -70,11 +70,45 @@ function values(data: EmailData): Record<string, string> {
   };
 }
 
-/** The filled e-mail, or null when the store has none that can be sent: the caller keeps the plain one. */
+/** A Polish store without its own template still says who sells and how to withdraw; the same fields as a store's own one. */
+function defaultTemplate(kind: EmailKind, data: EmailData): EmailTemplate {
+  const page = (parts: string[]) => `<div style="max-width:560px;margin:0 auto;padding:24px;font-family:Arial,sans-serif;line-height:1.5;color:#1a1a1a;background:#ffffff">${parts.join("")}</div>`;
+  const p = (text: string) => `<p>${text}</p>`;
+  const seller = p("Sprzedawca: {{seller}}");
+  if (kind === "signup")
+    return {
+      subject: "Potwierdź zapis w sklepie {{store}}",
+      html: page([
+        "<h1>Potwierdź swój zapis</h1>",
+        p("Ten adres wpisano w formularzu zapisu na wiadomości od sklepu {{store}}."),
+        p('<a href="{{confirm_url}}">Potwierdzam zapis</a>'),
+        p('Jeśli to pomyłka, zignoruj tę wiadomość. <a href="{{unsubscribe_url}}">Wypisz ten adres</a>.'),
+        seller,
+      ]),
+    };
+  return {
+    subject: "Potwierdzenie zamówienia {{order_no}} w sklepie {{store}}",
+    html: page([
+      "<h1>Dziękujemy za zamówienie</h1>",
+      p("Numer zamówienia: {{order_no}}"),
+      "{{items}}",
+      p("<strong>Razem: {{total}}</strong>"),
+      data.shipping ? p("Adres dostawy: {{address}}") : "",
+      data.shipping && data.delivery ? p("Dostawa: {{delivery}}") : "",
+      data.downloadUrl ? p("{{download}}") + p("{{consent}}") : "",
+      p('<a href="{{withdrawal_url}}">Zasady zwrotów i odstąpienia od umowy</a>'),
+      p("Pytania: {{contact}}"),
+      seller,
+    ]),
+  };
+}
+
+/** The filled e-mail: the store's own, else the default Polish one; null = neither, the caller keeps the plain one. */
 export function renderEmail(kind: EmailKind, template: unknown, data: EmailData): StoreEmail | null {
-  const t = template as Partial<EmailTemplate> | undefined;
-  if (typeof t?.html !== "string" || typeof t.subject !== "string" || !t.subject.trim()) return null;
-  if (missingFields(kind, t.html, !!data.downloadUrl).length) return null;
+  const own = template as Partial<EmailTemplate> | undefined;
+  const usable = typeof own?.html === "string" && typeof own.subject === "string" && !!own.subject.trim() && !missingFields(kind, own.html, !!data.downloadUrl).length;
+  if (!usable && !data.polish) return null;
+  const t = usable ? (own as EmailTemplate) : defaultTemplate(kind, data);
   const filled = values(data);
   const plain: Record<string, string> = { store: data.storeName, product: data.product ?? "", total: filled.total, order_no: data.orderNo ?? "" };
   return {
