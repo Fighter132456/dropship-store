@@ -42,6 +42,8 @@ test("a Polish store without a usable template gets the default one, with the wi
     assert.match(mail.html, /refund-policy[\s\S]*a@b\.pl/);
     assert.doesNotMatch(mail.html, /\{\{|<script/);
   }
+  // the store's delivery text is a whole sentence: nothing is put in front of it
+  assert.match(renderEmail("order", undefined, { ...data, delivery: "Dostawa w cenie produktu." })!.html, /<p>Dostawa w cenie produktu\.<\/p>/);
   const files = renderEmail("order", order, { ...data, shipping: undefined, downloadUrl: "https://s.example/d" })!;
   assert.match(files.html, /Pobierz pliki/);
   assert.doesNotMatch(files.html, /Adres dostawy/);

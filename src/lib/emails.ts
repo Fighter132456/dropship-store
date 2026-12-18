@@ -94,7 +94,7 @@ function defaultTemplate(kind: EmailKind, data: EmailData): EmailTemplate {
       "{{items}}",
       p("<strong>Razem: {{total}}</strong>"),
       data.shipping ? p("Adres dostawy: {{address}}") : "",
-      data.shipping && data.delivery ? p("Dostawa: {{delivery}}") : "",
+      data.shipping && data.delivery ? p("{{delivery}}") : "",
       data.downloadUrl ? p("{{download}}") + p("{{consent}}") : "",
       p('<a href="{{withdrawal_url}}">Zasady zwrotów i odstąpienia od umowy</a>'),
       p("Pytania: {{contact}}"),
