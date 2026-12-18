@@ -74,7 +74,10 @@ function values(data: EmailData): Record<string, string> {
 function defaultTemplate(kind: EmailKind, data: EmailData): EmailTemplate {
   const page = (parts: string[]) => `<div style="max-width:560px;margin:0 auto;padding:24px;font-family:Arial,sans-serif;line-height:1.5;color:#1a1a1a;background:#ffffff">${parts.join("")}</div>`;
   const p = (text: string) => `<p>${text}</p>`;
-  const seller = p("Sprzedawca: {{seller}}");
+  // no label with nothing behind it: the seller's data may not be typed in yet
+  const seller = data.seller?.business_name && data.seller.address ? p("Sprzedawca: {{seller}}") : "";
+  // a store states delivery as a whole sentence or as bare days
+  const delivery = /^dostawa/i.test(data.delivery ?? "") ? "{{delivery}}" : "Dostawa: {{delivery}}";
   if (kind === "signup")
     return {
       subject: "Potwierdź zapis w sklepie {{store}}",
@@ -94,7 +97,7 @@ function defaultTemplate(kind: EmailKind, data: EmailData): EmailTemplate {
       "{{items}}",
       p("<strong>Razem: {{total}}</strong>"),
       data.shipping ? p("Adres dostawy: {{address}}") : "",
-      data.shipping && data.delivery ? p("{{delivery}}") : "",
+      data.shipping && data.delivery ? p(delivery) : "",
       data.downloadUrl ? p("{{download}}") + p("{{consent}}") : "",
       p('<a href="{{withdrawal_url}}">Zasady zwrotów i odstąpienia od umowy</a>'),
       p("Pytania: {{contact}}"),
