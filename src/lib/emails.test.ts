@@ -44,6 +44,8 @@ test("a Polish store without a usable template gets the default one, with the wi
   }
   // the store's delivery text is a whole sentence: nothing is put in front of it
   assert.match(renderEmail("order", undefined, { ...data, delivery: "Dostawa w cenie produktu." })!.html, /<p>Dostawa w cenie produktu\.<\/p>/);
+  assert.doesNotMatch(renderEmail("order", undefined, data)!.html, /Sprzedawca/);
+  assert.match(renderEmail("order", undefined, { ...data, delivery: "4-15 dni", seller: { business_name: "Firma", address: "Adres 1" } })!.html, /<p>Dostawa: 4-15 dni<\/p>[\s\S]*Sprzedawca: Firma, Adres 1/);
   const files = renderEmail("order", order, { ...data, shipping: undefined, downloadUrl: "https://s.example/d" })!;
   assert.match(files.html, /Pobierz pliki/);
   assert.doesNotMatch(files.html, /Adres dostawy/);
