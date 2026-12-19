@@ -103,15 +103,16 @@
 /* product */
 .top { padding: 8px 14px 56px; background: linear-gradient(180deg, var(--nv) 0, var(--nv) 45%, var(--la) 100%); }
 .top .stage::before { display: none; }
-.top .plate { display: block; height: auto; overflow: hidden; padding: 12px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 6px var(--la), 0 24px 48px -24px rgba(10, 8, 40, 0.7); }
-.slide { aspect-ratio: 1 / 1; width: 100%; max-height: 40vh; height: auto; background: #fff; border-radius: 12px; }
+.top .plate { display: block; height: auto; overflow: hidden; padding: 8px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 6px var(--la), 0 24px 48px -24px rgba(10, 8, 40, 0.7); }
+.slide { aspect-ratio: 1 / 1; width: 100%; max-height: max(220px, 30vh); height: auto; background: #fff; border-radius: 12px; }
 .plate .slide img { object-fit: contain; object-position: center; mix-blend-mode: normal; padding: 0; background: #fff; }
-.top { padding-top: 24px; }
-.top .band { gap: 28px; }
-.top .panel { padding: 14px 18px; gap: 6px; }
+.top { padding-top: 12px; }
+.top .band { gap: 20px; }
+.top .panel { padding: 12px 18px; gap: 4px; }
+.top .panel h1 { line-height: 1.05; }
 .top .panel .pr { font-size: 26px; margin: 0; }
 .top .buyCol { gap: 6px; }
-.plate ul { padding: 4px 10px 10px; }
+.plate ul { padding: 2px 8px 6px; }
 .top .panel h1 { font-size: clamp(20px, 2.6vw, 40px); }
 .buyCol { display: grid; gap: 10px; justify-items: start; }
 .buyCol > div { width: 100%; }
@@ -155,8 +156,9 @@
   .panel { padding: 40px; align-content: center; gap: 14px; }
   .root .pr { font-size: 44px; }
   .t1 { font-size: clamp(24px, 2.2vw, 36px); }
-  .hero h1 { margin: 4px auto 40px; max-width: none; font-size: clamp(26px, 3.4vw, 52px); }
-  .hero .plate { height: clamp(300px, 46vh, 520px); }
+  .hero h1 { margin: 8px auto 64px; max-width: none; font-size: clamp(26px, 3.4vw, 52px); }
+  .hero .plate { height: clamp(300px, 46vh, 520px); background: var(--lt); }
+  .hero .stage::before { top: 8px; }
   .hero .panel { align-content: start; padding: 32px 40px; }
   .top .panel { padding: 40px; gap: 14px; align-content: center; }
   .top .panel .pr { font-size: 44px; margin: 2px 0 8px; }
@@ -175,7 +177,7 @@
   .faq { grid-template-columns: 1fr 1.6fr; column-gap: 56px; align-items: start; padding: 88px 56px; }
   .faq > div { grid-column: 2; grid-row: 1 / span 2; }
   .foot { padding: 36px 56px 44px; }
-  .top { padding: 16px 40px 80px; }
+  .top { padding: 24px 40px 80px; }
   .slide { aspect-ratio: auto; max-height: none; height: clamp(380px, 56vh, 600px); }
   .top .band { gap: 24px; }
   .story { padding: 80px 0 40px; }
