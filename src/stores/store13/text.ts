@@ -24,8 +24,12 @@ export function splitDescription(description: string | null | undefined): { lead
   return { lead: cut, rest: [...(tail ? [tail] : []), ...blocks.slice(1)] };
 }
 
-/** First sentence of a description, clipped; empty when there is none. */
+/** First sentence of a description, clipped at a word; empty when there is none. Never ends in "..", "…" or a dangling one-letter word. */
 export function firstSentence(description: string | null | undefined, max = 160): string {
-  const lead = splitDescription(description).lead;
-  return lead.length > max ? `${lead.slice(0, max - 1).trimEnd()}…` : lead;
+  let lead = splitDescription(description).lead.replace(/\s*(\.{2,}|…)+\s*$/u, "").trim();
+  if (lead.length > max) {
+    lead = lead.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s,;:–-]+$/, "");
+  }
+  lead = lead.replace(/(\s+\p{L}{1,2})+$/u, (m) => (/^\s+(i|w|z|a|o|u|na|do|za|po|od|oraz|lub)$/iu.test(m.trim() ? m : "") ? "" : m)).replace(/[\s,;:–-]+$/, "");
+  return lead && !/[.!?]$/.test(lead) ? `${lead}.` : lead;
 }
