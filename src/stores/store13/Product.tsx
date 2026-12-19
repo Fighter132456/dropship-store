@@ -51,16 +51,23 @@ export async function Store13Product({ tenant, product }: ProductViewProps) {
         </section>
 
         <article className={styles.story}>
-          {[paras.slice(0, 1), paras.slice(1, 2), paras.slice(2)].map((group, i) =>
-            group.length > 0 ? (
+          {paras.length >= 3 ? (
+            [paras.slice(0, 1), paras.slice(1, 2), paras.slice(2)].map((group, i) => (
               <section key={i} className={i === 2 ? styles.gets : undefined}>
                 <h2>{HEADS[i]}</h2>
                 {group.map((para, j) => (
                   <p key={j}>{para}</p>
                 ))}
               </section>
-            ) : null,
-          )}
+            ))
+          ) : paras.length > 0 ? (
+            <section className={styles.gets}>
+              <h2>Opis</h2>
+              {paras.map((para, j) => (
+                <p key={j}>{para}</p>
+              ))}
+            </section>
+          ) : null}
           {facts.safety.length > 0 ? (
             <dl className={styles.safety}>
               {facts.safety.map((row) => (

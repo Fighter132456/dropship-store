@@ -26,10 +26,13 @@ export function splitDescription(description: string | null | undefined): { lead
 
 /** First sentence of a description, clipped at a word; empty when there is none. Never ends in "..", "…" or a dangling one-letter word. */
 export function firstSentence(description: string | null | undefined, max = 160): string {
-  let lead = splitDescription(description).lead.replace(/\s*(\.{2,}|…)+\s*$/u, "").trim();
-  if (lead.length > max) {
-    lead = lead.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s,;:–-]+$/, "");
+  let lead = splitDescription(description).lead.replace(/\.{2,}|…/g, " ").replace(/\s+/g, " ").trim();
+  if (lead.length > max) lead = lead.slice(0, max).replace(/\s+\S*$/, "");
+  // drop trailing punctuation and dangling one- or two-letter words ("i", "w", "do")
+  for (;;) {
+    const next = lead.replace(/[\s,;:–-]+$/, "").replace(/\s+\p{L}{1,2}$/u, "");
+    if (next === lead) break;
+    lead = next;
   }
-  lead = lead.replace(/(\s+\p{L}{1,2})+$/u, (m) => (/^\s+(i|w|z|a|o|u|na|do|za|po|od|oraz|lub)$/iu.test(m.trim() ? m : "") ? "" : m)).replace(/[\s,;:–-]+$/, "");
   return lead && !/[.!?]$/.test(lead) ? `${lead}.` : lead;
 }
