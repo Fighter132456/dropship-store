@@ -33,6 +33,11 @@ export function shippingText(shipping: TenantTheme["shipping"]): string | null {
   return clean || null;
 }
 
+/** A line the pages close with their own full stop: the data's trailing one would print two ("roboczych.."). */
+export function bareLine(line: string): string {
+  return line.replace(/[\s.,;]+$/, "");
+}
+
 /** The return window the tenant's data states, null when it states none: a page shows no number the store did not set
  *  (the legal pages state the 14-day EU withdrawal right on their own). */
 export function statedReturnDays(days: TenantTheme["returns_days"]): number | null {
