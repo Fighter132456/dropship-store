@@ -112,6 +112,10 @@
 .top .buyCol { gap: 6px; }
 .plate ul { padding: 2px 8px 6px; }
 .top .panel h1 { font-size: clamp(18px, 2.6vw, 40px); }
+.buyRow { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 12px; }
+.buyRow .pr { padding-top: 12px; }
+.top .band { gap: 10px; }
+.top .panel { gap: 6px; padding: 12px 18px 10px; }
 .buyCol { display: grid; gap: 10px; justify-items: start; }
 .buyCol > div { width: 100%; }
 .buyCol .btn { width: 100%; }
@@ -162,6 +166,8 @@
   .hero .plate > img { width: auto; height: clamp(300px, 46vh, 520px); max-width: 100%; }
   .top .panel { padding: 40px; gap: 14px; align-content: center; }
   .top .panel .pr { font-size: 44px; margin: 2px 0 8px; }
+  .buyRow { display: block; }
+  .buyRow .pr { padding-top: 0; }
   .top .buyCol { gap: 10px; }
   .ed { padding: 96px 56px; }
   .grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
@@ -180,6 +186,7 @@
   .top { padding: 24px 40px 80px; }
   .slide { aspect-ratio: auto; max-height: none; height: clamp(380px, 56vh, 600px); }
   .top .band { gap: 24px; }
+  .top .panel { padding: 40px; gap: 14px; }
   .story { padding: 80px 0 40px; }
   .buyCol { grid-template-columns: 1fr 1fr; align-items: start; }
   .buyCol > div:first-child { grid-column: 1; }

@@ -38,10 +38,12 @@ export async function Store13Product({ tenant, product }: ProductViewProps) {
             </div>
             <div className={styles.panel}>
               <h1>{nb(product.title)}</h1>
+              <div className={styles.buyRow}>
               <p className={styles.pr}>{formatPrice(product.price_cents)}</p>
               <div className={styles.buyCol}>
                 <BuyNowButton productId={product.id} polish className={`${styles.btn} ${styles.lime}`} digital={digital} delivery={`${facts.delivery}.`} />
                 <AddToCartButton productId={product.id} polish className={`${styles.btn} ${styles.line}`} single={digital} />
+              </div>
               </div>
               <ul className={styles.facts}>
                 <li>{upper(facts.returns)}</li>
