@@ -106,7 +106,7 @@
 .plate .slide img { object-fit: contain; object-position: center; mix-blend-mode: normal; padding: 0; background: #fff; }
 .top { padding-top: 6px; }
 .top .band { gap: 18px; }
-.top .panel { padding: 8px 18px 12px; gap: 8px; }
+.top .panel { padding: 14px 18px 12px; gap: 8px; }
 .top .panel h1 { line-height: 1.05; }
 .top .panel .pr { font-size: 26px; margin: 0; line-height: 1.1; }
 .top .buyCol { gap: 6px; }
