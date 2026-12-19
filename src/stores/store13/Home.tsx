@@ -103,21 +103,21 @@ export async function Store13Home({ tenant, products }: HomeViewProps) {
               <li>
                 <span className={styles.num} aria-hidden="true">1</span>
                 <span>
-                  <b>Wybierz rzecz.</b>
+                  <b>Wybierz rzecz</b>
                   do butów albo do ubrań
                 </span>
               </li>
               <li>
                 <span className={styles.num} aria-hidden="true">2</span>
                 <span>
-                  <b>Zapłać online.</b>
-                  przez Stripe
+                  <b>Zapłać online</b>
+                  przez Stripe Checkout
                 </span>
               </li>
               <li>
                 <span className={styles.num} aria-hidden="true">3</span>
                 <span>
-                  <b>Odbierz paczkę.</b>
+                  <b>Odbierz paczkę</b>
                   i&nbsp;zadbaj o&nbsp;to, co masz
                 </span>
               </li>
