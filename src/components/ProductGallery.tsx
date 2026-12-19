@@ -47,7 +47,7 @@ export function ProductGallery({
   if (items.length === 0) return <div className={slideClassName} />;
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3 max-md:mb-3">
       <div
         ref={strip}
         onScroll={onScroll}
