@@ -102,12 +102,12 @@
 
 /* product */
 .top { padding: 8px 14px 56px; background: linear-gradient(180deg, var(--nv) 0, var(--nv) 45%, var(--la) 100%); }
-.top .stage::before { top: -4px; }
-.top .plate { display: block; height: auto; }
-.slide { aspect-ratio: auto; width: 100%; height: clamp(240px, 34vh, 420px); background: #fff; }
-.plate .slide img { object-fit: contain; object-position: center; mix-blend-mode: multiply; padding: 3%; }
-.top { padding-top: 4px; }
-.top .band { gap: 10px; }
+.top .stage::before { display: none; }
+.top .plate { display: block; height: auto; overflow: hidden; padding: 12px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 6px var(--la), 0 24px 48px -24px rgba(10, 8, 40, 0.7); }
+.slide { aspect-ratio: 1 / 1; width: 100%; max-height: 40vh; height: auto; background: #fff; border-radius: 12px; }
+.plate .slide img { object-fit: contain; object-position: center; mix-blend-mode: normal; padding: 0; background: #fff; }
+.top { padding-top: 24px; }
+.top .band { gap: 28px; }
 .top .panel { padding: 14px 18px; gap: 6px; }
 .top .panel .pr { font-size: 26px; margin: 0; }
 .top .buyCol { gap: 6px; }
@@ -176,7 +176,8 @@
   .faq > div { grid-column: 2; grid-row: 1 / span 2; }
   .foot { padding: 36px 56px 44px; }
   .top { padding: 16px 40px 80px; }
-  .slide { height: clamp(380px, 56vh, 600px); }
+  .slide { aspect-ratio: auto; max-height: none; height: clamp(380px, 56vh, 600px); }
+  .top .band { gap: 24px; }
   .story { padding: 80px 0 40px; }
   .buyCol { grid-template-columns: 1fr 1fr; align-items: start; }
   .buyCol > div:first-child { grid-column: 1; }
