@@ -102,16 +102,16 @@
 /* product */
 .top { padding: 8px 14px 56px; background: linear-gradient(180deg, var(--nv) 0, var(--nv) 45%, var(--la) 100%); }
 .top .plate { display: block; height: auto; overflow: hidden; padding: 4px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 6px var(--la), 0 24px 48px -24px rgba(10, 8, 40, 0.7); }
-.slide { aspect-ratio: 1 / 1; width: 100%; max-height: max(220px, 27vh); height: auto; background: #fff; border-radius: 12px; }
+.slide { aspect-ratio: 1 / 1; width: 100%; max-height: 220px; height: auto; background: #fff; border-radius: 12px; }
 .plate .slide img { object-fit: contain; object-position: center; mix-blend-mode: normal; padding: 0; background: #fff; }
 .top { padding-top: 6px; }
-.top .band { gap: 12px; }
+.top .band { gap: 18px; }
 .top .panel { padding: 8px 18px 12px; gap: 8px; }
 .top .panel h1 { line-height: 1.05; }
 .top .panel .pr { font-size: 26px; margin: 0; line-height: 1.1; }
 .top .buyCol { gap: 6px; }
 .plate ul { padding: 2px 8px 6px; }
-.top .panel h1 { font-size: clamp(20px, 2.6vw, 40px); }
+.top .panel h1 { font-size: clamp(18px, 2.6vw, 40px); }
 .buyCol { display: grid; gap: 10px; justify-items: start; }
 .buyCol > div { width: 100%; }
 .buyCol .btn { width: 100%; }
@@ -157,6 +157,9 @@
   .hero h1 { margin: 8px auto 64px; max-width: none; font-size: clamp(26px, 3.4vw, 52px); }
   .hero .plate { height: clamp(300px, 46vh, 520px); }
   .hero .panel { align-content: start; padding: 32px 40px; }
+  .hero .band { grid-template-columns: auto minmax(360px, 520px); justify-content: center; }
+  .hero .plate { height: auto; padding: 8px; }
+  .hero .plate > img { width: auto; height: clamp(300px, 46vh, 520px); max-width: 100%; }
   .top .panel { padding: 40px; gap: 14px; align-content: center; }
   .top .panel .pr { font-size: 44px; margin: 2px 0 8px; }
   .top .buyCol { gap: 10px; }
