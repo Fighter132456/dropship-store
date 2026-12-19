@@ -41,7 +41,6 @@
 .hero h1 { color: var(--la); text-align: center; font-size: clamp(26px, 4.4vw, 64px); margin: 8px auto 28px; max-width: 20ch; }
 .band { display: grid; gap: 16px; max-width: 1320px; margin: 0 auto; }
 .stage { position: relative; }
-.stage::before { content: ""; position: absolute; z-index: 0; left: -10px; top: -4px; width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--li); }
 .plate { position: relative; z-index: 1; isolation: isolate; display: grid; place-items: center; overflow: hidden; height: clamp(220px, 30vh, 560px); background: #fff; border-radius: 28px; box-shadow: 0 0 0 6px var(--la), 0 30px 60px -24px rgba(10, 8, 40, 0.7); }
 .plate > img { display: block; width: 92%; height: 92%; object-fit: contain; mix-blend-mode: multiply; }
 .tag { position: absolute; top: 14px; right: 14px; padding: 7px 16px; border-radius: 999px; background: var(--li); color: var(--nv); font-weight: 800; font-size: 15px; transform: rotate(4deg); box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.4); }
@@ -102,15 +101,14 @@
 
 /* product */
 .top { padding: 8px 14px 56px; background: linear-gradient(180deg, var(--nv) 0, var(--nv) 45%, var(--la) 100%); }
-.top .stage::before { display: none; }
-.top .plate { display: block; height: auto; overflow: hidden; padding: 8px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 6px var(--la), 0 24px 48px -24px rgba(10, 8, 40, 0.7); }
-.slide { aspect-ratio: 1 / 1; width: 100%; max-height: max(220px, 30vh); height: auto; background: #fff; border-radius: 12px; }
+.top .plate { display: block; height: auto; overflow: hidden; padding: 4px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 6px var(--la), 0 24px 48px -24px rgba(10, 8, 40, 0.7); }
+.slide { aspect-ratio: 1 / 1; width: 100%; max-height: max(220px, 27vh); height: auto; background: #fff; border-radius: 12px; }
 .plate .slide img { object-fit: contain; object-position: center; mix-blend-mode: normal; padding: 0; background: #fff; }
-.top { padding-top: 12px; }
-.top .band { gap: 20px; }
-.top .panel { padding: 12px 18px; gap: 4px; }
+.top { padding-top: 6px; }
+.top .band { gap: 12px; }
+.top .panel { padding: 8px 18px 12px; gap: 8px; }
 .top .panel h1 { line-height: 1.05; }
-.top .panel .pr { font-size: 26px; margin: 0; }
+.top .panel .pr { font-size: 26px; margin: 0; line-height: 1.1; }
 .top .buyCol { gap: 6px; }
 .plate ul { padding: 2px 8px 6px; }
 .top .panel h1 { font-size: clamp(20px, 2.6vw, 40px); }
@@ -157,8 +155,7 @@
   .root .pr { font-size: 44px; }
   .t1 { font-size: clamp(24px, 2.2vw, 36px); }
   .hero h1 { margin: 8px auto 64px; max-width: none; font-size: clamp(26px, 3.4vw, 52px); }
-  .hero .plate { height: clamp(300px, 46vh, 520px); background: var(--lt); }
-  .hero .stage::before { top: 8px; }
+  .hero .plate { height: clamp(300px, 46vh, 520px); }
   .hero .panel { align-content: start; padding: 32px 40px; }
   .top .panel { padding: 40px; gap: 14px; align-content: center; }
   .top .panel .pr { font-size: 44px; margin: 2px 0 8px; }
