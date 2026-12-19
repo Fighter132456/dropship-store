@@ -11,7 +11,15 @@ export function splitDescription(description: string | null | undefined): { lead
     .filter(Boolean);
   if (blocks.length === 0) return { lead: "", rest: [] };
   const first = blocks[0]!;
-  const cut = first.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? first;
+  let cut = first;
+  const re = /[.!?](?=\s|$)/g;
+  for (let m = re.exec(first); m; m = re.exec(first)) {
+    const head = first.slice(0, m.index + 1);
+    if (head.length >= 30 && !/(^|\s)\p{L}\.$/u.test(head)) {
+      cut = head;
+      break;
+    }
+  }
   const tail = first.slice(cut.length).trim();
   return { lead: cut, rest: [...(tail ? [tail] : []), ...blocks.slice(1)] };
 }

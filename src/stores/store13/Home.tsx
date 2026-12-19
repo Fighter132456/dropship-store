@@ -81,7 +81,7 @@ export async function Store13Home({ tenant, products }: HomeViewProps) {
                       <p className={styles.about}>{firstSentence(product.description)}</p>
                       <p className={styles.itPr}>{formatPrice(product.price_cents)}</p>
                       <div className={styles.buy}>
-                        <BuyNowButton productId={product.id} polish className={`${styles.btn} ${styles.vio}`} digital={isDigital(product)} />
+                        <BuyNowButton productId={product.id} polish className={`${styles.btn} ${styles.lime}`} digital={isDigital(product)} />
                         <Link href={`/products/${product.id}`} className={`${styles.btn} ${styles.outline}`}>
                           Zobacz opis
                         </Link>
@@ -101,21 +101,24 @@ export async function Store13Home({ tenant, products }: HomeViewProps) {
             <p className={styles.stake}>Bez własnych przyborów sam szukasz, czym to wyczyścić i&nbsp;odświeżyć.</p>
             <ol className={styles.steps}>
               <li>
-                <i aria-hidden="true">1</i>
+                <span className={styles.num} aria-hidden="true">1</span>
                 <span>
-                  <b>Wybierz rzecz</b>do butów albo do ubrań
+                  <b>Wybierz rzecz.</b>
+                  do butów albo do ubrań
                 </span>
               </li>
               <li>
-                <i aria-hidden="true">2</i>
+                <span className={styles.num} aria-hidden="true">2</span>
                 <span>
-                  <b>Zapłać online</b>przez Stripe
+                  <b>Zapłać online.</b>
+                  przez Stripe
                 </span>
               </li>
               <li>
-                <i aria-hidden="true">3</i>
+                <span className={styles.num} aria-hidden="true">3</span>
                 <span>
-                  <b>Odbierz paczkę</b>i&nbsp;zadbaj o&nbsp;to, co masz
+                  <b>Odbierz paczkę.</b>
+                  i&nbsp;zadbaj o&nbsp;to, co masz
                 </span>
               </li>
             </ol>
