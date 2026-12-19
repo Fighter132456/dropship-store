@@ -5,6 +5,7 @@ type Facts = {
   deliveryRange: (shipping: unknown) => string | null;
   statedReturnDays: (days: unknown) => number | null;
   shippingText: (shipping: unknown) => string | null;
+  bareLine: (line: string) => string;
 };
 
 async function load(): Promise<Facts> {
@@ -55,4 +56,11 @@ test("the shipping text loses the supplier-card leftovers an older automaton wro
   assert.equal(shippingText({ display_pl: "(dane dostawcy)" }), null);
   assert.equal(shippingText({ display_pl: 7 }), null);
   assert.equal(shippingText(undefined), null);
+});
+
+test("a line a page closes with a full stop keeps none of its own", async () => {
+  const { bareLine } = await load();
+  assert.equal(bareLine("Dostawa w cenie produktu, 4–10 dni."), "Dostawa w cenie produktu, 4–10 dni");
+  assert.equal(bareLine("wysyłka z Chin; "), "wysyłka z Chin");
+  assert.equal(bareLine("4–10 dni roboczych (z Chin)"), "4–10 dni roboczych (z Chin)");
 });

@@ -1,7 +1,7 @@
 import { isDigital } from "@/lib/digital";
 import { isPolishLegal } from "@/lib/legal-content";
 import type { Product, Tenant } from "@/types/store";
-import { shippingText, statedReturnDays } from "@/themes/facts";
+import { bareLine, shippingText, statedReturnDays } from "@/themes/facts";
 
 const lowerFirst = (t: string) => `${t.charAt(0).toLowerCase()}${t.slice(1)}`;
 
@@ -29,7 +29,7 @@ export function productFacts(tenant: Tenant, product?: Product) {
       : null);
   // prices include delivery (the cart and checkout charge nothing more): the product page says so next to the buy button
   const included = polish ? "Dostawa w cenie produktu" : "Delivery included in the price";
-  const delivery = !time ? included : /w cenie|included/i.test(time) ? time : `${included}, ${lowerFirst(time.replace(/^dostawa\s+/i, ""))}`;
+  const delivery = bareLine(!time ? included : /w cenie|included/i.test(time) ? time : `${included}, ${lowerFirst(time.replace(/^dostawa\s+/i, ""))}`);
   const ps = theme.product_safety;
   const join = (a?: string, b?: string) => [a, b].filter(Boolean).join(", ");
   const safety = [
