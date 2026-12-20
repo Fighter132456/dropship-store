@@ -156,12 +156,12 @@
   .panel { padding: 40px; align-content: center; gap: 14px; }
   .root .pr { font-size: 44px; }
   .t1 { font-size: clamp(24px, 2.2vw, 36px); }
-  .hero h1 { margin: 8px auto 64px; max-width: none; font-size: clamp(26px, 3.4vw, 52px); }
-  .hero .plate { height: clamp(300px, 46vh, 520px); }
+  .hero h1 { margin: 8px auto 40px; max-width: none; font-size: clamp(32px, 4.6vw, 72px); }
+  .hero .plate { height: clamp(300px, 52vh, 600px); }
   .hero .panel { align-content: start; padding: 32px 40px; }
-  .hero .band { grid-template-columns: auto minmax(360px, 520px); justify-content: center; }
+  .hero .band { grid-template-columns: auto minmax(400px, 560px); justify-content: center; }
   .hero .plate { height: auto; padding: 8px; }
-  .hero .plate > img { width: auto; height: clamp(300px, 46vh, 520px); max-width: 100%; }
+  .hero .plate > img { width: auto; height: clamp(300px, 52vh, 600px); max-width: 100%; }
   .top .panel { padding: 40px; gap: 14px; align-content: center; }
   .top .panel .pr { font-size: 44px; margin: 2px 0 8px; }
   .top .buyCol { gap: 10px; }
@@ -181,7 +181,7 @@
   .foot { padding: 36px 56px 44px; }
   .top { padding: 24px 40px 80px; }
   .slide { aspect-ratio: auto; max-height: none; height: clamp(380px, 56vh, 600px); }
-  .top .band { gap: 24px; }
+  .top .band { gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .top .panel { padding: 40px; gap: 14px; }
   .story { padding: 80px 0 40px; }
   .buyCol { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -197,8 +197,8 @@
 /* phone product page: the buy button stays on the first screen (390x844) even with a long name */
 @media (max-width: 959px) {
   .top { padding: 2px 14px 48px; }
-  .top .band { gap: 10px; }
-  .slide { max-height: 232px; padding: 3px; }
+  .top .band { gap: 16px; }
+  .slide { aspect-ratio: 1 / 1; max-height: 330px; padding: 0; }
   .plate ul { padding: 2px 8px 4px; }
   .top .panel { grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 12px; row-gap: 6px; padding: 10px 16px 8px; }
   .top .panel h1 { grid-column: 1; font-size: 17px; line-height: 1.1; }
