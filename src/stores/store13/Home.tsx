@@ -96,9 +96,9 @@ export async function Store13Home({ tenant, products }: HomeViewProps) {
 
         <section className={styles.need}>
           <div className={styles.in}>
-            <h2>Wolisz zadbać o&nbsp;swoje rzeczy niż kupować nowe</h2>
-            <p>Buty tracą świeżość nie tylko od potu. Szkodzi im też wilgoć, gdy nie zdążą wyschnąć. Jasne buty łatwo łapią plamy. Sierść i&nbsp;kłaczki zostają na ubraniu nawet po praniu.</p>
-            <p className={styles.stake}>Bez własnych przyborów sam szukasz, czym to wyczyścić i&nbsp;odświeżyć.</p>
+            <h2>Chcesz zadbać o&nbsp;buty i&nbsp;ubrania</h2>
+            <p>W&nbsp;Puco znajdziesz szczotkę i&nbsp;gąbki nano do czyszczenia butów, kulki do ich odświeżania oraz rolkę żelową do zbierania sierści i&nbsp;kłaczków z&nbsp;ubrań.</p>
+            <p className={styles.stake}>Bez własnych przyborów sam szukasz, czym to zrobić.</p>
             <ol className={styles.steps}>
               <li>
                 <span className={styles.num} aria-hidden="true">1</span>
