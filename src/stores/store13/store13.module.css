@@ -102,7 +102,7 @@
 /* product */
 .top { padding: 8px 14px 56px; background: var(--nv); }
 .top .plate { display: block; height: auto; overflow: hidden; padding: 4px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 6px var(--la), 0 24px 48px -24px rgba(10, 8, 40, 0.7); }
-.slide { box-sizing: border-box; aspect-ratio: 1 / 1; width: 100%; max-height: 220px; height: auto; padding: 8px; background: #fff; border-radius: 12px; }
+.slide { box-sizing: border-box; aspect-ratio: 1 / 1; width: 100%; max-height: 244px; height: auto; padding: 6px; background: #fff; border-radius: 12px; }
 .plate .slide img { object-fit: contain; object-position: center; mix-blend-mode: normal; padding: 0; background: #fff; }
 .top { padding-top: 4px; }
 .top .band { gap: 18px; }
