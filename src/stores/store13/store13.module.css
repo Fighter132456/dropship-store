@@ -193,3 +193,16 @@
 @media (prefers-reduced-motion: reduce) {
   .root *, .consent * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* phone product page: the buy button stays on the first screen (390x844) even with a long name */
+@media (max-width: 959px) {
+  .top { padding: 2px 14px 48px; }
+  .top .band { gap: 10px; }
+  .slide { max-height: 224px; padding: 4px; }
+  .plate ul { padding: 2px 8px 4px; }
+  .top .panel { grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 12px; row-gap: 8px; padding: 12px 16px 10px; }
+  .top .panel h1 { grid-column: 1; font-size: 17px; line-height: 1.1; }
+  .top .panel .pr { grid-column: 2; font-size: 24px; white-space: nowrap; }
+  .top .panel .buyCol, .top .panel .facts { grid-column: 1 / -1; }
+  .top .facts { margin-top: 2px; }
+}
