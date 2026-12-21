@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CartItem, Product } from "@/types/store";
 import { QtyStepper } from "@/components/QtyStepper";
@@ -73,12 +72,8 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
 
   if (lines.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="mb-4 text-slate-600">{polish ? "Twój koszyk jest pusty." : "Your cart is empty."}</p>
-        <Link href="/" className="inline-flex min-h-11 items-center px-3 font-medium" style={{ color: primaryColor }}>
-          {polish ? "Kontynuuj zakupy" : "Continue shopping"}
-        </Link>
-      </div>
+      // one way back (the page header's link) and the shop's own background
+      <p className="p-8 text-center">{polish ? "Twój koszyk jest pusty." : "Your cart is empty."}</p>
     );
   }
 
