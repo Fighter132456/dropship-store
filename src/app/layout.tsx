@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Alegreya_Sans, Bricolage_Grotesque, Fraunces, Geist, Geist_Mono, Nunito_Sans, Sora } from "next/font/google";
 import { AnalyticsLoader } from "@/components/AnalyticsLoader";
 import { CookieConsent } from "@/components/CookieConsent";
 import { JsonLd } from "@/components/JsonLd";
 import { SentryLoader } from "@/components/SentryLoader";
+import { comingSoon } from "@/lib/coming-soon";
 import { getTenantSupportEmail } from "@/lib/faq-content";
 import { isPolishLegal } from "@/lib/legal-content";
 import { tenantOgImageUrl } from "@/lib/seo-meta";
@@ -81,6 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: title, template: `%s · ${title}` },
     description,
+    ...(comingSoon((await headers()).get("host"), domain, tenant?.theme_json) ? { robots: { index: false, follow: false } } : {}),
     ...(tenant?.theme_json.favicon ? { icons: { icon: { url: tenant.theme_json.favicon, type: "image/svg+xml" } } } : {}),
     ...(domain && siteOrigin
       ? {
@@ -108,6 +111,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const tenant = await getTenant();
+  const soon = !!tenant && comingSoon((await headers()).get("host"), tenant.domain, tenant.theme_json);
   const bg = tenant?.theme_json.colors?.background ?? "#f8fafc";
   const text = tenant?.theme_json.colors?.text ?? "#0f172a";
   const primary = tenant?.theme_json.colors?.primary ?? "#2563eb";
@@ -172,7 +176,14 @@ export default async function RootLayout({
           primaryColor={primary}
           polish={tenant ? isPolishLegal(tenant) : false}
         />
-        {children}
+        {tenant && soon ? (
+          <main className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
+            <h1 className="text-3xl font-bold">{tenant.name}</h1>
+            <p className="text-lg">{isPolishLegal(tenant) ? "Wkrótce otwarcie" : "Coming soon"}</p>
+          </main>
+        ) : (
+          children
+        )}
       </body>
     </html>
   );
