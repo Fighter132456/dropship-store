@@ -52,12 +52,16 @@ export function BuyNowButton({ productId, polish = true, className, digital = fa
       <button type="button" onClick={buy} disabled={loading} data-buy-now className={className ?? "min-h-12 rounded-[var(--radius,8px)] bg-slate-900 px-8 py-3 text-base font-semibold text-white disabled:opacity-60"}>
         {loading ? (polish ? "Otwieram płatność…" : "Opening payment…") : polish ? "Kup teraz" : "Buy now"}
       </button>
-      <p className="text-sm">
-        {delivery ? `${delivery} ` : null}
-        <Link href="/terms-of-service" className="underline">
-          {polish ? "Regulamin" : "Terms"}
-        </Link>
-      </p>
+      {delivery ? (
+        // the terms link rides on the delivery line; without a delivery line no extra row
+        // takes room from the first screen (terms stay reachable from the footer and checkout)
+        <p className="text-sm">
+          {`${delivery} `}
+          <Link href="/terms-of-service" className="underline">
+            {polish ? "Regulamin" : "Terms"}
+          </Link>
+        </p>
+      ) : null}
       {error ? (
         <p role="alert" className="text-sm font-semibold">
           {error}
