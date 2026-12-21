@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type SyntheticEvent } from "react";
 import { gallery } from "@/lib/media";
 import type { ProductImage } from "@/types/store";
 
@@ -22,6 +22,14 @@ export function ProductGallery({
   const items = gallery(media);
   const strip = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+
+  /** The frame takes the proportions of its photo: no empty bars at the sides, nothing cropped. */
+  function measure(url: string, img: HTMLImageElement | null) {
+    if (!img?.complete || !img.naturalWidth || !img.naturalHeight) return;
+    const ratio = Math.round((img.naturalWidth / img.naturalHeight) * 1000) / 1000;
+    setRatios((prev) => (prev[url] === ratio ? prev : { ...prev, [url]: ratio }));
+  }
 
   function onScroll() {
     const el = strip.current;
@@ -54,7 +62,15 @@ export function ProductGallery({
         className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, index) => (
-          <div key={item.url} className={`w-full shrink-0 snap-center overflow-hidden ${slideClassName}`}>
+          <div key={item.url} className="flex w-full shrink-0 snap-center justify-center">
+            <div
+              className={`overflow-hidden ${slideClassName}`}
+              style={
+                ratios[item.url] && item.type !== "video"
+                  ? { aspectRatio: ratios[item.url], width: "auto", maxWidth: "100%" }
+                  : undefined
+              }
+            >
             {item.type === "video" ? (
               <video
                 src={item.url}
@@ -71,9 +87,12 @@ export function ProductGallery({
                 src={item.url}
                 alt={item.alt ?? `${title} — ${label(index).toLowerCase()}`}
                 loading={index === 0 ? "eager" : "lazy"}
+                ref={(img) => measure(item.url, img)}
+                onLoad={(e: SyntheticEvent<HTMLImageElement>) => measure(item.url, e.currentTarget)}
                 className="h-full w-full object-contain"
               />
             )}
+            </div>
           </div>
         ))}
       </div>
