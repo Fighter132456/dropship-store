@@ -58,7 +58,7 @@
 /* home: other products */
 .trio { display: grid; gap: 10px; }
 .pc { display: flex; flex-direction: column; gap: 10px; }
-.pp { display: grid; place-items: center; padding: 12px; }
+.pp { display: grid; place-items: center; padding: 12px; width: fit-content; max-width: 100%; margin: 0 auto; justify-self: center; }
 .pp img { display: block; height: 220px; width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; }
 .pl { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 18px; }
 .pl .buy { margin-top: auto; }
@@ -102,7 +102,8 @@
 
 /* product page */
 .gal { padding: 12px; }
-.slide { aspect-ratio: 1 / 1; width: 100%; max-height: 200px; height: auto; background: #fff; border-radius: 10px; }
+.gal { justify-self: center; width: min(100%, 244px); }
+.slide { aspect-ratio: 1 / 1; width: 100%; height: auto; background: #fff; border-radius: 10px; }
 .gal .slide img { object-fit: contain; object-position: center; mix-blend-mode: normal; padding: 0; background: #fff; }
 .gal > div { margin-bottom: 0; }
 .gal ul { padding: 8px 4px 2px; }
@@ -132,10 +133,10 @@
   .sub { display: block; }
   .fp img { height: 300px; }
   .pp img { height: 260px; }
-  .trio { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .st { grid-template-columns: repeat(3, 1fr); }
   .root .t { font-size: 22px; }
-  .slide { max-height: 320px; }
+  .gal { width: min(100%, 348px); }
   .consent { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 40px; }
   .consentText { margin: 0; max-width: 90ch; font-size: 14px; }
   .consentActions { grid-template-columns: auto auto; flex-shrink: 0; }
@@ -168,8 +169,7 @@
   .faq > div { grid-column: 2; grid-row: 1 / span 2; }
   .foot { padding: 22px 28px 40px; }
   .prodShell { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .gal { grid-column: 1 / 7; grid-row: 1 / 3; align-self: start; position: sticky; top: 16px; padding: 14px; }
-  .slide { aspect-ratio: auto; max-height: none; height: clamp(360px, 56vh, 560px); }
+  .gal { grid-column: 1 / 7; grid-row: 1 / 3; align-self: start; justify-self: start; position: sticky; top: 16px; padding: 14px; width: calc(clamp(360px, 56vh, 560px) + 28px); max-width: 100%; }
   .in { grid-column: 7 / 13; grid-row: 1; padding: 30px 34px; gap: 16px; }
   .in .t { font-size: 30px; }
   .in .pr { font-size: 54px; }

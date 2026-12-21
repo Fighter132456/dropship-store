@@ -111,7 +111,7 @@ export async function Store14Home({ tenant, products }: HomeViewProps) {
               </li>
               <li>
                 <h3>Spakuj się</h3>
-                <p>Paczka przychodzi z&nbsp;Chin. Każda grupa rzeczy trafia do swojej przegródki.</p>
+                <p>Paczka przychodzi do Ciebie. Każda grupa rzeczy trafia do swojej przegródki.</p>
               </li>
             </ol>
           </section>
