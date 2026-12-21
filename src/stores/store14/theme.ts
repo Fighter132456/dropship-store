@@ -2,13 +2,13 @@ import type { TenantTheme } from "@/types/store";
 
 /**
  * Kubik (store14), "Walizka z góry": lime field, aubergine suitcase shell with white and lime compartments (store14.module.css).
- * The shared pages (cart, legal, FAQ, cookies) are light: #14110F on #FFFFFF, muted #4E3A4B ~9:1, white on primary #3B1236 ~15:1.
+ * The shared pages (cart, legal, FAQ, cookies) are light: #14110F on lime #D9F24F, muted #4E3A4B ~9:1, white on primary #3B1236 ~15:1.
  */
 export const store14Theme: Partial<TenantTheme> = {
   logo: "/stores/store14/logo.svg",
   favicon: "/stores/store14/favicon.svg",
   colors: {
-    background: "#FFFFFF",
+    background: "#D9F24F",
     surface: "#FFFFFF",
     text: "#14110F",
     muted: "#4E3A4B",

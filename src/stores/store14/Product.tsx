@@ -31,7 +31,7 @@ export async function Store14Product({ tenant, product }: ProductViewProps) {
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <div className={styles.wrap}>
           <div className={`${styles.shell} ${styles.prodShell}`}>
-            <div className={`${styles.k} ${styles.gal}${media.length < 2 ? ` ${styles.solo}` : ""}`}>
+            <div className={`${styles.k} ${styles.gal}${media.length < 3 ? ` ${styles.solo}` : ""}`}>
               <ProductGallery media={media} title={product.title} polish slideClassName={styles.slide} />
             </div>
             <div className={`${styles.k} ${styles.g} ${styles.in}`}>
