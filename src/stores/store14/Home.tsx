@@ -22,7 +22,8 @@ export async function Store14Home({ tenant, products }: HomeViewProps) {
   const siteOrigin = await getSiteOrigin(tenant);
   const [first, ...rest] = products;
   const firstShot = first ? photos(first)[0] : undefined;
-  const firstText = first ? splitDescription(first.description).lead : "";
+  const firstParts = first ? splitDescription(first.description) : { lead: "", rest: [] as string[] };
+  const firstText = [firstParts.lead, firstParts.rest[0]].filter(Boolean).join(" ");
   const facts = productFacts(tenant, first);
 
   return (
