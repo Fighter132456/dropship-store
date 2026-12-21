@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CartView } from "@/components/CartView";
 import { StoreShell } from "@/components/StoreShell";
 import { isPolishLegal } from "@/lib/legal-content";
@@ -26,12 +25,7 @@ export default async function CartPage() {
   return (
     <StoreShell tenant={tenant}>
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold">{polish ? "Koszyk" : "Cart"}</h1>
-          <Link href="/" className="inline-flex min-h-11 items-center px-2 text-sm" style={{ color: primary }}>
-            {polish ? "Kontynuuj zakupy" : "Continue shopping"}
-          </Link>
-        </div>
+        <h1 className="mb-6 text-3xl font-bold">{polish ? "Koszyk" : "Cart"}</h1>
         <CartView products={products} primaryColor={primary} polish={polish} closed={salesClosed(process.env.STRIPE_SECRET_KEY, tenant.theme_json)} />
       </main>
     </StoreShell>

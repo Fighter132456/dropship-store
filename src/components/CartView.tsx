@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CartItem, Product } from "@/types/store";
 import { QtyStepper } from "@/components/QtyStepper";
@@ -72,13 +73,27 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
 
   if (lines.length === 0) {
     return (
-      // one way back (the page header's link) and the shop's own background
-      <p className="p-8 text-center">{polish ? "Twój koszyk jest pusty." : "Your cart is empty."}</p>
+      // one way back: a large button in the shop's own colour, on the shop's own background
+      <div className="flex flex-col items-center gap-6 px-4 py-12 text-center">
+        <p className="text-lg">{polish ? "Twój koszyk jest pusty." : "Your cart is empty."}</p>
+        <Link
+          href="/"
+          className="inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-lg px-6 py-3 text-base font-semibold text-white"
+          style={{ backgroundColor: primaryColor }}
+        >
+          {polish ? "Zobacz produkty" : "View products"}
+        </Link>
+      </div>
     );
   }
 
   return (
     <div className="space-y-6">
+      <div className="-mt-2 flex justify-end">
+        <Link href="/" className="inline-flex min-h-11 items-center px-2 text-sm underline" style={{ color: primaryColor }}>
+          {polish ? "Kontynuuj zakupy" : "Continue shopping"}
+        </Link>
+      </div>
       <fieldset disabled={loading} className="min-w-0">
       <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
         {lines.map(({ item, product, lineTotal }) => (
