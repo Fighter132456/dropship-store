@@ -210,7 +210,7 @@
   .s3 { grid-column: 1 / -1; padding: 34px; }
 }
 /* shared pages (cart, legal) sit on the lime field under the store's own header */
-main:not(.main) { --k14a: #3b1236; }
+.hdrWrap + main:not(.main) { --k14a: #3b1236; }
 .hdrWrap + main:not(.main) { max-width: 1360px; padding: 8px 14px 32px; color: #14110f; }
 .hdrWrap + main:not(.main) > div:first-child { gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .hdrWrap + main:not(.main) h1 { font-family: var(--k14-head), system-ui, sans-serif; font-weight: 800; font-variation-settings: "wdth" 118; letter-spacing: -0.01em; color: #3b1236; }
