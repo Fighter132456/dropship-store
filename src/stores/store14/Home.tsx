@@ -91,7 +91,6 @@ export async function Store14Home({ tenant, products }: HomeViewProps) {
             <section className={`${styles.k} ${styles.co} ${styles.pb}`}>
               <h2>Rzeczy luzem w&nbsp;walizce</h2>
               <div>
-                <p>Żeby znaleźć koszulkę albo czyste skarpetki, przekopujesz całą walizkę. Ładowarki i&nbsp;kable giną na dnie. Brudne buty albo wylany szampon mogą zabrudzić czyste ubrania.</p>
                 <p>
                   <strong>Bez przegródek za każdym razem układasz wszystko sam od zera.</strong>
                 </p>
@@ -112,7 +111,7 @@ export async function Store14Home({ tenant, products }: HomeViewProps) {
               </li>
               <li>
                 <h3>Spakuj się</h3>
-                <p>Paczka przychodzi do Ciebie. Każda grupa rzeczy trafia do swojej przegródki.</p>
+                <p>Paczka przychodzi do Ciebie.</p>
               </li>
             </ol>
           </section>
