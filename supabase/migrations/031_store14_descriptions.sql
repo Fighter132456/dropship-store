@@ -11,7 +11,7 @@ Dostajesz jedną torbę o wymiarach 27 × 20 × 10 cm. Waży 270 g. Bez niej uk�
     updated_at = now()
 FROM public.tenants t
 WHERE p.tenant_id = t.id AND t.slug = 'store14'
-  AND p.title ILIKE 'Szara wodoodporna torba na kable%';
+  AND p.title ILIKE '%torba na kable%';
 
 UPDATE public.products p
 SET description = $d$Pakujesz walizkę i chcesz wiedzieć, gdzie leży każda rzecz. Do tego służą organizery do walizki.
