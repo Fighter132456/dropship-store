@@ -74,6 +74,8 @@ export type TenantTheme = {
   };
   /** Set by the owner's "Uruchom sprzedaż" in the panel; without it a live Stripe key takes no payment here. */
   launched?: boolean;
+  /** A store still being built: its own domain shows only "Wkrótce" (lib/coming-soon.ts). The runner sets and clears it. */
+  coming_soon?: boolean;
   /** Returns window in days; defaults to the 14-day EU withdrawal right stated in the refund policy. */
   returns_days?: number;
   /** GPSR product safety info (shown on the product page only when filled in). */
