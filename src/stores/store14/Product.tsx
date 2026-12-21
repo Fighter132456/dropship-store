@@ -23,6 +23,7 @@ export async function Store14Product({ tenant, product }: ProductViewProps) {
   const paras = [split.lead, ...split.rest].filter(Boolean);
   const digital = isDigital(product);
   const facts = productFacts(tenant, product);
+  const media = (product.images_json ?? []).filter((m, i, all) => all.findIndex((o) => o.url === m.url) === i);
 
   return (
     <StoreShell tenant={tenant}>
@@ -30,8 +31,8 @@ export async function Store14Product({ tenant, product }: ProductViewProps) {
       <main className={`flex-1 ${fontVars} ${styles.root} ${styles.main}`}>
         <div className={styles.wrap}>
           <div className={`${styles.shell} ${styles.prodShell}`}>
-            <div className={`${styles.k} ${styles.gal}`}>
-              <ProductGallery media={product.images_json} title={product.title} polish slideClassName={styles.slide} />
+            <div className={`${styles.k} ${styles.gal}${media.length < 2 ? ` ${styles.solo}` : ""}`}>
+              <ProductGallery media={media} title={product.title} polish slideClassName={styles.slide} />
             </div>
             <div className={`${styles.k} ${styles.g} ${styles.in}`}>
               <h1 className={styles.t}>{nb(product.title)}</h1>
