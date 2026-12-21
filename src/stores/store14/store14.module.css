@@ -64,7 +64,8 @@
 .pl .t { min-height: calc(2 * 1.22em); }
 .pl .buy { margin-top: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px; }
 .pl .buy > div { flex: none; width: 100%; }
-.pl .d { font-size: 16px; }
+.pl .d { font-size: 16px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.fl [data-buy-now] + p { display: none; }
 
 /* home: the buyer's need */
 .pb { display: grid; gap: 14px; padding: 24px 18px; }
@@ -105,7 +106,8 @@
 /* product page */
 .gal { padding: 8px; min-width: 0; }
 .gal { justify-self: center; width: min(100%, 252px); }
-.in { min-width: 0; position: relative; z-index: 1; }
+.in { min-width: 0; position: relative; z-index: 1; overflow-wrap: anywhere; hyphens: auto; }
+.gal { position: relative; z-index: 0; isolation: isolate; }
 .gal { overflow: hidden; }
 .in .t { max-width: none; font-size: 18px; }
 .gal ul { display: none; }
@@ -146,6 +148,9 @@
   .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .st { grid-template-columns: repeat(3, 1fr); }
   .root .t { font-size: 22px; }
+  .fl [data-buy-now] + p { display: block; }
+  .pl .t { min-height: calc(3 * 1.22em); }
+  .pl .d { min-height: calc(3 * 1.55em); }
   .gal { width: min(100%, 348px); padding: 12px; }
   .gal ul { display: flex; }
   .hdrWrap .wrap { padding-top: 30px; }
