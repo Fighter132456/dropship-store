@@ -14,7 +14,8 @@ export function AnalyticsLoader({
   baseUrl = "https://analytics.fighter132456.pl",
 }: AnalyticsLoaderProps) {
   // only the page whose address carries the buyer's key; campaign tags elsewhere stay
-  const secretInAddress = usePathname()?.startsWith("/checkout/success");
+  const path = usePathname();
+  const secretInAddress = path?.startsWith("/checkout/success") || path?.startsWith("/newsletter"); // the newsletter link carries the subscriber's token
   if (!websiteId) {
     return null;
   }

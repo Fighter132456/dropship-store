@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SignupTracker } from "@/components/SignupTracker";
 import { StoreShell } from "@/components/StoreShell";
 import { isPolishLegal } from "@/lib/legal-content";
 import { getTenant } from "@/lib/tenant";
@@ -31,6 +32,7 @@ export default async function NewsletterPage({ searchParams }: { searchParams: P
   return (
     <StoreShell tenant={tenant} signup={false}>
       <main className="mx-auto w-full max-w-xl flex-1 px-4 py-16 text-center">
+        {key === "confirmed" ? <SignupTracker /> : null}
         <p role="status" className="text-lg">{TEXT[key][polish ? 0 : 1]}</p>
         {ask ? (
           <form method="post" action="/api/newsletter" className="mt-6">
