@@ -9,5 +9,7 @@ export async function startCheckout(items: CartItem[], digitalConsent: boolean, 
   });
   const data = (await response.json()) as { url?: string; error?: string };
   if (!response.ok || !data.url) throw new Error(data.error ?? failed);
+  // funnel step for the marketing report; the Umami script sends it before the page leaves (no personal data)
+  window.umami?.track("begin_checkout");
   window.location.assign(data.url);
 }
