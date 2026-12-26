@@ -131,7 +131,9 @@ function privacySectionsPl(tenant: Tenant): LegalSection[] {
         "• Vercel Inc. — hosting aplikacji.",
         `• CJ Dropshipping (dostawca towaru i realizacji wysyłki) — otrzymuje dane potrzebne do dostawy: imię i nazwisko, adres, telefon, e-mail. ${fill("nazwa i adres podmiotu CJ właściwego dla zamówień")}`,
         "• Firmy kurierskie i pocztowe wybrane przez dostawcę.",
-        `• Resend — e-maile transakcyjne (potwierdzenia zamówień). ${fill("potwierdzić użycie Resend")}`,
+        `• Resend — e-maile transakcyjne (potwierdzenia zamówień) i odpowiedzi z obsługi klienta. ${fill("potwierdzić użycie Resend")}`,
+        "• Migadu (Migadu-Mail GmbH, Szwajcaria) — dostawca skrzynki pocztowej obsługi klienta.",
+        "• Anthropic (Claude, API) — szkice i automatyczne odpowiedzi na wiadomości do pomocy (zob. „Wiadomości do pomocy”).",
         `• n8n — automatyzacja przekazywania zamówień do dostawcy. ${fill("n8n własny hosting czy chmura")}`,
         "• Sentry (Functional Software, Inc.) — raporty błędów przeglądarki, jeśli włączone.",
         `• Umami — statystyka odwiedzin. ${fill("Umami własny hosting czy Umami Cloud")}`,
@@ -139,9 +141,13 @@ function privacySectionsPl(tenant: Tenant): LegalSection[] {
       ].join("\n"),
     },
     {
+      title: "Wiadomości do pomocy",
+      body: "Gdy do nas piszesz, Twój adres e-mail, temat i treść wiadomości trafiają do naszej skrzynki (dostawca: Migadu). Żeby odpowiedzieć szybciej, możemy przekazać temat i treść do Anthropic (Claude, przez komercyjne API), który przygotowuje szkic odpowiedzi. Na proste pytania o działanie produktu odpowiedź może wyjść automatycznie; jest wtedy oznaczona jako napisana przez automatycznego asystenta. Sprawy płatności, zwrotów, usunięcia danych, reklamacji i sprawy prawne zawsze czyta człowiek, zanim cokolwiek wyślemy. Odpowiedzi wysyłamy przez Resend. Szkice i kopie w naszym narzędziu do obsługi usuwamy po 30 dniach. Podstawa: art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes: odpowiadanie na Twoją wiadomość).",
+    },
+    {
       title: "Przekazywanie poza EOG",
       body:
-        "Stripe, Vercel, Sentry, Resend i Supabase mogą przetwarzać dane poza EOG (w tym w USA) na podstawie standardowych klauzul umownych lub decyzji o adekwatności (EU-US Data Privacy Framework), jeśli dany podmiot z niego korzysta. " +
+        "Stripe, Vercel, Sentry, Resend, Supabase i Anthropic mogą przetwarzać dane poza EOG (w tym w USA) na podstawie standardowych klauzul umownych lub decyzji o adekwatności (EU-US Data Privacy Framework), jeśli dany podmiot z niego korzysta. " +
         "Dostawca towaru (CJ Dropshipping) i jego przewoźnicy działają w Chinach lub innych krajach spoza EOG, w których nie ma decyzji o adekwatności: dane adresowe są tam przekazywane, aby dostarczyć zamówiony towar (art. 49 ust. 1 lit. b RODO — niezbędność do wykonania umowy). " +
         fill("potwierdzić z prawnikiem podstawę transferu do Chin"),
     },
@@ -192,7 +198,9 @@ function privacySectionsEn(tenant: Tenant): LegalSection[] {
         "• Vercel — hosting.",
         `• CJ Dropshipping — supplier and fulfilment; receives name, address, phone and e-mail to deliver the order. ${fill("CJ entity name and address")}`,
         "• Couriers and postal operators chosen by the supplier.",
-        `• Resend — transactional e-mail. ${fill("confirm it is used")}`,
+        `• Resend — transactional e-mail and support replies. ${fill("confirm it is used")}`,
+        "• Migadu (Migadu-Mail GmbH, Switzerland) — provider of our support mailbox.",
+        "• Anthropic (Claude, API) — draft and automated replies to support messages (see “Messages to support”).",
         `• n8n — order hand-off automation. ${fill("self-hosted or cloud")}`,
         "• Sentry — browser error reports, if enabled.",
         `• Umami — visit statistics. ${fill("self-hosted or Umami Cloud")}`,
@@ -200,9 +208,13 @@ function privacySectionsEn(tenant: Tenant): LegalSection[] {
       ].join("\n"),
     },
     {
+      title: "Messages to support",
+      body: "When you write to us, your e-mail address, the subject and the text of your message are stored in our mailbox (provider: Migadu). To answer faster we may send the subject and text to Anthropic (Claude, through its commercial API), which drafts a reply. Simple questions about how the product works can be answered automatically; such a reply says it was written by an automated assistant. Payments, refunds, deleting data, complaints and legal matters are always read by a person before anything is sent. Replies are sent through Resend. Drafts and copies kept by our support tool are deleted after 30 days. Legal basis: GDPR art. 6(1)(f), our legitimate interest in answering the message you send.",
+    },
+    {
       title: "Transfers outside the EEA",
       body:
-        "Some providers (Stripe, Vercel, Sentry, Resend, Supabase) may process data outside the EEA, including the USA, under standard contractual clauses or the EU-US Data Privacy Framework where the provider uses it. " +
+        "Some providers (Stripe, Vercel, Sentry, Resend, Supabase, Anthropic) may process data outside the EEA, including the USA, under standard contractual clauses or the EU-US Data Privacy Framework where the provider uses it. " +
         "The supplier and its couriers operate in China or other non-EEA countries without an adequacy decision; address data is sent there to deliver the item you ordered (GDPR art. 49(1)(b)). " +
         fill("confirm the transfer basis for China with a lawyer"),
     },
@@ -246,8 +258,8 @@ export function privacySections(tenant: Tenant): LegalSection[] {
       ? {
           title: transfers,
           body: polish
-            ? `Stripe, Vercel, Sentry, Resend i Supabase mogą przetwarzać dane poza EOG (w tym w USA) na podstawie standardowych klauzul umownych lub decyzji o adekwatności (EU-US Data Privacy Framework), jeśli dany podmiot z niego korzysta. ${fill("prawnik: potwierdzić podstawy transferu")}`
-            : `Some providers (Stripe, Vercel, Sentry, Resend, Supabase) may process data outside the EEA, including the USA, under standard contractual clauses or the EU-US Data Privacy Framework where the provider uses it. ${fill("lawyer: confirm the transfer basis")}`,
+            ? `Stripe, Vercel, Sentry, Resend, Supabase i Anthropic mogą przetwarzać dane poza EOG (w tym w USA) na podstawie standardowych klauzul umownych lub decyzji o adekwatności (EU-US Data Privacy Framework), jeśli dany podmiot z niego korzysta. ${fill("prawnik: potwierdzić podstawy transferu")}`
+            : `Some providers (Stripe, Vercel, Sentry, Resend, Supabase, Anthropic) may process data outside the EEA, including the USA, under standard contractual clauses or the EU-US Data Privacy Framework where the provider uses it. ${fill("lawyer: confirm the transfer basis")}`,
         }
       : // no parcel: no supplier of goods and no courier receives anything
         { ...section, body: section.body.split("\n").filter((line) => !/^• (CJ Dropshipping|Firmy kurierskie|Couriers)/.test(line)).join("\n") },
