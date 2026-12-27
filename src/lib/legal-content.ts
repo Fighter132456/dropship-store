@@ -448,7 +448,7 @@ function refundSectionsPl(tenant: Tenant): LegalSection[] {
     },
     {
       title: "Koszt zwrotu",
-      body: `Koszt odesłania towaru ponosi ${fill("konsument / sprzedawca — decyzja właściciela; jeśli sprzedawca nie zadeklaruje inaczej, koszt ponosi konsument i musi o tym wiedzieć przed zakupem")}. Odpowiadasz za zmniejszenie wartości towaru wynikające z korzystania w sposób wykraczający poza konieczny do stwierdzenia jego charakteru, cech i działania.`,
+      body: `Bezpośredni koszt odesłania towaru ponosisz Ty, jako kupujący. Odpowiadasz za zmniejszenie wartości towaru wynikające z korzystania w sposób wykraczający poza konieczny do stwierdzenia jego charakteru, cech i działania.`,
     },
     {
       title: "Zwrot pieniędzy",
@@ -492,7 +492,7 @@ function refundSectionsEn(tenant: Tenant): LegalSection[] {
     },
     {
       title: "Return cost",
-      body: `The cost of returning the goods is paid by ${fill("consumer / seller — owner's decision; unless the seller says otherwise the consumer pays and must be told before buying")}. You are liable only for loss of value from handling beyond what is needed to check nature, characteristics and function.`,
+      body: `You, as the buyer, pay the direct cost of returning the goods. You are liable only for loss of value from handling beyond what is needed to check nature, characteristics and function.`,
     },
     {
       title: "Refund",
