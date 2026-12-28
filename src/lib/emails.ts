@@ -27,6 +27,8 @@ export type EmailData = {
   confirmUrl?: string;
   unsubscribeUrl?: string;
   orderNo?: string;
+  /** The store's primary colour (theme_json.colors.primary), used by the default template. */
+  color?: string;
 };
 
 /** A template without these is not sent: the law (seller, withdrawal) or the flow (the link) would be missing. */
@@ -70,39 +72,115 @@ function values(data: EmailData): Record<string, string> {
   };
 }
 
-/** A Polish store without its own template still says who sells and how to withdraw; the same fields as a store's own one. */
+/** The store's primary colour with the text colour readable on it; a missing or odd value falls back to near-black. */
+function brand(color: string | undefined): { bg: string; ink: string } {
+  const bg = color && /^#[0-9a-f]{6}$/i.test(color) ? color : "#1a1a1a";
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(bg.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return { bg, ink: 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? "#111111" : "#ffffff" };
+}
+
+/**
+ * A Polish store without its own template still says who sells and how to withdraw; the same fields as a store's own one.
+ * Layout: brand bar, product photo, heavy headline, one button, three steps, PS, footer. No button or photo without a real address.
+ */
 function defaultTemplate(kind: EmailKind, data: EmailData): EmailTemplate {
-  const page = (parts: string[]) => `<div style="max-width:560px;margin:0 auto;padding:24px;font-family:Arial,sans-serif;line-height:1.5;color:#1a1a1a;background:#ffffff">${parts.join("")}</div>`;
+  const { bg, ink } = brand(data.color);
+  const heavy = "'Arial Black','Segoe UI Black',Arial,sans-serif";
   const p = (text: string) => `<p>${text}</p>`;
+  const row = (html: string, style = "padding:0 24px") => `<tr><td style="background:#ffffff;${style}">${html}</td></tr>`;
+  const button = (url: string, label: string) =>
+    url
+      ? row(
+          `<a href="${url}" style="display:inline-block;background:${bg};color:${ink};font-weight:700;text-decoration:none;padding:15px 30px;border-radius:999px">${label}</a>` +
+            `<div style="margin-top:12px;font-size:12px;line-height:18px;color:#666666;word-break:break-all">Przycisk nie działa? Skopiuj ten link:<br>${url}</div>`,
+          "padding:12px 24px 24px;text-align:center",
+        )
+      : "";
+  const steps = (title: string, items: [string, string][]) =>
+    row(
+      `<div style="background:#f4f4f5;border-radius:16px;padding:18px 18px 4px"><h2 style="margin:0 0 14px;font-family:${heavy};font-size:18px">${title}</h2>` +
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${items
+          .map(
+            ([head, text], i) =>
+              `<tr><td width="42" valign="top" style="padding:0 0 14px"><div style="width:30px;height:30px;border-radius:15px;background:${bg};color:${ink};font-weight:700;line-height:30px;text-align:center">${i + 1}</div></td>` +
+              `<td valign="top" style="padding:3px 0 14px;font-size:15px;line-height:22px"><strong>${head}</strong><br>${text}</td></tr>`,
+          )
+          .join("")}</table></div>`,
+      "padding:0 24px 8px",
+    );
   // no label with nothing behind it: the seller's data may not be typed in yet
   const seller = data.seller?.business_name && data.seller.address ? p("Sprzedawca: {{seller}}") : "";
-  // a store states delivery as a whole sentence or as bare days
-  const delivery = /^dostawa/i.test(data.delivery ?? "") ? "{{delivery}}" : "Dostawa: {{delivery}}";
+
+  const page = (mail: { label: string; head: string; accent: string; rows: string[]; ps: string; reason: string }) =>
+    `<div style="background:#ececee;padding:16px 8px;font-family:Arial,sans-serif;line-height:1.55;color:#1a1a1a">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;table-layout:fixed;word-break:break-word">` +
+    `<tr><td style="background:${bg};color:${ink};border-radius:18px 18px 0 0;padding:18px 24px"><div style="font-family:${heavy};font-size:19px">{{store}}</div><div style="font-size:12px;opacity:.85">${mail.label}</div></td></tr>` +
+    (httpsOnly(data.image) ? `<tr><td style="background:#ffffff"><img src="{{image}}" width="560" alt="{{product}}" style="display:block;width:100%;height:auto;border:0"></td></tr>` : "") +
+    row(`<h1 style="margin:0;font-family:${heavy};font-size:28px;line-height:35px">${mail.head} <span style="display:inline-block;border-bottom:6px solid ${bg}">${mail.accent}</span></h1>`, "padding:26px 24px 8px") +
+    mail.rows.join("") +
+    row(`<div style="border-top:1px solid #e4e4e7;padding:16px 0 24px;font-size:14px;color:#555555"><strong>PS.</strong> ${mail.ps}</div>`, "padding:0 24px;border-radius:0 0 18px 18px") +
+    `<tr><td style="padding:18px 16px;text-align:center;font-size:12px;line-height:19px;color:#666666">${mail.reason}${seller}</td></tr>` +
+    `</table></div>`;
+
   if (kind === "signup")
     return {
       subject: "Potwierdź zapis w sklepie {{store}}",
-      html: page([
-        "<h1>Potwierdź swój zapis</h1>",
-        p("Ten adres wpisano w formularzu zapisu na wiadomości od sklepu {{store}}."),
-        p('<a href="{{confirm_url}}">Potwierdzam zapis</a>'),
-        p('Jeśli to pomyłka, zignoruj tę wiadomość. <a href="{{unsubscribe_url}}">Wypisz ten adres</a>.'),
-        seller,
-      ]),
+      html: page({
+        label: "Zapis na wiadomości",
+        head: "Potwierdź swój",
+        accent: "zapis",
+        rows: [
+          row(p("Ten adres wpisano w formularzu zapisu na wiadomości od sklepu {{store}}.")),
+          button(httpsOnly(data.confirmUrl), "Potwierdzam zapis"),
+          steps("Co dalej", [
+            ["Potwierdź przyciskiem", "Bez tego nie dopiszemy adresu."],
+            ["Czytaj, kiedy chcesz", "Wiadomości od sklepu przyjdą na ten adres."],
+            ["Rezygnujesz jednym kliknięciem", "Link do wypisu masz na dole."],
+          ]),
+        ],
+        ps: "Jeśli to pomyłka, po prostu zignoruj tę wiadomość.",
+        reason: p('<a href="{{unsubscribe_url}}" style="color:#666666">Wypisz ten adres</a>'),
+      }),
     };
+
+  // a store states delivery as a whole sentence or as bare days
+  const delivery = /^dostawa/i.test(data.delivery ?? "") ? "{{delivery}}" : "Dostawa: {{delivery}}";
+  const files = httpsOnly(data.downloadUrl);
+  const home = httpsOnly(data.withdrawalUrl) ? new URL(data.withdrawalUrl as string).origin : "";
   return {
     subject: "Potwierdzenie zamówienia {{order_no}} w sklepie {{store}}",
-    html: page([
-      "<h1>Dziękujemy za zamówienie</h1>",
-      p("Numer zamówienia: {{order_no}}"),
-      "{{items}}",
-      p("<strong>Razem: {{total}}</strong>"),
-      data.shipping ? p("Adres dostawy: {{address}}") : "",
-      data.shipping && data.delivery ? p(delivery) : "",
-      data.downloadUrl ? p("{{download}}") + p("{{consent}}") : "",
-      p('<a href="{{withdrawal_url}}">Zasady zwrotów i odstąpienia od umowy</a>'),
-      p("Pytania: {{contact}}"),
-      seller,
-    ]),
+    html: page({
+      label: "Zamówienie {{order_no}}",
+      head: "Dziękujemy za",
+      accent: "zamówienie",
+      rows: [
+        row(
+          p("Numer zamówienia: {{order_no}}") +
+            `<div style="border-left:5px solid ${bg};background:#f4f4f5;border-radius:4px 12px 12px 4px;padding:12px 16px">{{items}}<div style="padding-top:8px"><strong>Razem: {{total}}</strong></div></div>` +
+            (data.shipping ? p("Adres dostawy: {{address}}") : "") +
+            (data.shipping && data.delivery ? p(delivery) : "") +
+            (files ? p("{{consent}}") : ""),
+          "padding:0 24px 8px",
+        ),
+        files ? button(files, "Pobierz pliki") : button(home, "Wróć do sklepu"),
+        steps(
+          "Co teraz",
+          files
+            ? [
+                ["Pobierz pliki", "Przyciskiem powyżej."],
+                ["Zapisz je u siebie", "Na komputerze albo telefonie."],
+                ["Masz pytanie?", "Napisz: {{contact}}"],
+              ]
+            : [
+                ["Sprawdź adres", "Jeśli jest błąd, napisz jak najszybciej."],
+                ["Zachowaj numer zamówienia", "Przyda się w każdej sprawie."],
+                ["Masz pytanie?", "Napisz: {{contact}}"],
+              ],
+        ),
+      ],
+      ps: "Zachowaj tę wiadomość: to potwierdzenie Twojego zamówienia.",
+      reason: p('<a href="{{withdrawal_url}}" style="color:#666666">Zasady zwrotów i odstąpienia od umowy</a>') + p("Pytania: {{contact}}"),
+    }),
   };
 }
 

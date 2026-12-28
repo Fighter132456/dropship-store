@@ -15,6 +15,7 @@ export function storeFields(tenant: Tenant, origin: string) {
   return {
     storeName: tenant.name,
     polish: isPolishLegal(tenant),
+    color: tenant.theme_json.colors?.primary,
     seller: tenant.theme_json.legal_entity,
     contact: supportAddress(tenant),
     delivery: shippingText(tenant.theme_json.shipping) ?? undefined,
