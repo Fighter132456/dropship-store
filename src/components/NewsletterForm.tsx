@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { isPolishLegal } from "@/lib/legal-content";
-import { consentSentence } from "@/lib/newsletter";
+import { consentSentence, controllerSentence } from "@/lib/newsletter";
 import type { Tenant } from "@/types/store";
 
 /** Takes the store's own text colour and font, so it fits every look. No script: a plain form post. */
@@ -28,6 +28,7 @@ export function NewsletterForm({ tenant }: { tenant: Tenant }) {
             <Link href="/privacy-policy" className="underline">{polish ? "Polityka prywatności" : "Privacy policy"}</Link>
           </span>
         </label>
+        <p>{controllerSentence(tenant, polish)}</p>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       </form>
     </section>

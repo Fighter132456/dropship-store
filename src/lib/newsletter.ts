@@ -11,6 +11,12 @@ export function cleanEmail(raw: unknown): string | null {
   return email.length <= 254 && /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/.test(email) ? email : null;
 }
 
+/** Who holds the address, shown at the form. Only meaningful when newsletterOpen is true. */
+export function controllerSentence(tenant: Pick<Tenant, "theme_json">, polish: boolean): string {
+  const seller = tenant.theme_json.legal_entity;
+  return `${polish ? "Administrator danych" : "Data controller"}: ${seller?.business_name?.trim()}, ${seller?.address?.trim()}`;
+}
+
 /** The exact sentence the visitor ticks; stored with the signup. */
 export const consentSentence = (storeName: string, polish: boolean): string =>
   polish

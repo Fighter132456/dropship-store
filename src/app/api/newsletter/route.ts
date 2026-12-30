@@ -9,19 +9,27 @@ import { getTenant } from "@/lib/tenant";
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-/** Plain HTML forms post here: signup, confirm and unsubscribe. Every answer is a redirect to /newsletter. */
+/**
+ * Plain HTML forms post here: signup, confirm and unsubscribe; each gets a redirect to /newsletter.
+ * A mail program's one-click unsubscribe (RFC 8058) posts to ?t=<token> and gets a bare status, never a redirect.
+ */
 export async function POST(request: Request) {
-  const done = (state: string) => NextResponse.redirect(new URL(`/newsletter?done=${state}`, request.url), 303);
+  let oneClick = false;
+  const done = (state: string) =>
+    oneClick
+      ? new NextResponse(null, { status: state === "unsubscribed" ? 200 : state === "unknown" ? 404 : 500 })
+      : NextResponse.redirect(new URL(`/newsletter?done=${state}`, request.url), 303);
   try {
+    const form = await request.formData();
+    oneClick = form.get("List-Unsubscribe") === "One-Click";
     const tenant = await getTenant();
     if (!tenant) return done("error");
-    const form = await request.formData();
     const table = () => createAdminClient().from("newsletter_subscribers");
-    const action = form.get("action");
+    const action = oneClick ? "unsubscribe" : form.get("action");
 
     // confirming and leaving must work even after the signup form is switched off
     if (action === "confirm" || action === "unsubscribe") {
-      const token = String(form.get("t") ?? "");
+      const token = String((oneClick ? new URL(request.url).searchParams.get("t") : form.get("t")) ?? "");
       if (!UUID.test(token)) return done("unknown");
       const now = new Date().toISOString();
       const change = table()

@@ -1,3 +1,5 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+# a version must be public for 7 days before pnpm may resolve to it (minutes)
+minimumReleaseAge: 10080

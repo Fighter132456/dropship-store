@@ -23,7 +23,7 @@ export async function GET(request: Request) {
       currency: session.currency ?? "pln",
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to load session";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("[checkout session]", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Failed to load session" }, { status: 500 });
   }
 }
