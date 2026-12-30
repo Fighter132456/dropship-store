@@ -1,5 +1,5 @@
 import { renderEmail, type EmailKind, type StoreEmail } from "@/lib/emails";
-import { isPolishLegal } from "@/lib/legal-content";
+import { isPolishLegal, withdrawalNotice } from "@/lib/legal-content";
 import type { FulfillPayload } from "@/lib/orders";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { applyTenantTheme } from "@/themes";
@@ -20,6 +20,7 @@ export function storeFields(tenant: Tenant, origin: string) {
     contact: supportAddress(tenant),
     delivery: shippingText(tenant.theme_json.shipping) ?? undefined,
     withdrawalUrl: `${origin}/refund-policy`,
+    withdrawal: withdrawalNotice(tenant),
   };
 }
 
@@ -43,7 +44,7 @@ export async function orderEmail(order: FulfillPayload, origin: string): Promise
       lines: order.items.map((i) => ({ title: i.title, qty: i.qty, cents: i.unit_price_cents })),
       totalCents: order.total_cents,
       shipping: goods ? order.shipping_json : undefined,
-      ...(goods ? {} : { delivery: undefined }),
+      ...(goods ? {} : { delivery: undefined, withdrawal: undefined }),
       downloadUrl: order.download_url,
       consent: order.digital_consent,
       orderNo: order.order_id.slice(0, 8),

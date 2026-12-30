@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LegalDocument } from "@/components/LegalDocument";
 import { StoreShell } from "@/components/StoreShell";
-import { impressumSections, legalPageTitle } from "@/lib/legal-content";
+import { impressumSections, legalPageTitle, sellerComplete } from "@/lib/legal-content";
 import { buildLegalMetadata } from "@/lib/seo-meta";
 import { getTenant } from "@/lib/tenant";
 
@@ -22,6 +22,7 @@ export default async function ImpressumPage() {
         tenant={tenant}
         title={legalPageTitle(tenant, "impressum")}
         sections={impressumSections(tenant)}
+        draft={!sellerComplete(tenant)}
       />
     </StoreShell>
   );

@@ -10,9 +10,11 @@ type LegalDocumentProps = {
   tenant: Tenant;
   title: string;
   sections: LegalSection[];
+  /** false: nothing on this page is left to fill in, so it does not call itself a draft. */
+  draft?: boolean;
 };
 
-export function LegalDocument({ tenant, title, sections }: LegalDocumentProps) {
+export function LegalDocument({ tenant, title, sections, draft = true }: LegalDocumentProps) {
   const primary = tenant.theme_json.colors?.primary ?? "#2563eb";
 
   return (
@@ -20,7 +22,7 @@ export function LegalDocument({ tenant, title, sections }: LegalDocumentProps) {
       <h1 className="mb-2 text-3xl font-bold">{title}</h1>
       <p className="mb-8 text-sm text-slate-600">
         {tenant.name}
-        {tenant.theme_json.launched
+        {tenant.theme_json.launched || !draft
           ? ""
           : isPolishLegal(tenant)
             ? " · Wersja robocza przed uruchomieniem sprzedaży"

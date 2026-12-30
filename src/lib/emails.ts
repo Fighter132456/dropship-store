@@ -24,6 +24,8 @@ export type EmailData = {
   seller?: { business_name?: string; address?: string; nip?: string };
   contact: string;
   withdrawalUrl?: string;
+  /** The withdrawal information and model form, written into the order e-mail itself: a linked page can change later. */
+  withdrawal?: { title: string; body: string }[];
   confirmUrl?: string;
   unsubscribeUrl?: string;
   orderNo?: string;
@@ -184,6 +186,17 @@ function defaultTemplate(kind: EmailKind, data: EmailData): EmailTemplate {
   };
 }
 
+/** Added under any order e-mail, the store's own or the default one. */
+function withWithdrawal(html: string, sections: EmailData["withdrawal"]): string {
+  if (!sections?.length) return html;
+  const block =
+    `<div style="max-width:560px;margin:0 auto;padding:16px 24px;background:#ffffff;color:#1a1a1a;font-family:Arial,sans-serif;font-size:13px;line-height:1.55;word-break:break-word">` +
+    sections.map((s) => `<h2 style="margin:16px 0 6px;font-size:15px">${esc(s.title)}</h2><p style="margin:0">${esc(s.body).replace(/\n/g, "<br>")}</p>`).join("") +
+    `</div>`;
+  const end = html.lastIndexOf("</body>");
+  return end < 0 ? html + block : html.slice(0, end) + block + html.slice(end);
+}
+
 /** The filled e-mail: the store's own, else the default Polish one; null = neither, the caller keeps the plain one. */
 export function renderEmail(kind: EmailKind, template: unknown, data: EmailData): StoreEmail | null {
   const own = template as Partial<EmailTemplate> | undefined;
@@ -192,9 +205,10 @@ export function renderEmail(kind: EmailKind, template: unknown, data: EmailData)
   const t = usable ? (own as EmailTemplate) : defaultTemplate(kind, data);
   const filled = values(data);
   const plain: Record<string, string> = { store: data.storeName, product: data.product ?? "", total: filled.total, order_no: data.orderNo ?? "" };
+  const html = t.html.replace(/\{\{(\w+)\}\}/g, (_, k: string) => filled[k] ?? "");
   return {
     subject: t.subject.replace(/\{\{(\w+)\}\}/g, (_, k: string) => plain[k] ?? "").replace(/[\r\n]+/g, " ").slice(0, 150),
-    html: t.html.replace(/\{\{(\w+)\}\}/g, (_, k: string) => filled[k] ?? ""),
+    html: kind === "order" ? withWithdrawal(html, data.withdrawal) : html,
     from_name: data.storeName.replace(/[<>"\r\n]/g, "").slice(0, 60),
   };
 }

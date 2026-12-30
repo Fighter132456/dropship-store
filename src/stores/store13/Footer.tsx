@@ -8,6 +8,7 @@ import styles from "./store13.module.css";
 
 export function Store13Footer({ tenant }: { tenant: Tenant }) {
   const email = getTenantSupportEmail(tenant);
+  const seller = tenant.theme_json.legal_entity;
   return (
     <div className={`${fontVars} ${styles.root}`}>
       <footer id="kontakt" className={styles.foot}>
@@ -22,6 +23,11 @@ export function Store13Footer({ tenant }: { tenant: Tenant }) {
             </Link>
           ))}
         </nav>
+        {seller?.business_name && seller.address ? (
+          <p className={styles.footLine}>
+            Sprzedawca: {[seller.business_name, seller.address, seller.nip ? `NIP ${seller.nip}` : ""].filter(Boolean).join(", ")}
+          </p>
+        ) : null}
         <p className={styles.footLine}>{footerLine(tenant)}</p>
       </footer>
     </div>

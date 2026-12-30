@@ -61,3 +61,15 @@ test("in another language no template, or a lacking one, means the plain e-mail"
   assert.equal(renderEmail("order", order, { ...data_en, downloadUrl: "https://s.example/d" }), null);
   assert.equal(renderEmail("signup", { subject: "x", html: "{{confirm_url}}{{seller}}" }, data_en), null);
 });
+
+test("the order e-mail carries the withdrawal information itself, in the default and in a store's own template", async () => {
+  const { renderEmail } = await load();
+  const withdrawal = [{ title: "Jak odstąpić", body: "Wzór:\nJa, [imię i nazwisko] <x>" }];
+  const own = { ...order, html: `<body>${order.html}</body>` };
+  for (const template of [undefined, own]) {
+    const { html } = renderEmail("order", template, { ...data, withdrawal })!;
+    assert.match(html, /Jak odstąpić<\/h2>[\s\S]*Wzór:<br>Ja, \[imię i nazwisko\] &#60;x&#62;/);
+  }
+  assert.match(renderEmail("order", own, { ...data, withdrawal })!.html, /<\/div><\/body>$/);
+  assert.doesNotMatch(renderEmail("signup", undefined, { ...data, withdrawal, confirmUrl: "https://s.example/c" })!.html, /Jak odstąpić/);
+});
