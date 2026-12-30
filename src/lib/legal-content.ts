@@ -522,6 +522,26 @@ export function refundSections(tenant: Tenant): LegalSection[] {
   return [clause, fileComplaints(tenant, polish), sections[sections.length - 1]];
 }
 
+/**
+ * The withdrawal part of the refund policy, for the order e-mail: the policy's own words, without the notes to the owner
+ * and without the sentences that would only hold an empty field.
+ */
+export function withdrawalNotice(tenant: Tenant): LegalSection[] {
+  if (digitalOnly(tenant)) return [];
+  const seller = tenant.theme_json.legal_entity;
+  // the first six sections are about withdrawal; complaints and disputes stay on the page
+  return refundSections(tenant)
+    .slice(0, 6)
+    .map(({ title, body }) => {
+      let text = body;
+      if (!seller?.business_name || !seller.address) {
+        text = text.replace(/ \((?:lub list na adres|or by post):[^)]*\)/, "").replaceAll(`${LEGAL_PLACEHOLDER}, `, "");
+      }
+      if (!seller?.returns_address) text = text.replace(/^(?:Towar odeślij na|Send the goods to): \[FILL:[^\]]*\]\. /, "");
+      return { title, body: text.replace(/ ?\[FILL:[^\]]*\]/g, "") };
+    });
+}
+
 /* ------------------------------------------------------------------ */
 /* Cookies                                                             */
 /* ------------------------------------------------------------------ */
@@ -594,15 +614,22 @@ export function cookieSections(tenant: Tenant): LegalSection[] {
 /* Impressum (seller placeholders unchanged)                           */
 /* ------------------------------------------------------------------ */
 
+/** Every field the seller page would otherwise show as a placeholder is filled in. */
+export function sellerComplete(tenant: Tenant): boolean {
+  const seller = tenant.theme_json.legal_entity;
+  return !!(seller?.business_name && seller.address && seller.nip);
+}
+
 function impressumSectionsPl(tenant: Tenant): LegalSection[] {
   const entity = legalEntity(tenant, true);
   const regonLine = entity.regon ? ` REGON: ${entity.regon}.` : "";
+  const complete = sellerComplete(tenant);
   const sections: LegalSection[] = [
     {
-      title: "Dane sprzedawcy (draft)",
+      title: complete ? "Dane sprzedawcy" : "Dane sprzedawcy (draft)",
       body:
-        `${entity.businessName}\n${entity.address}\nNIP: ${entity.nip}.${regonLine}\nE-mail: ${entity.email}\n\n` +
-        `Powyższe pola są placeholderami do uzupełnienia przed publikacją sklepu.`,
+        `${entity.businessName}\n${entity.address}\nNIP: ${entity.nip}.${regonLine}\nE-mail: ${entity.email}` +
+        (complete ? "" : "\n\nPowyższe pola są placeholderami do uzupełnienia przed publikacją sklepu."),
     },
     {
       title: "Sklep",
@@ -615,7 +642,8 @@ function impressumSectionsPl(tenant: Tenant): LegalSection[] {
     {
       title: "Informacja prawna",
       body:
-        "Niniejsza strona ma charakter informacyjny i nie stanowi porady prawnej. Przed uruchomieniem sprzedaży na żywo uzupełnij dane podmiotu, zweryfikuj wymogi KSeF / VAT i ewentualne rejestracje, jeśli dotyczą Twojej działalności.",
+        "Niniejsza strona ma charakter informacyjny i nie stanowi porady prawnej." +
+        (complete ? "" : " Przed uruchomieniem sprzedaży na żywo uzupełnij dane podmiotu, zweryfikuj wymogi KSeF / VAT i ewentualne rejestracje, jeśli dotyczą Twojej działalności."),
     },
   ];
   return sections;
@@ -623,10 +651,11 @@ function impressumSectionsPl(tenant: Tenant): LegalSection[] {
 
 function impressumSectionsEn(tenant: Tenant): LegalSection[] {
   const entity = legalEntity(tenant, false);
+  const complete = sellerComplete(tenant);
   return [
     {
-      title: "Seller information (draft)",
-      body: `${entity.businessName}\n${entity.address}\nTax ID: ${entity.nip}\nEmail: ${entity.email}\n\nReplace placeholders before go-live.`,
+      title: complete ? "Seller information" : "Seller information (draft)",
+      body: `${entity.businessName}\n${entity.address}\nTax ID: ${entity.nip}\nEmail: ${entity.email}${complete ? "" : "\n\nReplace placeholders before go-live."}`,
     },
     {
       title: "Store",
