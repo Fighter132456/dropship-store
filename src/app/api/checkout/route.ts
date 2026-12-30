@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { SHIPPING_COUNTRIES } from "@/lib/delivery";
 import { consentText, isDigital, splitMetadata } from "@/lib/digital";
 import { isPolishLegal } from "@/lib/legal-content";
 import { getProductsByIds } from "@/lib/products";
@@ -107,7 +108,7 @@ export async function POST(request: Request) {
       ...(ships
         ? {
             shipping_address_collection: {
-              allowed_countries: ["PL", "DE", "CZ", "SK", "AT", "NL", "BE", "FR", "IT", "ES"] as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
+              allowed_countries: [...SHIPPING_COUNTRIES] as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
             },
             phone_number_collection: { enabled: true },
             // prices include delivery: the payment page says so instead of leaving the cost out

@@ -6,6 +6,7 @@ import type { CartItem, Product } from "@/types/store";
 import { QtyStepper } from "@/components/QtyStepper";
 import { knownItems, readCartSnapshot, subscribeCart, withQty, writeCart } from "@/lib/cart-store";
 import { startCheckout } from "@/lib/checkout-client";
+import { shippingCountryNames } from "@/lib/delivery";
 import { consentText, isDigital } from "@/lib/digital";
 import { formatPrice } from "@/lib/format";
 
@@ -13,11 +14,13 @@ type CartViewProps = {
   products: Product[];
   primaryColor?: string;
   polish?: boolean;
+  /** The delivery sentence of the product page: cost, and the time when the store's data states one. */
+  delivery: string;
   /** The store takes no payment yet: say so before the buyer tries. */
   closed?: boolean;
 };
 
-export function CartView({ products, primaryColor = "#2563eb", polish = false, closed = false }: CartViewProps) {
+export function CartView({ products, primaryColor = "#2563eb", polish = false, delivery, closed = false }: CartViewProps) {
   const checkoutFailed = polish ? "Nie udało się rozpocząć płatności" : "Checkout failed";
   const items = useSyncExternalStore(subscribeCart, readCartSnapshot, () => []);
   const [loading, setLoading] = useState(false);
@@ -120,11 +123,14 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
 
       {lines.some((line) => !isDigital(line.product)) ? (
         // prices include delivery: checkout adds nothing, and the terms promise the cost is shown before payment
-        <p className="flex justify-between gap-4 px-4 text-sm">
-          <span>{polish ? "Dostawa" : "Delivery"}</span>
-          <span>{polish ? "w cenie produktu" : "included in the price"}</span>
-        </p>
+        <div className="space-y-1 px-4 text-sm">
+          <p>{delivery}.</p>
+          <p>{polish ? "Kraje dostawy" : "We deliver to"}: {shippingCountryNames(polish)}.</p>
+        </div>
       ) : null}
+      <p className="px-4 text-sm">
+        {polish ? "Płatność kartą i innymi metodami dostępnymi w Stripe Checkout." : "Pay by card or another method available in Stripe Checkout."}
+      </p>
 
       <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
         <span className="text-lg font-semibold">{polish ? "Razem" : "Total"}</span>
