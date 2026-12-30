@@ -26,6 +26,13 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
 
   const productMap = new Map(products.map((p) => [p.id, p]));
 
+  // coming back from the payment page with the browser's back button restores this page as it was left
+  useEffect(() => {
+    const restore = () => setLoading(false);
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
+
   useEffect(() => {
     // an empty list may be a failed read, never a reason to empty the cart
     const stored = readCartSnapshot();
@@ -138,7 +145,6 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
         </label>
       ) : null}
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
       {closed ? <p className="text-sm">{polish ? "Ten sklep nie przyjmuje jeszcze płatności." : "This store is not taking payments yet."}</p> : null}
 
       <button
@@ -156,6 +162,10 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
             ? "Zapłać przez Stripe"
             : "Checkout with Stripe"}
       </button>
+      {/* under the button, its room kept: an error moves nothing */}
+      <p role="alert" className="!mt-2 min-h-10 text-sm text-red-600">
+        {error}
+      </p>
     </div>
   );
 }
