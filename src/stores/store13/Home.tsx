@@ -40,12 +40,14 @@ export async function Store13Home({ tenant, products }: HomeViewProps) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={firstShot.url} alt={firstShot.alt ?? first.title} width={640} height={480} loading="eager" fetchPriority="high" />
                   ) : null}
-                  <span className={styles.tag}>Polecamy</span>
                 </Link>
               </div>
               <div className={styles.panel}>
                 <p className={styles.t1}>{nb(first.title)}</p>
-                <p className={styles.pr}>{formatPrice(first.price_cents)}</p>
+                <div className={styles.priceRow}>
+                  <p className={styles.pr}>{formatPrice(first.price_cents)}</p>
+                  <span className={styles.tag}>Polecamy</span>
+                </div>
                 <div className={styles.buy}>
                   <BuyNowButton productId={first.id} polish className={`${styles.btn} ${styles.lime}`} digital={isDigital(first)} delivery={`${facts.delivery}.`} />
                   <Link href={`/products/${first.id}`} className={`${styles.btn} ${styles.line}`}>
