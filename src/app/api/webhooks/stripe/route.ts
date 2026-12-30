@@ -23,8 +23,8 @@ export async function POST(request: Request) {
   try {
     event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Invalid signature";
-    return NextResponse.json({ error: message }, { status: 400 });
+    console.error("[stripe webhook] signature:", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
   if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
@@ -46,8 +46,7 @@ export async function POST(request: Request) {
       created,
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Order persistence failed";
-    console.error("[stripe webhook]", message);
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("[stripe webhook]", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Order persistence failed" }, { status: 500 });
   }
 }

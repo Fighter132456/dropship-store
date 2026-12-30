@@ -28,3 +28,9 @@ test("webhook address follows the order webhook", async () => {
   assert.equal(newsletterWebhook(undefined), null);
   assert.equal(newsletterWebhook("https://n8n.example/webhook/other"), null);
 });
+
+test("the form names the controller", async () => {
+  const { controllerSentence } = await load();
+  assert.equal(controllerSentence(store({ business_name: "Firma", address: "ul. A 1" }), true), "Administrator danych: Firma, ul. A 1");
+  assert.equal(controllerSentence(store({ business_name: "Firma", address: "ul. A 1" }), false), "Data controller: Firma, ul. A 1");
+});
