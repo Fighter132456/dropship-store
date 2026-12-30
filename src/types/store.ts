@@ -25,6 +25,8 @@ export type TenantShippingRegion = {
 
 export type TenantTheme = {
   logo?: string;
+  /** Raster picture (1200×630) for link previews; absent = a raster logo, else none. */
+  og_image?: string;
   /** SVG shown in the browser tab; absent = the shared favicon.ico. */
   favicon?: string;
   /** A free-licence stock film for the home page (the runner's store_mood_media); never a product picture. */

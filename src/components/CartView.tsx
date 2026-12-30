@@ -138,7 +138,7 @@ export function CartView({ products, primaryColor = "#2563eb", polish = false, c
         </label>
       ) : null}
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="text-sm text-red-800">{error}</p> : null}
       {closed ? <p className="text-sm">{polish ? "Ten sklep nie przyjmuje jeszcze płatności." : "This store is not taking payments yet."}</p> : null}
 
       <button

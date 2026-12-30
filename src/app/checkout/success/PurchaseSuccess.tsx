@@ -61,7 +61,7 @@ export function PurchaseSuccess({ sessionId, primaryColor, polish = false, downl
           </ul>
         ) : null}
         {sessionId ? (
-          <p className="mt-2 text-xs text-slate-400">{polish ? "Nr ref." : "Ref:"} {sessionId.slice(0, 20)}…</p>
+          <p className="mt-2 text-xs text-slate-600">{polish ? "Nr ref." : "Ref:"} {sessionId.slice(0, 20)}…</p>
         ) : null}
         <Link
           href="/"

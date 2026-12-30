@@ -7,6 +7,7 @@ import type { TenantTheme } from "@/types/store";
 export const store13Theme: Partial<TenantTheme> = {
   logo: "/stores/store13/logo.svg",
   favicon: "/stores/store13/favicon.svg",
+  og_image: "/stores/store13/og.png",
   colors: {
     background: "#DAD6F5",
     surface: "#FFFFFF",

@@ -147,6 +147,18 @@ async function main() {
   }
 
   console.log("[rls-smoke] naked anon SELECT blocked OK");
+
+  // --- orders: the public key is refused, directly and embedded in the public product function ---
+  for (const table of ["orders", "order_items", "cj_sync_log"]) {
+    const { error } = await anon.from(table).select("*").limit(1);
+    if (!error) throw new Error(`RLS FAIL: anon may read ${table}`);
+  }
+  const { error: embedErr } = await anon
+    .rpc("get_products_for_tenant", { tenant_uuid: store1.id })
+    .select("id, order_items(*, orders(*))");
+  if (!embedErr) throw new Error("RLS FAIL: anon reaches orders through the product function");
+
+  console.log("[rls-smoke] anon order reads refused OK");
   console.log("[rls-smoke] PASS — tenant isolation verified");
 }
 

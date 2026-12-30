@@ -33,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
+      url: "/",
       locale: "pl_PL",
       ...(ogImage ? { images: [{ url: ogImage, alt: `${tenant.name} logo` }] } : {}),
     },
