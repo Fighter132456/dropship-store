@@ -1,5 +1,5 @@
 import type { Tenant } from "@/types/store";
-import { newsletterOpen } from "@/lib/newsletter";
+import { isFilled, newsletterOpen } from "@/lib/newsletter";
 import { shippingText } from "@/themes/facts";
 
 type LegalSection = {
@@ -440,7 +440,7 @@ function refundSectionsPl(tenant: Tenant): LegalSection[] {
         `Napisz na ${email} (lub list na adres: ${e.businessName}, ${e.address}). Możesz użyć wzoru:\n\n` +
         `Adresat: ${e.businessName}, ${e.address}, ${email}.\n` +
         "Ja, [imię i nazwisko], odstępuję od umowy sprzedaży następujących towarów: [nazwa/SKU], zamówienie nr [numer], zamówione dnia [data], odebrane dnia [data]. Adres: [adres konsumenta]. Data i podpis (tylko w wersji papierowej): [data].\n\n" +
-        `Wzór nie jest obowiązkowy. Potwierdzimy otrzymanie oświadczenia e-mailem. ${fill("przycisk „Odstąp od umowy” w sklepie — patrz lista dla właściciela")}`,
+        `Wzór nie jest obowiązkowy. Potwierdzimy otrzymanie oświadczenia e-mailem.`,
     },
     {
       title: "Adres zwrotów",
@@ -456,7 +456,7 @@ function refundSectionsPl(tenant: Tenant): LegalSection[] {
     },
     {
       title: "Wyjątki",
-      body: `Prawo odstąpienia nie przysługuje m.in. dla towarów w zapieczętowanym opakowaniu, które po otwarciu nie nadają się do zwrotu ze względów higienicznych lub ochrony zdrowia, oraz towarów wykonanych według specyfikacji konsumenta (art. 38 ustawy o prawach konsumenta). Każdy produkt objęty wyjątkiem oznaczamy przed zakupem na jego stronie. ${fill("lista produktów objętych wyjątkiem")}`,
+      body: `Prawo odstąpienia nie przysługuje m.in. dla towarów w zapieczętowanym opakowaniu, które po otwarciu nie nadają się do zwrotu ze względów higienicznych lub ochrony zdrowia, oraz towarów wykonanych według specyfikacji konsumenta (art. 38 ustawy o prawach konsumenta). Każdy produkt objęty wyjątkiem oznaczamy przed zakupem na jego stronie.`,
     },
     {
       title: "Reklamacje",
@@ -484,7 +484,7 @@ function refundSectionsEn(tenant: Tenant): LegalSection[] {
         `Write to ${email} (or by post: ${e.businessName}, ${e.address}). You may use this model form:\n\n` +
         `To: ${e.businessName}, ${e.address}, ${email}.\n` +
         "I, [name], withdraw from the contract of sale of: [item/SKU], order no. [number], ordered on [date], received on [date]. Address: [consumer address]. Date and signature (paper only): [date].\n\n" +
-        `The form is optional. We confirm receipt by e-mail. ${fill("“withdraw from contract” button in the store, see owner list")}`,
+        `The form is optional. We confirm receipt by e-mail.`,
     },
     {
       title: "Returns address",
@@ -500,7 +500,7 @@ function refundSectionsEn(tenant: Tenant): LegalSection[] {
     },
     {
       title: "Exceptions",
-      body: `No withdrawal for e.g. sealed goods that cannot be returned for health or hygiene reasons once opened, and goods made to the consumer's specification (Polish Consumer Rights Act art. 38). We mark every such product on its page before purchase. ${fill("list of affected products")}`,
+      body: `No withdrawal for e.g. sealed goods that cannot be returned for health or hygiene reasons once opened, and goods made to the consumer's specification (Polish Consumer Rights Act art. 38). We mark every such product on its page before purchase.`,
     },
     {
       title: "Complaints",
@@ -594,15 +594,22 @@ export function cookieSections(tenant: Tenant): LegalSection[] {
 /* Impressum (seller placeholders unchanged)                           */
 /* ------------------------------------------------------------------ */
 
+/** The draft marks and the notes to the owner go once the seller's data is in. */
+function sellerFilled(tenant: Tenant): boolean {
+  const seller = tenant.theme_json.legal_entity;
+  return [seller?.business_name, seller?.address, seller?.nip].every(isFilled);
+}
+
 function impressumSectionsPl(tenant: Tenant): LegalSection[] {
   const entity = legalEntity(tenant, true);
   const regonLine = entity.regon ? ` REGON: ${entity.regon}.` : "";
+  const filled = sellerFilled(tenant);
   const sections: LegalSection[] = [
     {
-      title: "Dane sprzedawcy (draft)",
+      title: filled ? "Dane sprzedawcy" : "Dane sprzedawcy (draft)",
       body:
-        `${entity.businessName}\n${entity.address}\nNIP: ${entity.nip}.${regonLine}\nE-mail: ${entity.email}\n\n` +
-        `Powyższe pola są placeholderami do uzupełnienia przed publikacją sklepu.`,
+        `${entity.businessName}\n${entity.address}\nNIP: ${entity.nip}.${regonLine}\nE-mail: ${entity.email}` +
+        (filled ? "" : "\n\nPowyższe pola są placeholderami do uzupełnienia przed publikacją sklepu."),
     },
     {
       title: "Sklep",
@@ -615,7 +622,8 @@ function impressumSectionsPl(tenant: Tenant): LegalSection[] {
     {
       title: "Informacja prawna",
       body:
-        "Niniejsza strona ma charakter informacyjny i nie stanowi porady prawnej. Przed uruchomieniem sprzedaży na żywo uzupełnij dane podmiotu, zweryfikuj wymogi KSeF / VAT i ewentualne rejestracje, jeśli dotyczą Twojej działalności.",
+        "Niniejsza strona ma charakter informacyjny i nie stanowi porady prawnej." +
+        (filled ? "" : " Przed uruchomieniem sprzedaży na żywo uzupełnij dane podmiotu, zweryfikuj wymogi KSeF / VAT i ewentualne rejestracje, jeśli dotyczą Twojej działalności."),
     },
   ];
   return sections;
@@ -623,10 +631,11 @@ function impressumSectionsPl(tenant: Tenant): LegalSection[] {
 
 function impressumSectionsEn(tenant: Tenant): LegalSection[] {
   const entity = legalEntity(tenant, false);
+  const filled = sellerFilled(tenant);
   return [
     {
-      title: "Seller information (draft)",
-      body: `${entity.businessName}\n${entity.address}\nTax ID: ${entity.nip}\nEmail: ${entity.email}\n\nReplace placeholders before go-live.`,
+      title: filled ? "Seller information" : "Seller information (draft)",
+      body: `${entity.businessName}\n${entity.address}\nTax ID: ${entity.nip}\nEmail: ${entity.email}${filled ? "" : "\n\nReplace placeholders before go-live."}`,
     },
     {
       title: "Store",

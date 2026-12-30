@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { firstPhoto, storeEmail, storeFields } from "@/lib/email-data";
 import { getProductsForCurrentTenant } from "@/lib/products";
 import { isPolishLegal } from "@/lib/legal-content";
-import { cleanEmail, consentSentence, newsletterOpen, newsletterWebhook, SEND_LIMITS } from "@/lib/newsletter";
+import { cleanEmail, clientAllowed, consentSentence, newsletterOpen, newsletterWebhook, SEND_LIMITS } from "@/lib/newsletter";
 import { getSiteOrigin } from "@/lib/site-url";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getTenant } from "@/lib/tenant";
@@ -37,6 +37,8 @@ export async function POST(request: Request) {
     if (!newsletterOpen(tenant)) return done("error");
     // a field people do not see: whatever fills it is a bot, and it is told all went well
     if (form.get("website")) return done("sent");
+    // Vercel writes these headers itself, a client cannot choose its own value there
+    if (!clientAllowed(request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown")) return done("busy");
     const email = cleanEmail(form.get("email"));
     if (!email || form.get("consent") !== "yes") return done("invalid");
 
