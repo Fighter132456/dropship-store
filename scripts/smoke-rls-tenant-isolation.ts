@@ -147,6 +147,19 @@ async function main() {
   }
 
   console.log("[rls-smoke] naked anon SELECT blocked OK");
+  // --- the public key reads no orders, neither directly nor embedded behind the product function ---
+  for (const table of ["orders", "order_items", "cj_sync_log"]) {
+    const { data } = await anon.from(table).select("id");
+    if (data && data.length > 0) throw new Error(`RLS FAIL: anon reads ${table}`);
+  }
+  const { error: embedErr } = await anon
+    .rpc("get_products_for_tenant", { tenant_uuid: store1.id })
+    .select("id, order_items(orders(customer_email, shipping_json))");
+  if (embedErr?.code !== "42501") {
+    throw new Error(`RLS FAIL: anon embed of orders was not denied: ${embedErr?.message ?? "no error"}`);
+  }
+  console.log("[rls-smoke] anon order reads blocked OK");
+
   console.log("[rls-smoke] PASS — tenant isolation verified");
 }
 

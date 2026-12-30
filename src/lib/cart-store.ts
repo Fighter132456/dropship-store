@@ -1,4 +1,4 @@
-import type { CartItem } from "@/types/store";
+import type { CartItem, CheckoutItem } from "@/types/store";
 
 export const CART_KEY = "dropship-cart";
 
@@ -41,6 +41,22 @@ export function clearPaidCart(sessionId: string): void {
 }
 
 export const MAX_QTY = 99;
+/** Stripe Checkout takes at most this many lines in payment mode. */
+export const MAX_LINES = 100;
+const PRODUCT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The checkout's reading of what a browser (or anything else) sent: only id and quantity are kept; null = refuse. */
+export function parseCheckoutItems(raw: unknown): CheckoutItem[] | null {
+  if (!Array.isArray(raw) || raw.length > MAX_LINES) return null;
+  const items = new Map<string, CheckoutItem>();
+  for (const entry of raw as unknown[]) {
+    const { productId, qty } = (entry ?? {}) as Record<string, unknown>;
+    if (typeof productId !== "string" || !PRODUCT_ID.test(productId) || items.has(productId)) return null;
+    if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return null;
+    items.set(productId, { productId, qty });
+  }
+  return [...items.values()];
+}
 
 /** The cart with this product at the given quantity; zero or less takes it out. */
 export function withQty(items: CartItem[], productId: string, qty: number): CartItem[] {
