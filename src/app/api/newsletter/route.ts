@@ -46,10 +46,15 @@ export async function POST(request: Request) {
     // the same answer as for a new address: the form never tells who is on the list
     if (row?.status === "confirmed" || (row?.last_sent_at && Date.now() - Date.parse(row.last_sent_at) < SEND_LIMITS.againAfterMs)) return done("sent");
 
-    const since = (ms: number) => table().select("id", { count: "exact", head: true }).gt("last_sent_at", new Date(Date.now() - ms).toISOString());
-    const [store, all] = await Promise.all([since(3_600_000).eq("tenant_id", tenant.id), since(24 * 3_600_000)]);
-    if (store.error || all.error) throw new Error(store.error?.message ?? all.error?.message);
-    if ((store.count ?? 0) >= SEND_LIMITS.storePerHour || (all.count ?? 0) >= SEND_LIMITS.allPerDay) return done("busy");
+    const url = newsletterWebhook(process.env.N8N_ORDER_FULFILL_WEBHOOK_URL);
+    if (!url) throw new Error("newsletter webhook is not configured");
+    // every attempt to send counts, a repeat to the same address too
+    const claim = await createAdminClient().rpc("claim_newsletter_send", { tenant_uuid: tenant.id, store_per_hour: SEND_LIMITS.storePerHour, all_per_day: SEND_LIMITS.allPerDay });
+    if (claim.error) throw new Error(claim.error.message);
+    if (!claim.data) {
+      console.error(`[newsletter] send limit reached, store ${tenant.slug}`);
+      return done("busy");
+    }
 
     const polish = isPolishLegal(tenant);
     const now = new Date().toISOString();
@@ -62,8 +67,6 @@ export async function POST(request: Request) {
       .single();
     if (saved.error) throw new Error(saved.error.message);
 
-    const url = newsletterWebhook(process.env.N8N_ORDER_FULFILL_WEBHOOK_URL);
-    if (!url) throw new Error("newsletter webhook is not configured");
     const link = `${await getSiteOrigin(tenant)}/newsletter?t=${saved.data.token}`;
     const links = { confirm_url: `${link}&a=confirm`, unsubscribe_url: `${link}&a=unsubscribe` };
     let own = null;

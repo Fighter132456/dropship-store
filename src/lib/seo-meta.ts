@@ -9,12 +9,12 @@ import { statedReturnDays } from "@/themes/facts";
 import { cutSnippet } from "@/lib/snippet";
 
 export function tenantOgImageUrl(tenant: Tenant, siteOrigin: string): string | undefined {
-  const logo = tenant.theme_json.logo;
+  const image = tenant.theme_json.og_image ?? tenant.theme_json.logo;
   // share previews cannot draw SVG; without a raster picture they get the text card
-  if (!logo || /\.svg(\?|$)/i.test(logo)) {
+  if (!image || /\.svg(\?|$)/i.test(image)) {
     return undefined;
   }
-  return logo.startsWith("http") ? logo : `${siteOrigin}${logo}`;
+  return image.startsWith("http") ? image : `${siteOrigin}${image}`;
 }
 
 export function homePageTitle(tenant: Tenant): string {
@@ -74,6 +74,8 @@ export function buildLegalMetadata(
   const description = polish
     ? `${title} sklepu ${tenant.name} (${tenant.domain}).`
     : `${title} for ${tenant.name} (${tenant.domain}).`;
+  // a page's openGraph replaces the layout's whole, so the picture is named again; metadataBase completes the addresses
+  const ogImage = tenantOgImageUrl(tenant, "");
 
   return {
     title,
@@ -83,7 +85,9 @@ export function buildLegalMetadata(
       title: `${title} · ${tenant.name}`,
       description,
       type: "website",
+      url: pathname,
       locale: polish ? "pl_PL" : "en_US",
+      ...(ogImage ? { images: [{ url: ogImage, alt: `${tenant.name} logo` }] } : {}),
     },
     robots: { index: true, follow: true },
   };

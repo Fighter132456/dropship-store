@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { isPolishLegal } from "@/lib/legal-content";
 import { mainPhoto } from "@/lib/media";
 import { getProductForCurrentTenant } from "@/lib/products";
 import { productMetaDescription } from "@/lib/seo-meta";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const product = await getProductForCurrentTenant(id);
   if (!product) {
-    return { title: "Product not found" };
+    return { title: isPolishLegal(tenant) ? "Nie znaleziono strony" : "Product not found" };
   }
 
   // already at most 155 characters and cut at a word boundary (see productMetaDescription)
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       title: product.title,
       description,
       type: "website",
+      url: `/products/${product.id}`,
       locale: "pl_PL",
       ...(mainPhoto(product) ? { images: [{ url: mainPhoto(product)!.url }] } : {}),
     },
