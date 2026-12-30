@@ -286,7 +286,7 @@ function termsSectionsPl(tenant: Tenant): LegalSection[] {
     {
       title: "3. Ceny i płatność",
       body:
-        `Ceny są podane w ${fill("waluta")} z podatkiem VAT ${fill("stawka lub informacja o braku VAT przed rejestracją")}. Płatność kartą i innymi metodami dostępnymi w Stripe Checkout. ` +
+        `Ceny są podane w złotych (PLN) z podatkiem VAT ${fill("stawka lub informacja o braku VAT przed rejestracją")}. Płatność kartą i innymi metodami dostępnymi w Stripe Checkout. ` +
         "Jeśli pokazujemy obniżkę ceny, podajemy też najniższą cenę z 30 dni przed obniżką. " +
         `Zastrzegamy anulowanie zamówienia przy oczywistym błędzie ceny; zwrócimy wtedy całą zapłaconą kwotę. ${fill("prawnik: potwierdzić skuteczność tej klauzuli wobec konsumentów")}`,
     },
@@ -350,7 +350,7 @@ function termsSectionsEn(tenant: Tenant): LegalSection[] {
     {
       title: "3. Prices and payment",
       body:
-        `Prices are in ${fill("currency")} including VAT ${fill("rate, or a statement if not yet VAT-registered")}. Payment through Stripe Checkout. ` +
+        `Prices are in Polish złoty (PLN) including VAT ${fill("rate, or a statement if not yet VAT-registered")}. Payment through Stripe Checkout. ` +
         "When we show a price reduction we also show the lowest price in the 30 days before it. " +
         `We may cancel an order with an obvious pricing error and will refund everything paid. ${fill("lawyer to confirm this clause against consumers")}`,
     },

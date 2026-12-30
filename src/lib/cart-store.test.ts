@@ -90,3 +90,13 @@ test("addToCart adds pieces; a file stays at one", async () => {
   assert.equal(addToCart("file", 1, true), 1);
   assert.equal(addToCart("file", 1, true), 1);
 });
+
+test("checkout refuses malformed and oversized carts and drops extra fields", async () => {
+  const { parseCheckoutItems } = (await load()) as unknown as { parseCheckoutItems: (raw: unknown) => unknown };
+  const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+  for (const bad of ["abc", {}, [null], [5], [{ qty: 1 }], [{ productId: "x", qty: 1 }], [{ productId: id(1), qty: "2" }], [{ productId: id(1), qty: 1.5 }], [{ productId: id(1), qty: 0 }], [{ productId: id(1), qty: 100 }], [{ productId: id(1), qty: 1 }, { productId: id(1), qty: 1 }], Array.from({ length: 101 }, (_, i) => ({ productId: id(i), qty: 1 }))]) {
+    assert.equal(parseCheckoutItems(bad), null, JSON.stringify(bad).slice(0, 80));
+  }
+  assert.deepEqual(parseCheckoutItems([{ productId: id(1), qty: 99, price: 1, role: "admin" }]), [{ productId: id(1), qty: 99 }]);
+  assert.deepEqual(parseCheckoutItems([]), []);
+});

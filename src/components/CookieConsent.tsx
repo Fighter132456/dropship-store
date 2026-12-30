@@ -28,6 +28,17 @@ function setConsent(value: ConsentValue) {
   window.dispatchEvent(new Event("cookie-consent-update"));
 }
 
+/** True only after the visitor accepted analytics. */
+export function useAnalyticsAllowed(): boolean {
+  return useSyncExternalStore(subscribeConsent, readConsent, () => null) === "analytics";
+}
+
+/** Forgets the choice and reloads: an analytics script already running stops, and the banner asks again. */
+export function resetConsent() {
+  document.cookie = `${CONSENT_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+  window.location.reload();
+}
+
 /** State and action of the consent choice, for a store that draws its own banner (src/stores/<slug>/Consent.tsx, registered in chrome.ts). */
 export function useCookieConsent(): { visible: boolean; choose: (value: ConsentValue) => void } {
   const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
@@ -46,8 +57,8 @@ export function consentCopy(polish: boolean, linkClass: string, linkStyle?: CSSP
         label: "Zgoda na pliki cookies",
         text: (
           <>
-            Niezbędne cookies: koszyk i rozpoznanie sklepu. Anonimowa analityka Umami (bez cookies reklamowych) może
-            działać przy każdej wizycie. {link("/cookie-policy", "Polityka cookies")}
+            Niezbędne cookies: koszyk i rozpoznanie sklepu. Anonimowa analityka Umami (bez cookies reklamowych) działa
+            tylko po Twojej zgodzie. {link("/cookie-policy", "Polityka cookies")}
             {" · "}
             {link("/privacy-policy", "prywatność")}
           </>
@@ -59,8 +70,8 @@ export function consentCopy(polish: boolean, linkClass: string, linkStyle?: CSSP
         label: "Cookie consent",
         text: (
           <>
-            Essential cookies: cart and checkout. Anonymous Umami analytics (cookieless, no data sold) runs on every
-            visit. {link("/cookie-policy", "Cookie Policy")}
+            Essential cookies: cart and checkout. Anonymous Umami analytics (cookieless, no data sold) runs only if
+            you accept it. {link("/cookie-policy", "Cookie Policy")}
             {" · "}
             {link("/privacy-policy", "Privacy")}
           </>

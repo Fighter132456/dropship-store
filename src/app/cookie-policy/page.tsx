@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { LegalDocument } from "@/components/LegalDocument";
 import { StoreShell } from "@/components/StoreShell";
-import { cookieSections, legalPageTitle } from "@/lib/legal-content";
+import { cookieSections, isPolishLegal, legalPageTitle } from "@/lib/legal-content";
 import { buildLegalMetadata } from "@/lib/seo-meta";
 import { getTenant } from "@/lib/tenant";
 
@@ -23,6 +24,7 @@ export default async function CookiePolicyPage() {
         title={legalPageTitle(tenant, "cookie")}
         sections={cookieSections(tenant)}
       />
+      <CookieSettingsButton polish={isPolishLegal(tenant)} />
     </StoreShell>
   );
 }
