@@ -35,3 +35,12 @@ test("a refusal is thrown with its reason and nothing opens", async () => {
   fake(200, {});
   await assert.rejects(startCheckout([], false, "nie"), /^Error: nie$/);
 });
+
+test("no connection or a page instead of JSON gives the store's own words, not the browser's", async () => {
+  const { startCheckout } = await load();
+  fake(200, {});
+  globalThis.fetch = (async () => Promise.reject(new TypeError("Failed to fetch"))) as typeof fetch;
+  await assert.rejects(startCheckout([], false, "nie"), /^Error: nie$/);
+  globalThis.fetch = (async () => new Response("<html>502</html>", { status: 502 })) as typeof fetch;
+  await assert.rejects(startCheckout([], false, "nie"), /^Error: nie$/);
+});

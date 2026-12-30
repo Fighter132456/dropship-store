@@ -16,17 +16,12 @@ type CheckoutBody = {
 };
 
 export async function POST(request: Request) {
+  // the buyer's language; Polish until the store is read
+  let polish = true;
   try {
     const tenantId = await getTenantId();
     if (!tenantId) {
-      return NextResponse.json({ error: "Tenant context missing" }, { status: 400 });
-    }
-
-    const body = (await request.json()) as CheckoutBody;
-    const items = body.items ?? [];
-
-    if (items.length === 0) {
-      return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
+      return NextResponse.json({ error: "Nie udało się rozpoznać sklepu. Odśwież stronę i spróbuj ponownie." }, { status: 400 });
     }
 
     const tenant = await getTenant();
@@ -34,8 +29,16 @@ export async function POST(request: Request) {
       console.error("[checkout] tenant could not be read");
       return NextResponse.json({ error: "Sklep chwilowo niedostępny. Spróbuj za chwilę." }, { status: 503 });
     }
+    polish = isPolishLegal(tenant);
+
+    const body = (await request.json()) as CheckoutBody;
+    const items = body.items ?? [];
+
+    if (items.length === 0) {
+      return NextResponse.json({ error: polish ? "Koszyk jest pusty." : "Your cart is empty." }, { status: 400 });
+    }
+
     if (salesClosed(process.env.STRIPE_SECRET_KEY, tenant.theme_json)) {
-      const polish = isPolishLegal(tenant);
       return NextResponse.json({ error: polish ? "Ten sklep nie przyjmuje jeszcze płatności." : "This store is not taking payments yet." }, { status: 403 });
     }
 
@@ -55,14 +58,13 @@ export async function POST(request: Request) {
     const digital = products.filter(isDigital);
     if (digital.length > 0) {
       if (body.digitalConsent !== true) {
-        const polish = isPolishLegal(tenant);
         return NextResponse.json({ error: polish ? "Zaznacz zgodę na natychmiastowe dostarczenie pliku." : "Tick the consent to immediate delivery of the file." }, { status: 400 });
       }
       // never take money for a file that is not there
       const { data: files, error } = await createAdminClient().from("product_files").select("product_id").in("product_id", digital.map((p) => p.id));
       if (error) throw new Error(error.message);
       if ((files ?? []).length < digital.length) {
-        return NextResponse.json({ error: isPolishLegal(tenant) ? "Ten plik nie jest jeszcze dostępny." : "This file is not available yet." }, { status: 409 });
+        return NextResponse.json({ error: polish ? "Ten plik nie jest jeszcze dostępny." : "This file is not available yet." }, { status: 409 });
       }
     }
     const ships = digital.length < productMap.size;
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
     for (const item of items) {
       const product = productMap.get(item.productId);
       if (!product || !Number.isInteger(item.qty) || item.qty < 1) {
-        return NextResponse.json({ error: "Invalid cart item" }, { status: 400 });
+        return NextResponse.json({ error: polish ? "Nie można kupić jednej z pozycji w koszyku. Odśwież stronę i spróbuj ponownie." : "One of the items in your cart cannot be bought. Reload the page and try again." }, { status: 400 });
       }
 
       lineItems.push({
@@ -111,24 +113,24 @@ export async function POST(request: Request) {
             },
             phone_number_collection: { enabled: true },
             // prices include delivery: the payment page says so instead of leaving the cost out
-            shipping_options: [{ shipping_rate_data: { type: "fixed_amount" as const, fixed_amount: { amount: 0, currency: "pln" }, display_name: isPolishLegal(tenant) ? "Dostawa (w cenie)" : "Delivery (included)" } }],
+            shipping_options: [{ shipping_rate_data: { type: "fixed_amount" as const, fixed_amount: { amount: 0, currency: "pln" }, display_name: polish ? "Dostawa (w cenie)" : "Delivery (included)" } }],
           }
         : {}),
       metadata: {
         tenant_id: tenantId,
         ...splitMetadata("order_items", JSON.stringify(orderItems)),
-        ...(digital.length > 0 ? { digital_consent_at: new Date().toISOString(), digital_consent_text: consentText(isPolishLegal(tenant)) } : {}),
+        ...(digital.length > 0 ? { digital_consent_at: new Date().toISOString(), digital_consent_text: consentText(polish) } : {}),
       },
     });
 
     if (!session.url) {
-      return NextResponse.json({ error: "Failed to create checkout session" }, { status: 500 });
+      return NextResponse.json({ error: polish ? "Nie udało się rozpocząć płatności. Spróbuj ponownie." : "Checkout failed. Please try again." }, { status: 500 });
     }
 
     return NextResponse.json({ url: session.url });
   } catch (err) {
     // the cause (database, Stripe, settings) goes to the log; the buyer's screen gets no internals
     console.error("[checkout]", err instanceof Error ? err.message : err);
-    return NextResponse.json({ error: "Nie udało się rozpocząć płatności. Spróbuj ponownie." }, { status: 500 });
+    return NextResponse.json({ error: polish ? "Nie udało się rozpocząć płatności. Spróbuj ponownie." : "Checkout failed. Please try again." }, { status: 500 });
   }
 }
