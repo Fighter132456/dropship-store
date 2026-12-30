@@ -34,7 +34,7 @@ export function ProductCard({ product, primaryColor = "#2563eb", polish = false,
             className="h-full w-full object-cover transition group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-slate-400">{polish ? "Brak zdjęcia" : "No image"}</div>
+          <div className="flex h-full items-center justify-center text-slate-600">{polish ? "Brak zdjęcia" : "No image"}</div>
         )}
       </div>
       <div className={`flex flex-1 flex-col gap-2 ${plain ? "items-center text-center" : "p-4"}`}>

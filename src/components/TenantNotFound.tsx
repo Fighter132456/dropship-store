@@ -11,7 +11,7 @@ export function TenantNotFound({ host }: TenantNotFoundProps) {
           ? `No active store is configured for "${host}".`
           : "This domain is not linked to an active store."}
       </p>
-      <p className="mt-4 text-sm text-slate-500">
+      <p className="mt-4 text-sm text-slate-600">
         Local dev: use{" "}
         <code className="rounded bg-slate-100 px-1.5 py-0.5">?tenant=store1</code> or{" "}
         <code className="rounded bg-slate-100 px-1.5 py-0.5">store1.localhost:3000</code>
