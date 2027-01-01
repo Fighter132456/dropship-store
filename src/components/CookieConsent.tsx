@@ -34,6 +34,47 @@ export function useCookieConsent(): { visible: boolean; choose: (value: ConsentV
   return { visible: consent === null, choose: setConsent };
 }
 
+/** True only after the visitor accepted analytics; false on the server and before the choice. */
+export function useAnalyticsConsent(): boolean {
+  return useSyncExternalStore(subscribeConsent, readConsent, () => null) === "analytics";
+}
+
+/** Footer control that takes the choice back and shows the banner again. */
+export function ConsentReset({ polish, className, style }: { polish: boolean; className?: string; style?: CSSProperties }) {
+  const reset = () => {
+    const tracking = readConsent() === "analytics";
+    document.cookie = `${CONSENT_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+    if (tracking) {
+      // a script already on the page cannot be unloaded: start the page again without it, at the top where some stores have the banner
+      window.history.scrollRestoration = "manual";
+      window.location.reload();
+      return;
+    }
+    window.dispatchEvent(new Event("cookie-consent-update"));
+    requestAnimationFrame(() => document.querySelector('[role="dialog"]')?.scrollIntoView({ block: "nearest" }));
+  };
+  // a link, so that every store's footer styles it like its neighbours
+  return (
+    <a
+      href="/cookie-policy"
+      role="button"
+      className={className}
+      style={style}
+      onClick={(event) => {
+        event.preventDefault();
+        reset();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== " ") return;
+        event.preventDefault();
+        reset();
+      }}
+    >
+      {polish ? "Zmień zgodę" : "Change consent"}
+    </a>
+  );
+}
+
 /** The legal text and the labels of the banner: shared, so a store's own banner cannot drift from what the cookie policy says. */
 export function consentCopy(polish: boolean, linkClass: string, linkStyle?: CSSProperties) {
   const link = (href: string, label: string): ReactNode => (
@@ -46,8 +87,8 @@ export function consentCopy(polish: boolean, linkClass: string, linkStyle?: CSSP
         label: "Zgoda na pliki cookies",
         text: (
           <>
-            Niezbędne cookies: koszyk i rozpoznanie sklepu. Anonimowa analityka Umami (bez cookies reklamowych) może
-            działać przy każdej wizycie. {link("/cookie-policy", "Polityka cookies")}
+            Niezbędne cookies: koszyk i rozpoznanie sklepu. Anonimowa analityka Umami (bez cookies reklamowych) działa
+            tylko po Twojej akceptacji. {link("/cookie-policy", "Polityka cookies")}
             {" · "}
             {link("/privacy-policy", "prywatność")}
           </>
@@ -59,8 +100,8 @@ export function consentCopy(polish: boolean, linkClass: string, linkStyle?: CSSP
         label: "Cookie consent",
         text: (
           <>
-            Essential cookies: cart and checkout. Anonymous Umami analytics (cookieless, no data sold) runs on every
-            visit. {link("/cookie-policy", "Cookie Policy")}
+            Essential cookies: cart and checkout. Anonymous Umami analytics (cookieless, no data sold) runs only if
+            you accept it. {link("/cookie-policy", "Cookie Policy")}
             {" · "}
             {link("/privacy-policy", "Privacy")}
           </>

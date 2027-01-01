@@ -90,3 +90,15 @@ test("addToCart adds pieces; a file stays at one", async () => {
   assert.equal(addToCart("file", 1, true), 1);
   assert.equal(addToCart("file", 1, true), 1);
 });
+
+test("checkout accepts only a list of 1 to 99 pieces per product", async () => {
+  const path = "./cart-store.ts";
+  const { parseCartItems } = (await import(path)) as { parseCartItems: (raw: unknown) => unknown };
+  assert.deepEqual(parseCartItems([{ productId: "a", qty: 99, price: 1, role: "admin", user_id: "x" }]), [{ productId: "a", qty: 99 }]);
+  assert.deepEqual(parseCartItems([]), []);
+  const line = { productId: "a", qty: 1 };
+  const bad = ["abc", 5, { length: 1 }, [null], ["a"], [{ qty: 1 }], [{ productId: 7, qty: 1 }], [line, line],
+    ...[0, -1, 1.5, 100, 1e9, "2", null].map((qty) => [{ productId: "a", qty }]),
+    Array.from({ length: 101 }, (_, i) => ({ productId: String(i), qty: 1 }))];
+  for (const raw of bad) assert.equal(parseCartItems(raw), null, JSON.stringify(raw).slice(0, 60));
+});

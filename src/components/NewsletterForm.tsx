@@ -28,6 +28,9 @@ export function NewsletterForm({ tenant }: { tenant: Tenant }) {
             <Link href="/privacy-policy" className="underline">{polish ? "Polityka prywatności" : "Privacy policy"}</Link>
           </span>
         </label>
+        <p>
+          {polish ? "Administratorem Twoich danych jest" : "Your data is controlled by"}: {tenant.theme_json.legal_entity?.business_name?.trim()}
+        </p>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       </form>
     </section>

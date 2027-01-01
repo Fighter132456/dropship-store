@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConsentReset } from "@/components/CookieConsent";
 import type { Tenant } from "@/types/store";
 import { footerLegalLinks, isPolishLegal } from "@/lib/legal-content";
 
@@ -45,6 +46,7 @@ export function Footer({ tenant }: FooterProps) {
               {link.label}
             </Link>
           ))}
+          <ConsentReset polish={isPolishLegal(tenant)} className="inline-flex min-h-11 items-center px-2 hover:underline" style={{ color: primary }} />
           <a
             href={`mailto:${supportEmail}`}
             className="inline-flex min-h-11 items-center px-2 hover:underline"
