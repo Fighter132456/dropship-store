@@ -2,13 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { useAnalyticsConsent } from "@/components/CookieConsent";
 
 type AnalyticsLoaderProps = {
   websiteId?: string;
   baseUrl?: string;
 };
 
-/** Umami script.js is cookieless — load on every page view when configured. */
+/** Umami (cookieless) loads only after the visitor accepts analytics. */
 export function AnalyticsLoader({
   websiteId,
   baseUrl = "https://analytics.fighter132456.pl",
@@ -16,7 +17,8 @@ export function AnalyticsLoader({
   // only the page whose address carries the buyer's key; campaign tags elsewhere stay
   const path = usePathname();
   const secretInAddress = path?.startsWith("/checkout/success") || path?.startsWith("/newsletter"); // the newsletter link carries the subscriber's token
-  if (!websiteId) {
+  const accepted = useAnalyticsConsent();
+  if (!websiteId || !accepted) {
     return null;
   }
 

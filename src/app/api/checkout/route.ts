@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { parseCartItems } from "@/lib/cart-store";
 import { consentText, isDigital, splitMetadata } from "@/lib/digital";
 import { isPolishLegal } from "@/lib/legal-content";
 import { getProductsByIds } from "@/lib/products";
@@ -10,7 +11,7 @@ import { getTenant, getTenantId } from "@/lib/tenant";
 import type { CheckoutItem } from "@/types/store";
 
 type CheckoutBody = {
-  items?: CheckoutItem[];
+  items?: unknown;
   /** The buyer ticked the digital-content consent (needed when the cart holds a file). */
   digitalConsent?: boolean;
 };
@@ -22,9 +23,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Tenant context missing" }, { status: 400 });
     }
 
-    const body = (await request.json()) as CheckoutBody;
-    const items = body.items ?? [];
+    const body = (await request.json().catch(() => null)) as CheckoutBody | null;
+    const items = parseCartItems(body?.items ?? []);
 
+    if (!items) {
+      return NextResponse.json({ error: "Invalid cart item" }, { status: 400 });
+    }
     if (items.length === 0) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
     }
@@ -54,7 +58,7 @@ export async function POST(request: Request) {
 
     const digital = products.filter(isDigital);
     if (digital.length > 0) {
-      if (body.digitalConsent !== true) {
+      if (body?.digitalConsent !== true) {
         const polish = isPolishLegal(tenant);
         return NextResponse.json({ error: polish ? "Zaznacz zgodę na natychmiastowe dostarczenie pliku." : "Tick the consent to immediate delivery of the file." }, { status: 400 });
       }
@@ -71,7 +75,7 @@ export async function POST(request: Request) {
 
     for (const item of items) {
       const product = productMap.get(item.productId);
-      if (!product || !Number.isInteger(item.qty) || item.qty < 1) {
+      if (!product) {
         return NextResponse.json({ error: "Invalid cart item" }, { status: 400 });
       }
 

@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { ConsentReset } from "@/components/CookieConsent";
 import { footerLine } from "@/components/Footer";
 import { getTenantSupportEmail } from "@/lib/faq-content";
-import { footerLegalLinks } from "@/lib/legal-content";
+import { footerLegalLinks, isPolishLegal } from "@/lib/legal-content";
 import type { Tenant } from "@/types/store";
 import { fontVars } from "./fonts";
 import styles from "./store7.module.css";
@@ -19,6 +20,7 @@ export function Store7Footer({ tenant }: { tenant: Tenant }) {
               {link.label}
             </Link>
           ))}
+          <ConsentReset polish={isPolishLegal(tenant)} />
           <span>{tenant.name}</span>
         </nav>
         <p className={styles.footLine}>{footerLine(tenant)}</p>

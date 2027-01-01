@@ -42,6 +42,22 @@ export function clearPaidCart(sessionId: string): void {
 
 export const MAX_QTY = 99;
 
+/**
+ * The cart as the checkout accepts it, or null to refuse it: the request body can come from anyone.
+ * One line per product, 1 to MAX_QTY pieces, at most 100 lines (Stripe's limit). Other fields are dropped.
+ */
+export function parseCartItems(raw: unknown): CartItem[] | null {
+  if (!Array.isArray(raw) || raw.length > 100) return null;
+  const items = new Map<string, number>();
+  for (const line of raw as unknown[]) {
+    const { productId, qty } = (line ?? {}) as Partial<CartItem>;
+    if (typeof productId !== "string" || items.has(productId)) return null;
+    if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return null;
+    items.set(productId, qty);
+  }
+  return Array.from(items, ([productId, qty]) => ({ productId, qty }));
+}
+
 /** The cart with this product at the given quantity; zero or less takes it out. */
 export function withQty(items: CartItem[], productId: string, qty: number): CartItem[] {
   if (qty <= 0) return items.filter((item) => item.productId !== productId);
